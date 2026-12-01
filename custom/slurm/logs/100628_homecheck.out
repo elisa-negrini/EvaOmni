@@ -1,0 +1,21 @@
+coruscant
+Disk quotas for user elisa.negrini (uid 257811): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+/dev/mapper/vg0-lv--0
+                   946G*   946G    946G           1315k       0       0        
+lambda-mhug.disi.unitn.it:/data
+                   103G    700G    800G            156k       0       0        
+Filesystem             Size  Used Avail Use% Mounted on
+/dev/mapper/vg0-lv--0  3.5T  3.0T  316G  91% /home
+16K	/home/elisa.negrini/.cache/conda
+32K	/home/elisa.negrini/.cache/matplotlib
+64K	/home/elisa.negrini/.cache/fontconfig
+200K	/home/elisa.negrini/.cache/torch
+1.6M	/home/elisa.negrini/.cache/claude-cli-nodejs
+145M	/home/elisa.negrini/.triton
+150M	/home/elisa.negrini/.cache/flashinfer
+253M	/home/elisa.negrini/.nv
+1.2G	/home/elisa.negrini/.cache/vllm
+5.5G	/home/elisa.negrini/.cache/pip
+76G	/home/elisa.negrini/miniconda3
+438G	/home/elisa.negrini/.cache/huggingface

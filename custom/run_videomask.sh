@@ -19,7 +19,7 @@
 # Afterwards, per question: python custom/tools/compare_runs.py qwen3omni_av-vmaskev-black_greedy_r1 qwen3omni_av-vmaskrand-black_greedy_r1
 
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+source "${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/etc/profile.d/conda.sh"
 conda activate av_env
 
 COMMON="--input-mode av --decoding greedy --max-tokens 2048 --video-mask-pad 1.0"

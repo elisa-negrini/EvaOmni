@@ -26,11 +26,11 @@
 # settings are identical to the [settings] in the folder's info.txt; questions already
 # answered are skipped. Example for the greedy full run on GPU 2:
 #
-#   ~/miniconda3/envs/av_env/bin/python custom/run_qwen_omni.py \
+#   /nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/run_qwen_omni.py \
 #       --resume qwen3omni-instr_av_greedy_full \
 #       --subset full --input-mode av --decoding greedy --seed 1234 \
 #       --max-tokens 16384 --max-model-len 65536 --gpus 2 --no-score
-#   ~/miniconda3/envs/av_env/bin/python custom/score.py --run-dir custom/output/qwen3omni-instr_av_greedy_full
+#   /nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/score.py --run-dir custom/output/qwen3omni-instr_av_greedy_full
 #   (score.py also writes evaluation.txt, the comparison with the paper)
 #
 # Then comment out the steps already completed in this file and relaunch it
@@ -41,7 +41,7 @@ set -euo pipefail
 # ---- settings you may change -------------------------------------------------
 GPU="${GPU:-0}"                 # physical GPU index (as in nvidia-smi); or use --gpu N
 MIN_FREE_MIB=80000              # refuse to start if the GPU has less free memory than this
-PY="$HOME/miniconda3/envs/av_env/bin/python"   # interpreter of the av_env environment
+PY="${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/envs/av_env/bin/python"   # interpreter of the av_env environment
 DRY_RUN=0
 
 while [[ $# -gt 0 ]]; do

@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 GPU=${1:-0}
-PY=~/miniconda3/envs/av_env/bin/python
+PY="${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/envs/av_env/bin/python"
 
 $PY custom/run_qwen_omni.py \
     --run-name qwen3omni_av_greedy_sub100 \

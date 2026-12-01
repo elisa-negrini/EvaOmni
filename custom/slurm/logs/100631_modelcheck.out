@@ -1,0 +1,30 @@
+HF_HOME in bashrc: 
+CACHEDIR.TAG
+datasets--CG-Bench--CG-AV-Counting
+datasets--VisionXLab--EvaOmni-Dataset
+datasets--openai--gsm8k
+models--DAMO-NLP-SG--VideoLLaMA2.1-7B-AV
+models--OpenGVLab--InternVL3-8B-hf
+models--Qwen--Qwen2.5-Omni-7B
+models--Qwen--Qwen2.5-VL-7B-Instruct
+models--Qwen--Qwen3-32B
+models--Qwen--Qwen3-8B
+models--Qwen--Qwen3-Omni-30B-A3B-Instruct
+models--Qwen--Qwen3-VL-2B-Instruct
+models--Qwen--Qwen3-VL-32B-Instruct
+models--Qwen--Qwen3-VL-4B-Instruct
+models--Qwen--Qwen3-VL-8B-Instruct
+models--Qwen--Qwen3.6-27B
+models--Qwen--Qwen3.6-35B-A3B
+models--google--siglip-so400m-patch14-384
+models--meta-llama--Meta-Llama-3.1-8B-Instruct
+models--microsoft--llmlingua-2-bert-base-multilingual-cased-meetingbank
+version.txt
+== snapshots
+26291f793822fb6be9555850f06dfe95f2d7e695
+-- /home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695/
+15
+0
+66G	/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+weights needed 15 missing []
+files compared 25 differences []

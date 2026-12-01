@@ -17,7 +17,7 @@
 #   python custom/tools/both_runs_acc.py qwen3omni_a_greedy_maxtok-2048_r1 qwen3omni_a_greedy_maxtok-2048_r2
 
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+source "${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/etc/profile.d/conda.sh"
 conda activate av_env
 
 COMMON="--decoding greedy --max-tokens 2048"

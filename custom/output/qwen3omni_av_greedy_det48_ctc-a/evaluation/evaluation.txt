@@ -1,0 +1,54 @@
+EvaOmni evaluation: qwen3omni_av_greedy_det48_ctc-a
+Cut-To-The-Chase determinism settings, copy a; determinism test with the Cut-To-The-Chase settings (batch-invariant + FLASH_ATTN + enforce_eager + global seeds), greedy, max_tokens 2048, 48 questions; run twice with identical settings
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : det48 (n=48)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-01T10:39:11+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+WARNING: 48 questions, not the full benchmark; the paper's numbers are on all 1027 questions.
+
+                      Acc.          C.G.          B.G.      n   Acc. 95% CI
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 28, unparsable 20, failed/missing 0)
+  Level 1      21.1 (-7.5)    7.9 (+2.8)    1.1 (+0.5)     19   [8.5, 43.3]
+  Level 2      20.7 (-1.7)    5.2 (+1.8)    0.0 (-0.4)     29   [9.8, 38.4]
+  Overall      20.8 (-4.4)    6.2 (+2.2)    0.4 (+0.0)     48   [11.7, 34.3]
+
+PERMISSIVE   (parsed 48, unparsable 0, failed/missing 0)
+  Level 1     42.1 (+13.5)    7.9 (+2.8)    1.1 (+0.5)     19   [23.1, 63.7]
+  Level 2      27.6 (+5.2)    5.2 (+1.8)    0.0 (-0.4)     29   [14.7, 45.7]
+  Overall      33.3 (+8.1)    6.2 (+2.2)    0.4 (+0.0)     48   [21.7, 47.5]
+
+PERMISSIVE, NO FREE TEXT   (parsed 48, unparsable 0, failed/missing 0)
+  Level 1     42.1 (+13.5)    7.9 (+2.8)    1.1 (+0.5)     19   [23.1, 63.7]
+  Level 2      27.6 (+5.2)    5.2 (+1.8)    0.0 (-0.4)     29   [14.7, 45.7]
+  Overall      33.3 (+8.1)    6.2 (+2.2)    0.4 (+0.0)     48   [21.7, 47.5]
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 48, unparsable 0, failed/missing 0)
+  Level 1     42.1 (+13.5)   13.2 (+8.1)    2.4 (+1.8)     19   [23.1, 63.7]
+  Level 2      27.6 (+5.2)    6.9 (+3.5)    0.0 (-0.4)     29   [14.7, 45.7]
+  Overall      33.3 (+8.1)    9.4 (+5.4)    0.9 (+0.5)     48   [21.7, 47.5]
+
+BASELINES (Acc.)
+  Level 1     always 'A'   0.0   chance  12.5
+  Level 2     always 'A'  44.8   chance  12.5
+  Overall     always 'A'  27.1   chance  12.5
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 47, "correct": 16}, "truncated_json": {"n": 1, "correct": 0}}
+  stop causes: {"natural_stop": 47, "max_tokens_reached": 1}
+  format, questions with: {"fully_well_formed": 28, "has_missing_brackets": 19, "generation_cut_max_tokens_reached": 1, "json_truncated": 1, "has_zero_length": 1}
+  format, timestamps: {"strict_ok": 57, "missing_brackets": 48, "zero_length": 2}
+  letters, overall counts:
+    gt                       {"A": 13, "B": 9, "C": 5, "D": 8, "E": 5, "F": 3, "G": 3, "H": 2}
+    strict                   {"A": 4, "B": 2, "C": 2, "D": 7, "E": 6, "F": 1, "G": 4, "H": 2, "none": 20}
+    permissive               {"A": 6, "B": 3, "C": 5, "D": 9, "E": 8, "F": 4, "G": 8, "H": 5}
+    permissive_no_free_text  {"A": 6, "B": 3, "C": 5, "D": 9, "E": 8, "F": 4, "G": 8, "H": 5}
+    diag_no_brackets         {"A": 6, "B": 3, "C": 5, "D": 9, "E": 8, "F": 4, "G": 8, "H": 5}

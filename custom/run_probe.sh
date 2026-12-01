@@ -14,7 +14,7 @@
 # Usage, from tmux:   bash custom/run_probe.sh
 
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+source "${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/etc/profile.d/conda.sh"
 conda activate av_env
 
 CUDA_VISIBLE_DEVICES=0 python custom/tools/determinism_probe.py --name probe-a

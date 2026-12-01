@@ -19,7 +19,7 @@
 # Listening: streamlit run custom/tools/viewer.py --server.port 8501 --server.headless true
 
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+source "${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/etc/profile.d/conda.sh"
 conda activate av_env
 
 COMMON="--input-mode av --decoding greedy --max-tokens 2048 --mask-pad 1.0"

@@ -13,7 +13,7 @@ The video plays the audio the model received:
   * other runs: the file in the run's video_dir (e.g. the muted copies for av-mute).
 
 Usage (from the repository root; open the port forwarded by VSCode):
-  ~/miniconda3/envs/av_env/bin/streamlit run custom/tools/viewer.py --server.port 8501 --server.headless true
+  /nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/streamlit run custom/tools/viewer.py --server.port 8501 --server.headless true
 Nothing is written to custom/output/.
 """
 from __future__ import annotations

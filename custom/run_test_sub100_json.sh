@@ -3,7 +3,7 @@
 # output format forced by vLLM structured outputs (--constrained json): same prompt,
 # but the answer must be a JSON with "[mm:ss,mm:ss]" timestamps (max 100 per list).
 # Everything else is identical to custom/run_test_sub100.sh, to compare the two:
-#   ~/miniconda3/envs/av_env/bin/python custom/tools/compare_runs.py \
+#   /nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/tools/compare_runs.py \
 #       qwen3omni_av_greedy_sub100 qwen3omni_av_greedy-json_sub100
 # Usage: bash custom/run_test_sub100_json.sh <gpu>      e.g. bash custom/run_test_sub100_json.sh 1
 
@@ -11,7 +11,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 GPU=${1:-0}
-PY=~/miniconda3/envs/av_env/bin/python
+PY="${CONDA_ROOT:-/nfs/data_lambda/enegrini/miniconda3}/envs/av_env/bin/python"
 
 $PY custom/run_qwen_omni.py \
     --run-name qwen3omni_av_greedy-json_sub100 \

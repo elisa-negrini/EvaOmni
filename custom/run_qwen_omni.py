@@ -79,9 +79,31 @@ REPO = CUSTOM.parent
 OUTPUT_ROOT = CUSTOM / "output"
 SUBSETS = CUSTOM / "subsets"
 ANNOTATION = REPO / "data" / "test_file.json"
+# Compilation caches of vLLM (torch.compile / AOT) and Triton: on the shared disk, not in
+# ~/.cache/vllm and ~/.triton (default), which can fill the home quota of a node
+# ("Disk quota exceeded" while vLLM starts: the home of coruscant is full). One folder
+# per node: compiled kernels depend on the GPU and driver.
+_NODE_CACHE = REPO.parent / ".cache" / socket.gethostname().split(".")[0]
+os.environ.setdefault("VLLM_CACHE_ROOT", str(_NODE_CACHE / "vllm"))
+os.environ.setdefault("TRITON_CACHE_DIR", str(_NODE_CACHE / "triton"))
 
 MODEL_ID = "Qwen/Qwen3-Omni-30B-A3B-Instruct"
 MODEL_REVISION = "26291f793822fb6be9555850f06dfe95f2d7e695"
+# Model weights (66 GB, Hugging Face cache). Two identical copies (same revision, same
+# file hashes, checked 2026-12-01):
+#   ~/.cache/huggingface                        local disk of coruscant: loads faster
+#   /nfs/data_lambda/enegrini/.cache/huggingface shared disk, seen from every node
+# The local copy is used when this node has it at MODEL_REVISION, otherwise the shared
+# one (~10 min to load over the network). An HF_HOME set from outside wins.
+# Set before vllm/transformers are imported.
+_LOCAL_HF = Path.home() / ".cache" / "huggingface"
+_SHARED_HF = REPO.parent / ".cache" / "huggingface"
+_SNAPSHOT = Path("hub") / f"models--{MODEL_ID.replace('/', '--')}" / "snapshots" / MODEL_REVISION
+os.environ.setdefault("HF_HOME", str(
+    _LOCAL_HF if (_LOCAL_HF / _SNAPSHOT / "model.safetensors.index.json").is_file() else _SHARED_HF))
+# Both copies are complete: no requests to the Hub while loading (the cluster's
+# connection drops now and then). Set HF_HUB_OFFLINE=0 from outside to allow them.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 PROMPT_KEY = "video_audio"
 FPS = 1.0  # data/resized_video is already sampled at 1 FPS
 # Input modes: default video folder and description. Both use the video's own
@@ -296,6 +318,18 @@ def build_settings(args, records, qa_ids) -> dict:
             "how": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN",
             "vllm_doc": "vLLM batch-invariant mode: fixed kernel configs, sorted MoE top-k, no split-KV, no TF32",
         }
+    # As in Cut-To-The-Chase (coruscant:~/Cut-To-The-Chase, main_mcqa.py + models/qwen_proc.py).
+    if args.enforce_eager:
+        settings["enforce_eager"] = {
+            "how": "LLM(enforce_eager=True)",
+            "effect": "no CUDA graphs and no torch.compile: every step runs the eager PyTorch kernels",
+        }
+    if args.global_seeds:
+        settings["global_seeds"] = {
+            "how": ("in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, "
+                    "cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, "
+                    "PYTHONHASHSEED=--seed (the env vars are inherited by vLLM's engine-core process)"),
+        }
     if os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING") is not None:
         settings["VLLM_ENABLE_V1_MULTIPROCESSING"] = os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"]
     if args.constrained == "json":
@@ -462,6 +496,10 @@ def _forward_args(args) -> list[str]:
         out.append("--no-prefix-caching")
     if args.batch_invariant:
         out.append("--batch-invariant")
+    if args.enforce_eager:
+        out.append("--enforce-eager")
+    if args.global_seeds:
+        out.append("--global-seeds")
     return out
 
 
@@ -481,9 +519,22 @@ def worker(args) -> None:
     if args.batch_invariant:
         # read by vLLM at import time: must be set before the first vllm import
         os.environ["VLLM_BATCH_INVARIANT"] = "1"
+    if args.global_seeds:
+        # inherited by vLLM's engine-core subprocess (spawned after this point)
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":16:8"
+        os.environ["PYTHONHASHSEED"] = str(args.seed)
     # Long videos: large ViT activations; reduce fragmentation.
     os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
     import torch
+    if args.global_seeds:
+        import random
+        import numpy as np
+        random.seed(args.seed)
+        np.random.seed(args.seed)
+        torch.manual_seed(args.seed)
+        torch.cuda.manual_seed_all(args.seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     from qwen_omni_utils import process_mm_info
     from qwen_omni_utils.v2_5.audio_process import process_audio_info
     from qwen_omni_utils.v2_5.vision_process import get_video_reader_backend
@@ -510,6 +561,7 @@ def worker(args) -> None:
               limit_mm_per_prompt={"image": 0, "video": 1, "audio": 1},
               max_num_seqs=args.max_num_seqs, max_model_len=args.max_model_len, seed=args.seed,
               mm_processor_cache_gb=0, enable_prefix_caching=not args.no_prefix_caching,
+              enforce_eager=args.enforce_eager,
               **({"attention_backend": "FLASH_ATTN"} if args.batch_invariant else {}))
     processor = Qwen3OmniMoeProcessor.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
     tok = processor.tokenizer
@@ -737,6 +789,11 @@ def main():
                     help="determinism test: disable vLLM prefix caching (slower)")
     ap.add_argument("--batch-invariant", action="store_true",
                     help="determinism test: vLLM batch-invariant mode (VLLM_BATCH_INVARIANT=1, FLASH_ATTN)")
+    ap.add_argument("--enforce-eager", action="store_true",
+                    help="determinism test: LLM(enforce_eager=True), no CUDA graphs / torch.compile (slower)")
+    ap.add_argument("--global-seeds", action="store_true",
+                    help="determinism test: seed random/numpy/torch, cudnn deterministic, "
+                         "CUBLAS_WORKSPACE_CONFIG=:16:8 (as in Cut-To-The-Chase)")
     ap.add_argument("--_worker", type=int, help=argparse.SUPPRESS)
     ap.add_argument("--_run-dir", help=argparse.SUPPRESS)
     ap.add_argument("--_shard", help=argparse.SUPPRESS)
