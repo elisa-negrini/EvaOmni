@@ -1,0 +1,2 @@
+job 100667 on coruscant, CUDA_VISIBLE_DEVICES=0, qwen3omni_av_greedy_check50_mns4-audit, Wed Dec  2 10:07:43 CET 2026
+/var/spool/slurmd/job100667/slurm_script: line 28: unexpected EOF while looking for matching `''

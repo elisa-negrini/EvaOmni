@@ -278,7 +278,9 @@ this run-to-run spread.
    classified as video, and the engine crashed with
    `shape mismatch: value tensor of shape [10064, 2048] cannot be broadcast to
    indexing result of shape [13520, 2048]` (stats run, after 56/392 videos).
-   In rare size coincidences the mix-up could even be silent. Fix:
+   In rare size coincidences the mix-up could even be silent (2026-12-02: in fact it is
+   silent in most multi-request steps, and now patched: see "Several requests per engine
+   step" under "Deterministic runs"). Fix:
    **`max_num_seqs=1`**, one request per engine step. Within a single request
    the order is always [video slice, audio slice], which is handled
    correctly. This is also a run setting (`[settings]`), so `--resume` cannot mix
@@ -562,6 +564,56 @@ other nodes / GPU models. The test runs and scripts were then deleted (they are 
 commit 8de2cb7). Scores differ slightly from the earlier runs (different kernels):
 do not compare runs made before and after this change; --resume of an older run
 refuses to continue because [settings] differ.
+
+### Several requests per engine step: fix of the merge bug (2026-12-02)
+
+`--max-num-seqs N` with N > 1 now works (point 4 of "Problems found" fixed). The patch is
+`custom/vllm_patch/evaomni_vllm_patch.py`, a vLLM general plugin (entry point in the
+`.dist-info` folder next to it, found through PYTHONPATH, so it is also applied in the
+engine-core subprocess; the env is not modified). run_qwen_omni.py enables it only when
+`--max-num-seqs > 1` and then records `mm_merge_patch` in [settings]; runs with 1 are unchanged.
+
+- Two bugs in vLLM 0.17.1 `Qwen3OmniMoeThinkerForConditionalGeneration.embed_input_ids`
+  when a step holds the video/audio tokens of >1 request: (a) the global density check sees
+  the text between requests, says "not interleaved", and the standard merge copies
+  [vA, aA, vB, aB] in list order into the interleaved positions: SILENTLY WRONG (counts match);
+  (b) if the check passes, the count-based split takes audio_A for video -> crash (the
+  "shape mismatch" of the stats run). Fix: vision embeddings are recognised by their width
+  (hidden x (1 + 3 deepstack)), vision -> non-audio multimodal positions, audio -> audio
+  positions, each in list order. With one request it does the same tensor operations as vLLM.
+- CPU unit test with synthetic interleaved requests: patch = ground truth; vLLM silently
+  wrong (case a) and crashes (case b).
+- Audit mode (`EVAOMNI_MM_MERGE_AUDIT=1`, runs vLLM's original code too on every step and
+  compares): check50, N=4: 2 multi-request steps, original code silently wrong in both
+  (8211 and 15833 positions); N=8: 6 steps, wrong in all 6. No crash in either. Full, N=8: 18 steps,
+  16 silently wrong + 2 crashes.
+- Results (coruscant, `custom/slurm/mns.sbatch`, greedy, max_tokens 2048, --answer-logprobs):
+  every run is identical to `qwen3omni_av_greedy_full_lp` (raw text, letter logprobs, number
+  of output tokens) on all its questions: determinism holds with batching.
+
+  | run | N | questions | total time | identical to full_lp |
+  |---|---|---|---|---|
+  | qwen3omni_av_greedy_check50_lptest-lp | 1 | 50 | 9.5 min | 50/50 |
+  | qwen3omni_av_greedy_check50_mns4(-audit) | 4 | 50 | 7.5 min | 50/50 |
+  | qwen3omni_av_greedy_check50_mns8-audit | 8 | 50 | 7.5 min | 50/50 |
+  | qwen3omni_av_greedy_sub200_mns1 | 1 | 200 | 71.0 min | 200/200 |
+  | qwen3omni_av_greedy_sub200_mns4 | 4 | 200 | 45.5 min | 200/200 |
+  | qwen3omni_av_greedy_sub200_mns8 | 8 | 200 | 40.0 min | 200/200 |
+  | qwen3omni_av_greedy_full_lp | 1 | 1027 | 283.7 min | (reference) |
+  | qwen3omni_av_greedy_full_mns8-audit | 8 | 1027 | 163.6 min | 1027/1027 |
+
+  sub200: -36% (N=4), -44% (N=8); no preemption, no OOM (KV cache 160k tokens, prompts up
+  to 57.6k tokens in sub200, 62.3k in full). The gain comes from sharing decode steps and
+  overlapping one request's prefill with another's decode (prefill alone already fills the
+  16384-token step budget). Full run: 283.7 -> 163.6 min with N=8 (-42%), with the
+  audit on (its overhead is negligible: check50 7.52 vs 7.50 min). Full N=8: same 4
+  prompt_too_long questions, identical evaluation tables. Audit on the full run: 18 of
+  994 audio-visual steps held >1 request; the original vLLM merge would have been
+  silently wrong in 16 and crashed in 2.
+- Use `--max-num-seqs 8 --batch-size 8` (batch_size >= N, otherwise fewer requests are
+  in flight). Results are comparable with N=1 runs made after 2026-12-01, but `--resume` of
+  a run cannot switch N (it is in [settings]). Verified only on coruscant with free-output
+  greedy runs; `--constrained json` and sampling not yet tested with N > 1.
 
 ### Exact recreation of av_env (2026-11-20)
 

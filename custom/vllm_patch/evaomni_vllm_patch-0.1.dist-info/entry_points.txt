@@ -1,0 +1,2 @@
+[vllm.general_plugins]
+evaomni_mm_merge = evaomni_vllm_patch:register

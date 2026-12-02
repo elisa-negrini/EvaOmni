@@ -106,6 +106,15 @@ REPO = CUSTOM.parent
 OUTPUT_ROOT = CUSTOM / "output"
 SUBSETS = CUSTOM / "subsets"
 ANNOTATION = REPO / "data" / "test_file.json"
+# Fix for >1 request per engine step (custom/vllm_patch/evaomni_vllm_patch.py; NOTE.md).
+MM_MERGE_PATCH_DIR = CUSTOM / "vllm_patch"
+MM_MERGE_PATCH_SETTING = (
+    "custom/vllm_patch/evaomni_vllm_patch.py (vLLM general plugin, loaded via PYTHONPATH, "
+    "EVAOMNI_MM_MERGE_PATCH=1): Qwen3-Omni embed_input_ids places vision embeddings at the "
+    "non-audio multimodal positions and audio embeddings at the audio positions, each in list "
+    "order, telling them apart by width (vision = hidden x (1 + deepstack)), instead of vLLM "
+    "0.17.1's global interleave check + count-based split, which mixes requests' video/audio "
+    "when one step holds >1 request")
 # Compilation caches of vLLM (torch.compile / AOT) and Triton: on the shared disk, not in
 # ~/.cache/vllm and ~/.triton (default), which can fill the home quota of a node
 # ("Disk quota exceeded" while vLLM starts: the home of coruscant is full). One folder
@@ -399,6 +408,8 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None) -> dic
                          "cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, "
                          "PYTHONHASHSEED=--seed (env vars inherited by vLLM's engine-core process)"),
     }
+    if args.max_num_seqs > 1:  # added only when used: max_num_seqs=1 runs keep their [settings]
+        settings["mm_merge_patch"] = MM_MERGE_PATCH_SETTING
     if os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING") is not None:
         settings["VLLM_ENABLE_V1_MULTIPROCESSING"] = os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"]
     if args.constrained == "json":
@@ -648,6 +659,13 @@ def worker(args) -> None:
     os.environ["PYTHONHASHSEED"] = str(args.seed)
     # Long videos: large ViT activations; reduce fragmentation.
     os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+    if args.max_num_seqs > 1:
+        # settings["mm_merge_patch"]: vLLM general plugin, found through PYTHONPATH (inherited by
+        # the engine-core subprocess) and sys.path (this process); active only with this variable.
+        os.environ["EVAOMNI_MM_MERGE_PATCH"] = "1"
+        os.environ["PYTHONPATH"] = os.pathsep.join(
+            p for p in (str(MM_MERGE_PATCH_DIR), os.environ.get("PYTHONPATH")) if p)
+        sys.path.insert(0, str(MM_MERGE_PATCH_DIR))
     import random
     import numpy as np
     import torch
@@ -997,7 +1015,9 @@ def main():
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.80,
                     help="model card uses 0.95; 0.95 OOMs in the vision encoder on long videos")
     ap.add_argument("--max-num-seqs", type=int, default=1,
-                    help="keep 1: see max_num_seqs_reason in info.txt (model card uses 8)")
+                    help="requests per engine step. 1 = vLLM unpatched (see max_num_seqs_reason in "
+                         "info.txt); >1 enables custom/vllm_patch (fix of that bug); keep "
+                         "--batch-size >= this value (model card uses 8)")
     ap.add_argument("--batch-size", type=int, default=4, help="requests per llm.generate call")
     ap.add_argument("--no-score", action="store_true")
     ap.add_argument("--_worker", type=int, help=argparse.SUPPRESS)

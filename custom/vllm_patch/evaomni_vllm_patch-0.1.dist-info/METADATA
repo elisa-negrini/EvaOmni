@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: evaomni-vllm-patch
+Version: 0.1
+Summary: EvaOmni fix for vLLM 0.17.1 Qwen3-Omni multi-request audio-in-video merge (loaded only via PYTHONPATH)
