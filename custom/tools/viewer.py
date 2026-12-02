@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Qualitative viewer for runs in custom/output/ (streamlit).
+"""Viewer for the meetings (streamlit): 📅 Weekly pages and 🎬 run qualitatives.
 
-For one run and one question: the video, the question and options, ground truth
+Weekly: one page per meeting from custom/reports/weeks/<date>/ (custom/tools/reports.py,
+conventions in custom/reports/README.md): small scrollable diary box, the week's highlights
+(markdown + "::: widget" blocks, including custom HTML charts), and a 📄 Report button.
+Page and week are in the URL (?page=week&week=2026-12-04).
+
+Run qualitatives, for one run and one question: the video, the question and options, ground truth
 (answer and evidence with descriptions), the model's answer, scores and raw
 response, and a timeline with GT evidence, predicted intervals and masked segments.
 
@@ -32,11 +37,14 @@ import pandas as pd
 from scipy.stats import binomtest
 import soundfile as sf
 import streamlit as st
+import streamlit.components.v1 as components
 
 CUSTOM = Path(__file__).resolve().parents[1]
 REPO = CUSTOM.parent
 sys.path.insert(0, str(CUSTOM))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audio_mask  # noqa: E402
+import reports  # noqa: E402  (custom/tools/reports.py: weekly folders in custom/reports/)
 from run_qwen_omni import INPUT_MODES  # noqa: E402  (also puts av_env's ffmpeg on PATH)
 from runinfo import load_outputs, read_run_meta  # noqa: E402
 
@@ -147,11 +155,66 @@ BASELINE = "qwen3omni_av_greedy_maxtok-2048"  # the masking runs say "otherwise 
 MASK_ORDER = {("evidence", "silence"): 1, ("evidence", "noise"): 2, ("random", "silence"): 3, ("random", "noise"): 4}
 
 
-def go(page: str, run: str | None = None):
-    st.session_state["page"] = page
+METRICS = ("Acc.", "C.G.", "B.G.")
+TOP_PAGES = ("home", "weeks", "runs", "masked")  # leaving the weekly pages: forget the week
+
+
+def go(page: str, run: str | None = None, week: str | None = None):
+    """Page and week live in the URL (?page=week&week=2026-12-04), so a week can be bookmarked."""
+    st.query_params["page"] = page
+    if week:
+        st.query_params["week"] = week
+    elif page in TOP_PAGES:
+        st.query_params.pop("week", None)
     if run:
         st.session_state["run"] = run
-    st.session_state.pop("masked_table", None)  # forget the row clicked in the table
+    for k in [k for k in st.session_state if k == "masked_table" or str(k).startswith("tbl_")]:
+        del st.session_state[k]  # forget the row clicked in a runs table
+
+
+@st.cache_data
+def run_row(name: str) -> dict:
+    """One run: started, description, n and the overall scores of every parser."""
+    meta = read_run_meta(OUT / name) or {"run": {}, "settings": {}}
+    res = OUT / name / "evaluation" / "results.json"
+    summary = json.loads(res.read_text())["summary"] if res.exists() else {}
+    row = {"run": name, "started": str(meta["run"].get("started", ""))[:16].replace("T", " "),
+           "description": re.sub(r";?\s*otherwise as \S+\s*$", "", meta["run"].get("description", "")),
+           "n": meta["settings"].get("subset_n")}
+    for p in PARSERS:
+        overall = (summary.get(p) or {}).get("Overall") or {}
+        for k in METRICS:
+            row[f"{p} {k}"] = overall.get(k)
+    return row
+
+
+def scores_table(rows: list[dict], info_cols: list[str], key: str, target: str = "all",
+                 week: str | None = None, parsers=PARSERS, grey=None):
+    """Runs with their overall scores, one tinted column group per parser. Clicking a row opens
+    the run (page `target`). grey(row) -> True shades the info cells of that row (e.g. baseline)."""
+    df = pd.DataFrame(rows)
+    metric_cols = [f"{p} {k}" for p in parsers for k in METRICS]
+    df = df[["run", *info_cols, *metric_cols]]
+    st.markdown(" ".join(f'<span style="background:{PARSER_TINT[p]};padding:2px 8px;border-radius:4px;'
+                         f'margin-right:6px">{p}</span>' for p in parsers), unsafe_allow_html=True)
+
+    def tint(col: pd.Series) -> list[str]:
+        return [f"background-color: {PARSER_TINT[col.name.split()[0]]}"] * len(col)
+
+    styled = df.style.format("{:.1f}", subset=metric_cols, na_rep="—").apply(tint, subset=metric_cols)
+    if grey:
+        styled = styled.apply(lambda r: ["background-color: rgba(128,128,128,0.16)" if grey(r) else ""] * len(r),
+                              axis=1, subset=["run", *info_cols])
+    short = {"strict": "strict", "permissive": "perm.", "diag_no_brackets": "diag"}
+    config = {"run": st.column_config.TextColumn(width="large"), "n": st.column_config.NumberColumn(width="small"),
+              "description": st.column_config.TextColumn(width="large"),
+              **{c: st.column_config.NumberColumn(f"{short[c.split()[0]]} {c.split()[1]}", width="small")
+                 for c in metric_cols}}
+    ev = st.dataframe(styled, hide_index=True, width="stretch", height=38 * (len(df) + 1) + 3,
+                      on_select="rerun", selection_mode="single-row", key=key, column_config=config)
+    if ev.selection.rows:
+        go(target, df.iloc[ev.selection.rows[0]]["run"], week=week)
+        st.rerun()
 
 
 @st.cache_data
@@ -181,21 +244,38 @@ def masked_runs() -> list[dict]:
 
 def page_home():
     st.title("EvaOmni viewer")
-    st.caption("Qwen3-Omni runs in custom/output/")
+    st.caption("Qwen3-Omni on the audio-visual benchmark · runs in custom/output/ · weeklies in custom/reports/")
+    c1, c2 = st.columns(2)
+    with c1, st.container(border=True):
+        st.subheader("📅 Weekly")
+        ws = reports.weeks()
+        st.markdown("One page per meeting: the diary of what was done since the previous meeting "
+                    "and the week's highlights." + (f"\n\nLatest: **{ws[0].label}**" if ws else ""))
+        st.button("Open", key="home_weeks", on_click=go, args=("weeks",), type="primary")
+    with c2, st.container(border=True):
+        st.subheader("🎬 Run qualitatives")
+        st.markdown("Video, question, answer and timeline for every question of a run; "
+                    "the audio-masked runs with their analysis.")
+        st.button("Open", key="home_runs", on_click=go, args=("runs",))
+
+
+def page_runs():
+    st.button("← Home", on_click=go, args=("home",))
+    st.title("🎬 Run qualitatives")
     c1, c2 = st.columns(2)
     with c1, st.container(border=True):
         st.subheader("🔇 Audio masked runs")
         st.markdown("Runs where part of the audio track was replaced by silence or noise "
                     "(the audio evidence, or random control segments), with their scores.")
-        st.button("Open", key="home_masked", on_click=go, args=("masked",), type="primary")
+        st.button("Open", key="runs_masked", on_click=go, args=("masked",), type="primary")
     with c2, st.container(border=True):
         st.subheader("📂 All runs")
         st.markdown("Every run in custom/output/, chosen from the sidebar menu.")
-        st.button("Open", key="home_all", on_click=go, args=("all",))
+        st.button("Open", key="runs_all", on_click=go, args=("all",))
 
 
 def page_masked():
-    st.button("← Home", on_click=go, args=("home",))
+    st.button("← Run qualitatives", on_click=go, args=("runs",))
     st.title("🔇 Audio masked runs")
     st.markdown(
         "All 1027 questions; greedy decoding, max_tokens 2048, otherwise identical to the baseline. "
@@ -208,28 +288,8 @@ def page_masked():
         "**Acc.** accuracy, **C.G.** coverage-grounded, **B.G.** IoU-grounded. "
         "**Click a row** to open the run.")
     rows = masked_runs()
-    df = pd.DataFrame(rows).drop(columns="_order")
-    metric_cols = [f"{p} {k}" for p in PARSERS for k in ("Acc.", "C.G.", "B.G.")]
-    st.markdown(" ".join(f'<span style="background:{PARSER_TINT[p]};padding:2px 8px;border-radius:4px;'
-                         f'margin-right:6px">{p}</span>' for p in PARSERS), unsafe_allow_html=True)
-
-    def tint(col: pd.Series) -> list[str]:
-        return [f"background-color: {PARSER_TINT[col.name.split()[0]]}"] * len(col)
-
-    styled = (df.style.format("{:.1f}", subset=metric_cols, na_rep="—")
-              .apply(tint, subset=metric_cols)
-              .apply(lambda r: ["background-color: rgba(128,128,128,0.16)" if r["repeat"] == "—" else ""] * len(r),
-                     axis=1, subset=["run", "audio masked", "filled with", "repeat", "n"]))
-    short = {"strict": "strict", "permissive": "perm.", "diag_no_brackets": "diag"}
-    config = {"run": st.column_config.TextColumn(width="large"), "n": st.column_config.NumberColumn(width="small"),
-              **{c: st.column_config.NumberColumn(f"{short[c.split()[0]]} {c.split()[1]}", width="small")
-                 for c in metric_cols}}
-    ev = st.dataframe(styled, hide_index=True, width="stretch", height=38 * (len(df) + 1) + 3,
-                      on_select="rerun", selection_mode="single-row", key="masked_table", column_config=config)
-    if ev.selection.rows:
-        go("run", df.iloc[ev.selection.rows[0]]["run"])
-        st.rerun()
-
+    scores_table(rows, ["audio masked", "filled with", "repeat", "n"], key="masked_table", target="run",
+                 grey=lambda r: r["repeat"] == "—")
     effects_section(rows)
 
 
@@ -317,23 +377,82 @@ def stars(p: float) -> str:
     return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else "n.s."
 
 
-def vs_control(ev: str, ctrl: str, parser: str) -> tuple[float, float]:
-    """Acc. of an evidence run minus its control run (points), and the exact McNemar p-value.
-    Paired over the same questions, without the control_infeasible ones (no random mask there)."""
-    a, b = question_scores(ev)[parser], question_scores(ctrl)[parser]
-    qs = [q for q in a if q in b and q not in question_scores(ctrl)["infeasible"]]
+def mcnemar(run_a: str, run_b: str, parser: str, exclude=frozenset()) -> tuple[float, float, int]:
+    """Acc. of run_a minus run_b (points) on the questions both have (minus `exclude`),
+    the exact McNemar p-value, and the number of paired questions."""
+    a, b = question_scores(run_a)[parser], question_scores(run_b)[parser]
+    qs = [q for q in a if q in b and q not in exclude]
     ok_a = {q: a[q].get("Acc.") == 1 for q in qs}
     ok_b = {q: b[q].get("Acc.") == 1 for q in qs}
     only_a = sum(ok_a[q] and not ok_b[q] for q in qs)
     only_b = sum(ok_b[q] and not ok_a[q] for q in qs)
     p = binomtest(only_a, only_a + only_b).pvalue if only_a + only_b else 1.0
-    return 100 * (only_a - only_b) / len(qs), p
+    return (100 * (only_a - only_b) / len(qs) if qs else float("nan")), p, len(qs)
 
 
-def effects_section(rows: list[dict]):
+def vs_control(ev: str, ctrl: str, parser: str) -> tuple[float, float]:
+    """Acc. of an evidence run minus its control run (points), and the exact McNemar p-value.
+    Paired over the same questions, without the control_infeasible ones (no random mask there)."""
+    d, p, _ = mcnemar(ev, ctrl, parser, question_scores(ctrl)["infeasible"])
+    return d, p
+
+
+def compare_section(baseline: str, runs: list[str], parser: str | None = None, key: str = "cmp"):
+    """Generic comparison of runs against a baseline: overall scores with deltas (McNemar on Acc.,
+    paired on the common questions) and accuracy by level."""
+    if parser is None:
+        parser = st.radio("Parser", PARSERS, index=1, horizontal=True, key=f"{key}_parser")
+    names = [baseline, *runs]
+    tab, sig = [], {}
+    base = run_row(baseline)
+    for n in names:
+        r = run_row(n)
+        row = {"run": n}
+        for k in METRICS:
+            row[k] = r[f"{parser} {k}"]
+            row[f"Δ {k}"] = None if n == baseline or r[f"{parser} {k}"] is None else r[f"{parser} {k}"] - base[f"{parser} {k}"]
+        tab.append(row)
+        if n != baseline:
+            d, p, nq = mcnemar(n, baseline, parser)
+            sig[n] = f"{d:+.1f} {stars(p)} (n={nq})"
+    t = pd.DataFrame(tab).set_index("run")
+    t["paired Δ Acc."] = [sig.get(n, "—") for n in t.index]
+    t = t[["Acc.", "Δ Acc.", "paired Δ Acc.", "C.G.", "Δ C.G.", "B.G.", "Δ B.G."]]
+    dcols = ["Δ Acc.", "Δ C.G.", "Δ B.G."]
+    num = t[dcols].astype(float)
+    for c in dcols:
+        t[c] = ["—" if pd.isna(v) else f"{v:+.1f}" for v in num[c]]
+    st.caption(f"{parser}, in %. Δ = run − baseline (first row), points. *paired Δ Acc.* = same on the questions both "
+               "runs answered, exact McNemar test: \\* p < 0.05, \\*\\* p < 0.01, \\*\\*\\* p < 0.001, n.s.")
+    st.dataframe(t.style.format("{:.1f}", subset=list(METRICS), na_rep="—")
+                 .apply(lambda col: [signed_color(v) for v in num[col.name]], subset=dcols)
+                 .set_properties(subset=[*dcols, "paired Δ Acc."], **{"text-align": "right"}),
+                 width="stretch", height=38 * (len(t) + 1) + 3)
+
+    lv = question_scores(baseline)["level"]
+
+    def acc(name: str, level: int | None) -> float:
+        s = question_scores(name)[parser]
+        qs = [q for q in s if level is None or lv.get(q) == level]
+        return 100 * sum(s[q].get("Acc.") == 1 for q in qs) / len(qs) if qs else float("nan")
+
+    levels = [("Level 1", 1), ("Level 2", 2), ("Level 3", 3), ("Overall", None)]
+    lt = pd.DataFrame([{"run": n, **{c: acc(n, l) for c, l in levels}} for n in names]).set_index("run")
+    delta = lt - lt.iloc[0]
+    show = lt.copy().astype(object)
+    for c in show.columns:
+        show[c] = [f"{v:.1f}" if i == 0 else f"{v:.1f}  ({dv:+.1f})" for i, (v, dv) in enumerate(zip(lt[c], delta[c]))]
+    st.caption(f"{parser} Acc. by level, in % (Δ vs baseline).")
+    st.dataframe(show.style.apply(lambda col: ["" if i == 0 else
+                                               f"background-color: rgba({'227,73,72' if dv < 0 else '42,120,214'},"
+                                               f"{min(0.45, abs(dv) / 8):.2f})" for i, dv in enumerate(delta[col.name])]),
+                 width="stretch")
+
+
+def effects_section(rows: list[dict], key: str = "effects"):
     st.divider()
     st.header("Effect of the masking")
-    parser = st.radio("Parser", PARSERS, index=1, horizontal=True, key="effects_parser")
+    parser = st.radio("Parser", PARSERS, index=1, horizontal=True, key=f"{key}_parser")
     base = next(r for r in rows if r["repeat"] == "—")
     runs = [r for r in rows if r["repeat"] != "—"]
     cond = lambda r: f"{r['audio masked'].split()[0]} · {r['filled with']}"
@@ -463,20 +582,251 @@ def effects_section(rows: list[dict]):
                      width="stretch", height=38 * (len(sdf) + 1) + 3)
 
 
-page = st.session_state.setdefault("page", "home")
-if page == "home":
-    page_home()
-    st.stop()
-if page == "masked":
-    page_masked()
+# ------------------------------------------------------------------ one example (run page + ::: video)
+def example_view(run: str, qa: int, parser: str = "permissive", audio: str = "model input",
+                 zoom: str = "whole video", key: str | None = None) -> str:
+    """Video, question box and timeline of one question of one run. key=None: the run page
+    (fixed no-scroll layout); otherwise an example embedded in a weekly page.
+    Returns a note on the audio played (hash check of the rebuilt masked waveform)."""
+    meta, outputs, questions = load_run(run)
+    settings = meta["settings"]
+    mask = settings.get("audio_mask")
+    rec, out, q = ann[qa], outputs[str(qa)], questions.get(qa, {})
+    description = re.sub(r";?\s*otherwise as \S+\s*$", "", meta["run"].get("description", ""))
+    if key is None:
+        st.markdown(RUN_PAGE_CSS, unsafe_allow_html=True)
+    st.markdown(f"**{run}** — {description}")
+
+    video_dir = Path(settings.get("video_dir", REPO / "data" / "resized_video"))
+    if not video_dir.is_dir():  # run made on another machine: same folder under this repo
+        video_dir = next((d for d in (REPO / "data" / video_dir.name, CUSTOM / "media" / video_dir.name)
+                          if d.is_dir()), video_dir)
+    video_path = str(video_dir / f"{rec['video_id']}.mp4")
+    duration = out.get("video_seconds") or out.get("audio_seconds") or 0.0
+
+    # timeline rows
+    rows = [{"row": f"GT {m}", "start": a, "end": b}
+            for m in ("visual", "audio") for a, b in (audio_mask.parse_time(e["time"]) for e in rec["evidence"][m])]
+    pred = (q.get("pred") or {}).get(parser) or {}
+    rows += [{"row": f"pred {m}", "start": a, "end": b} for m in ("visual", "audio") for a, b in pred.get(m, [])]
+    info = out.get("audio_mask") or {}
+    rows += [{"row": "masked", "start": a, "end": b} for a, b in info.get("segments_s", [])]
+
+    note = ""
+    left, right = st.columns([1, 1])
+    with left, st.container(key="videobox" if key is None else f"{key}_video"):
+        if mask and audio.startswith("model"):
+            data, sha = masked_video(video_path, qa, mask["target"], mask["fill"], mask["pad_s"])
+            st.video(data)
+            note = (("✅ same waveform as the run (hash matches)" if sha == info.get("audio_sha256")
+                     else "⚠️ hash differs from the run: this is NOT exactly what the model received")
+                    + (" · control_infeasible: nothing masked" if info.get("control_infeasible") else ""))
+        else:
+            st.video(video_path)
+        if key is not None and note:
+            st.caption("audio = model input (masked) · " + note)
+
+    box = st.container(key="qbox") if key is None else st.container(height=430, border=True, key=f"{key}_q")
+    with right, box:
+        st.markdown(f"**qa {qa}** · L{rec['level']} · {rec['capability']} · video {rec['video_id']} "
+                    f"({mmss(duration)})")
+        st.markdown(rec["question"])
+        pred_answer = pred.get("answer")
+        verdict = ("" if pred_answer is None else " ✓" if pred_answer == rec["answer"] else " ✗")
+        st.markdown(f"GT: **{rec['answer']}** · pred ({parser}): **{pred_answer or '—'}**{verdict}"
+                    f" · status `{out.get('status')}`")
+        st.markdown(option_lines(rec["options"], rec["answer"], pred_answer))
+        scores = q.get("scores", {})
+        table = [{"parser": p, "answer": ((q.get("pred") or {}).get(p) or {}).get("answer"), **scores.get(p, {})}
+                 for p in PARSERS if p in scores]
+        if table:
+            st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+        else:
+            st.caption("run not scored yet (custom/score.py)")
+        with st.expander("Raw response", expanded=key is None):
+            st.code(out.get("raw_response") or out.get("error", ""), language="json", wrap_lines=True)
+        with st.expander("GT evidence"):
+            for m in ("visual", "audio"):
+                for e in rec["evidence"][m]:
+                    st.markdown(f"**{m}** `{e['time']}` — {e['description']}")
+
+    # full-width timeline under video and question
+    if duration:
+        span = [(r["start"], r["end"]) for r in rows]
+        if not zoom.startswith("around") or not span:
+            domain = (0.0, duration)
+        else:
+            a, b = min(s for s, _ in span), max(e for _, e in span)
+            m = max(10.0, 0.15 * (b - a))
+            domain = (max(0.0, a - m), min(duration, b + m))
+        st.altair_chart(timeline(rows, domain), width="stretch")
+    return note
+
+
+# ------------------------------------------------------------------ widgets of highlights.md / report.md
+def _as_list(v) -> list[str]:
+    return v if isinstance(v, list) else [v]
+
+
+def _asset(week: reports.Week, path: str) -> Path:
+    p = week.dir / path
+    if not p.exists():
+        raise FileNotFoundError(f"{path} not found in {week.dir}")
+    return p
+
+
+def w_html(week, path, key, height=500, scrolling=True):
+    components.html(_asset(week, path).read_text(encoding="utf-8"), height=int(height), scrolling=bool(scrolling))
+
+
+def w_image(week, path, key, caption=None):
+    st.image(str(_asset(week, path)), caption=caption)
+
+
+def w_table(week, path, key, height=None):
+    df = pd.read_csv(_asset(week, path))
+    st.dataframe(df, hide_index=True, width="stretch", **({"height": int(height)} if height else {}))
+
+
+def w_runs_table(week, *names, key, runs=None, parser=None):
+    names = _as_list(runs) if runs else list(names)
+    scores_table([run_row(n) for n in names], ["started", "description", "n"], key=f"tbl_{key}",
+                 week=week.name, parsers=_as_list(parser) if parser else PARSERS)
+
+
+def w_effects(week, key, baseline, runs, parser=None):
+    compare_section(baseline, _as_list(runs), parser, key=key)
+
+
+def w_video(week, key, run, qa_id, parser="permissive", audio="model", zoom="whole video"):
+    example_view(run, int(qa_id), parser, audio, "around" if str(zoom).startswith(("around", "interval")) else zoom,
+                 key=key)
+
+
+def w_run(week, *names, key):
+    cols = st.columns(max(1, len(names)))
+    for c, n in zip(cols, names):
+        c.button(f"🎬 {n}", key=f"{key}_{n}", on_click=go, args=("all", n), kwargs={"week": week.name})
+
+
+def w_masking_effects(week, key):
+    effects_section(masked_runs(), key=key)
+
+
+WIDGETS = {"html": w_html, "image": w_image, "table": w_table, "runs_table": w_runs_table,
+           "effects": w_effects, "video": w_video, "run": w_run, "masking_effects": w_masking_effects}
+
+
+def render_file(week: reports.Week, fname: str, empty_hint: str):
+    path = week.dir / fname
+    bl = reports.blocks(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not bl:
+        st.info(empty_hint)
+        return
+    for i, b in enumerate(bl):
+        if b[0] == "md":
+            st.markdown(b[1], unsafe_allow_html=True)
+            continue
+        _, name, pos, kw = b
+        try:
+            if name not in WIDGETS:
+                raise ValueError(f"unknown widget (known: {', '.join(WIDGETS)})")
+            WIDGETS[name](week, *pos, key=f"{fname.split('.')[0]}_{i}", **kw)
+        except Exception as e:  # a typo in one block must not break the page
+            st.error(f"`::: {name}` — {type(e).__name__}: {e}")
+
+
+# ------------------------------------------------------------------ weekly pages
+DIARY_H = 220  # px, the small scrollable diary box
+
+
+def selected_week() -> reports.Week | None:
+    ws = reports.weeks()
+    name = st.query_params.get("week")
+    return next((w for w in ws if w.name == name), ws[0] if ws else None)
+
+
+def page_weeks():
+    st.button("← Home", on_click=go, args=("home",))
+    st.title("📅 Weekly")
+    ws = reports.weeks()
+    if not ws:
+        st.info("No weeks yet: `python custom/tools/reports.py new <meeting date>`")
+    for w in ws:
+        n = len(reports.diary_entries((w.dir / "diary.md").read_text(encoding="utf-8"))) if (w.dir / "diary.md").exists() else 0
+        with st.container(border=True):
+            c1, c2 = st.columns([6, 1], vertical_alignment="center")
+            c1.markdown(f"#### {w.label}")
+            if w.title:
+                c1.markdown(w.title)
+            c1.caption(f"{w.start:%d %b} → {w.meeting:%d %b %Y} · {n} diary entries")
+            c2.button("Open", key=f"open_{w.name}", on_click=go, args=("week",), kwargs={"week": w.name},
+                      type="primary" if w is ws[0] else "secondary", width="stretch")
+
+
+def page_week():
+    w = selected_week()
+    if w is None:
+        go("weeks")
+        st.rerun()
+    st.button("← Weekly", on_click=go, args=("weeks",))
+    c1, c2 = st.columns([8, 1], vertical_alignment="top")
+    c1.title(f"📅 Meeting {w.label}")
+    c1.caption(f"{w.start:%a %d %b} → {w.meeting:%a %d %b %Y}" + (f" · {w.title}" if w.title else ""))
+    c2.button("📄 Report", on_click=go, args=("report",), kwargs={"week": w.name}, width="stretch",
+              help="The longer report of this week (report.md) and the runs started in this period")
+
+    entries = reports.diary_entries((w.dir / "diary.md").read_text(encoding="utf-8")) if (w.dir / "diary.md").exists() else []
+    d1, d2 = st.columns([8, 1], vertical_alignment="bottom")
+    d1.markdown(f"**📓 Diary** · {len(entries)} entries, newest first")
+    expanded = d2.toggle("Expand", key=f"diary_expanded_{w.name}")
+    with (st.container(border=True) if expanded else st.container(height=DIARY_H, border=True)):
+        if not entries:
+            st.caption("No entries yet.")
+        for e in reversed(entries):
+            st.markdown(f"**{e['heading']}**\n\n{e['body']}")
+
+    st.subheader("✨ Highlights")
+    where = w.dir.relative_to(REPO) if w.dir.is_relative_to(REPO) else w.dir
+    render_file(w, "highlights.md", f"No highlights yet: add them to {where}/highlights.md "
+                                    "(markdown + `::: html assets/x.html`, `::: video run=... qa_id=...`, ...).")
+
+
+def page_report():
+    w = selected_week()
+    if w is None:
+        go("weeks")
+        st.rerun()
+    st.button("← Back to the week", on_click=go, args=("week",), kwargs={"week": w.name})
+    st.title(f"📄 Report · meeting {w.label}")
+    render_file(w, "report.md", "report.md is empty.")
+    runs = reports.runs_in_period(w)
+    with st.expander(f"Runs started in this period ({w.start:%d %b} → {w.meeting:%d %b}): {len(runs)}"):
+        if runs:
+            scores_table([run_row(n) for _, n in runs], ["started", "description", "n"], key="tbl_period",
+                         week=w.name)
+        st.caption("Click a row to open the run.")
+
+
+# ------------------------------------------------------------------ dispatch
+page = st.query_params.get("page", "home")
+PAGES = {"home": page_home, "weeks": page_weeks, "week": page_week, "report": page_report,
+         "runs": page_runs, "masked": page_masked}
+if page in PAGES:
+    PAGES[page]()
     st.stop()
 
+# run page ("all": any run; "run": opened from the masked-runs table, menu limited to those runs)
 with st.sidebar:
-    if page == "run":  # opened from the masked-runs table: menu limited to those runs
+    week = st.query_params.get("week")
+    if page == "run":
         st.button("← Audio masked runs", on_click=go, args=("masked",), width="stretch")
         choices = [r["run"] for r in masked_runs()]
     else:
-        st.button("← Home", on_click=go, args=("home",), width="stretch")
+        if week:
+            st.button("← Back to the week", on_click=go, args=("week",), kwargs={"week": week}, width="stretch")
+        else:
+            st.button("← Run qualitatives", on_click=go, args=("runs",), width="stretch")
         choices = run_names()
     if st.session_state.get("run") not in choices:
         st.session_state["run"] = choices[0]
@@ -484,8 +834,7 @@ with st.sidebar:
     if st.button("Reload run files"):
         st.cache_data.clear()
     meta, outputs, questions = load_run(run)
-    settings = meta["settings"]
-    mask = settings.get("audio_mask")
+    mask = meta["settings"].get("audio_mask")
     source = (st.radio("Audio played", ["model input (masked)", "original track"], horizontal=True,
                        help="model input = the masked waveform rebuilt with custom/audio_mask.py")
               if mask else "original track")
@@ -537,67 +886,6 @@ with st.sidebar:
     qa = st.selectbox("qa_id", qa_ids, key="qa",
                       format_func=lambda q: f"qa {q} · video {ann[q]['video_id']} · L{ann[q]['level']}")
 
-st.markdown(RUN_PAGE_CSS, unsafe_allow_html=True)
-rec, out, q = ann[qa], outputs[str(qa)], questions.get(qa, {})
-description = re.sub(r";?\s*otherwise as \S+\s*$", "", meta["run"].get("description", ""))
-st.markdown(f"**{run}** — {description}")
-
-video_dir = Path(settings.get("video_dir", REPO / "data" / "resized_video"))
-if not video_dir.is_dir():  # run made on another machine: same folder under this repo
-    video_dir = next((d for d in (REPO / "data" / video_dir.name, CUSTOM / "media" / video_dir.name)
-                      if d.is_dir()), video_dir)
-video_path = str(video_dir / f"{rec['video_id']}.mp4")
-duration = out.get("video_seconds") or out.get("audio_seconds") or 0.0
-
-# timeline rows
-rows = [{"row": f"GT {m}", "start": a, "end": b}
-        for m in ("visual", "audio") for a, b in (audio_mask.parse_time(e["time"]) for e in rec["evidence"][m])]
-pred = (q.get("pred") or {}).get(parser) or {}
-rows += [{"row": f"pred {m}", "start": a, "end": b} for m in ("visual", "audio") for a, b in pred.get(m, [])]
-info = out.get("audio_mask") or {}
-rows += [{"row": "masked", "start": a, "end": b} for a, b in info.get("segments_s", [])]
-
-left, right = st.columns([1, 1])
-with left, st.container(key="videobox"):
-    if source.startswith("model"):
-        data, sha = masked_video(video_path, qa, mask["target"], mask["fill"], mask["pad_s"])
-        st.video(data)
-        hash_note.caption(("✅ same waveform as the run (hash matches)" if sha == info.get("audio_sha256")
-                           else "⚠️ hash differs from the run: this is NOT exactly what the model received")
-                          + (" · control_infeasible: nothing masked" if info.get("control_infeasible") else ""))
-    else:
-        st.video(video_path)
-
-with right, st.container(key="qbox"):
-    st.markdown(f"**qa {qa}** · L{rec['level']} · {rec['capability']} · video {rec['video_id']} "
-                f"({mmss(duration)})")
-    st.markdown(rec["question"])
-    pred_answer = pred.get("answer")
-    verdict = ("" if pred_answer is None else " ✓" if pred_answer == rec["answer"] else " ✗")
-    st.markdown(f"GT: **{rec['answer']}** · pred ({parser}): **{pred_answer or '—'}**{verdict}"
-                f" · status `{out.get('status')}`")
-    st.markdown(option_lines(rec["options"], rec["answer"], pred_answer))
-    scores = q.get("scores", {})
-    table = [{"parser": p, "answer": ((q.get("pred") or {}).get(p) or {}).get("answer"), **scores.get(p, {})}
-             for p in ("strict", "permissive", "diag_no_brackets") if p in scores]
-    if table:
-        st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
-    else:
-        st.caption("run not scored yet (custom/score.py)")
-    with st.expander("Raw response", expanded=True):
-        st.code(out.get("raw_response") or out.get("error", ""), language="json", wrap_lines=True)
-    with st.expander("GT evidence"):
-        for m in ("visual", "audio"):
-            for e in rec["evidence"][m]:
-                st.markdown(f"**{m}** `{e['time']}` — {e['description']}")
-
-# full-width timeline under video and question
-if duration:
-    span = [(r["start"], r["end"]) for r in rows]
-    if zoom == "whole video" or not span:
-        domain = (0.0, duration)
-    else:
-        a, b = min(s for s, _ in span), max(e for _, e in span)
-        m = max(10.0, 0.15 * (b - a))
-        domain = (max(0.0, a - m), min(duration, b + m))
-    st.altair_chart(timeline(rows, domain), width="stretch")
+note = example_view(run, qa, parser, source, zoom)
+if note:
+    hash_note.caption(note)
