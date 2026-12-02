@@ -57,3 +57,7 @@ Finished     : 2026-11-18T15:49:46+01:00  (this session 55.0 min; since first st
 Questions    : 1027  succeeded 1023  failed 4 {'prompt_too_long': 4}
 
 Scored       : 2026-11-18T15:49:47+01:00  -> evaluation/
+
+Scored       : 2026-12-01T15:28:55+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:01:18+01:00  -> evaluation/

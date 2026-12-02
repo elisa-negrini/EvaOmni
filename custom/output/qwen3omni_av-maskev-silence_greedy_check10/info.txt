@@ -53,3 +53,7 @@ long_video_policy         : "no truncation, no frame dropping: prompts longer th
 stats_only                : false
 audio_mask                : {"target": "evidence", "fill": "silence", "pad_s": 1.0, "fade_s": 0.01, "seed": 20261118, "where": "custom/audio_mask.py, on a per-question copy of the 16 kHz waveform from qwen_omni_utils, just before the request; same length, frames untouched", "segments": "evidence: the question's audio evidence +/- pad, clipped, merged", "fill_how": "zeros", "fade": "linear, inside each segment (outside samples untouched)"}
 
+
+Scored       : 2026-12-01T15:28:50+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:01:12+01:00  -> evaluation/

@@ -1,0 +1,921 @@
+{
+ "run": "PROVA_qwen3omni_av_greedy_check10_newenv",
+ "scored": "2026-12-01T16:00:32+01:00",
+ "n_questions": 10,
+ "summary": {
+  "strict": {
+   "Level 1": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Overall": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive": {
+   "Level 1": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Overall": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive_no_free_text": {
+   "Level 1": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Overall": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "diag_no_brackets": {
+   "Level 1": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Overall": {
+    "n": 10,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  }
+ },
+ "by_capability": {
+  "strict": {
+   "Event Binding": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Temporal Alignment": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Entity Binding": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive": {
+   "Event Binding": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Temporal Alignment": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Entity Binding": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive_no_free_text": {
+   "Event Binding": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Temporal Alignment": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Entity Binding": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "diag_no_brackets": {
+   "Event Binding": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Temporal Alignment": {
+    "count": 3,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Entity Binding": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  }
+ },
+ "baselines": {
+  "always_A": {
+   "Level 1": {
+    "n": 10,
+    "Acc.": 10.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 10.0,
+    "notC,G": 0.0,
+    "notC,notG": 90.0
+   },
+   "Overall": {
+    "n": 10,
+    "Acc.": 10.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 10.0,
+    "notC,G": 0.0,
+    "notC,notG": 90.0
+   }
+  },
+  "chance": {"Level 1": {"n": 10, "Acc.": 12.5}, "Overall": {"n": 10, "Acc.": 12.5}}
+ },
+ "diagnostics": {
+  "parsing": {
+   "strict": {"parsed": 0, "unparsable": 0, "failed_or_missing": 10},
+   "permissive": {"parsed": 0, "unparsable": 0, "failed_or_missing": 10},
+   "permissive_no_free_text": {"parsed": 0, "unparsable": 0, "failed_or_missing": 10},
+   "diag_no_brackets": {"parsed": 0, "unparsable": 0, "failed_or_missing": 10}
+  },
+  "answer_sources": {"no_output": {"n": 10, "correct": 0, "letters": {"none": 10}}},
+  "stop_causes": {"no_output": 10},
+  "format_errors": {
+   "n_questions": 10,
+   "questions_with": {"no_output_or_infer_error": 10},
+   "timestamps": {},
+   "example_qa_ids": {"no_output_or_infer_error": [7, 45, 62, 190, 348, 416, 418, 459, 507, 854]}
+  },
+  "letters": {
+   "gt": {
+    "Overall": {"A": 1, "B": 1, "C": 1, "E": 1, "F": 2, "G": 3, "H": 1},
+    "Level 1": {"A": 1, "B": 1, "C": 1, "E": 1, "F": 2, "G": 3, "H": 1}
+   },
+   "strict": {"Overall": {"none": 10}, "Level 1": {"none": 10}},
+   "permissive": {"Overall": {"none": 10}, "Level 1": {"none": 10}},
+   "permissive_no_free_text": {"Overall": {"none": 10}, "Level 1": {"none": 10}},
+   "diag_no_brackets": {"Overall": {"none": 10}, "Level 1": {"none": 10}}
+  }
+ },
+ "intervals_summary": {
+  "parser": "diag_no_brackets",
+  "thresholds": {"twin_iou": 0.8, "separate_iou": 0.2, "hit_iou": 0.3, "loop_min_items": 10},
+  "Overall": {
+   "n": 10,
+   "n_with_output": 0,
+   "n_loop": 0,
+   "n_evaluable": 0,
+   "identical_lists": null,
+   "twins": null,
+   "gt_same": null,
+   "excess": null,
+   "n_gt_separate": 0,
+   "twins_among_gt_separate": null,
+   "including_readable_loops": {"n": 0, "twins": null, "gt_same": null, "excess": null},
+   "pred": {
+    "iou": null,
+    "overlap": null,
+    "gap_norm_median": null,
+    "centre_dist_norm_median": null,
+    "log2_len_ratio": null,
+    "dur_a": null,
+    "dur_v": null,
+    "frac_video_a": null,
+    "frac_video_v": null
+   },
+   "gt": {
+    "iou": null,
+    "overlap": null,
+    "gap_norm_median": null,
+    "centre_dist_norm_median": null,
+    "log2_len_ratio": null,
+    "dur_a": null,
+    "dur_v": null,
+    "share_same_ge_0.8": null,
+    "share_separate_le_0.2": null
+   },
+   "cross_iou": {"a_gt_a": null, "a_gt_v": null, "v_gt_v": null, "v_gt_a": null},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    },
+    ">=0.8": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    },
+    ">=0.9": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 0,
+    "mean_index": null,
+    "mean_index_location": null,
+    "only_gt_a": 0,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 0
+   },
+   "n_intervals": {"pred_a": {}, "pred_v": {}, "gt_a": {"1": 10}, "gt_v": {"1": 10}}
+  },
+  "Level 1": {
+   "n": 10,
+   "n_with_output": 0,
+   "n_loop": 0,
+   "n_evaluable": 0,
+   "identical_lists": null,
+   "twins": null,
+   "gt_same": null,
+   "excess": null,
+   "n_gt_separate": 0,
+   "twins_among_gt_separate": null,
+   "including_readable_loops": {"n": 0, "twins": null, "gt_same": null, "excess": null},
+   "pred": {
+    "iou": null,
+    "overlap": null,
+    "gap_norm_median": null,
+    "centre_dist_norm_median": null,
+    "log2_len_ratio": null,
+    "dur_a": null,
+    "dur_v": null,
+    "frac_video_a": null,
+    "frac_video_v": null
+   },
+   "gt": {
+    "iou": null,
+    "overlap": null,
+    "gap_norm_median": null,
+    "centre_dist_norm_median": null,
+    "log2_len_ratio": null,
+    "dur_a": null,
+    "dur_v": null,
+    "share_same_ge_0.8": null,
+    "share_separate_le_0.2": null
+   },
+   "cross_iou": {"a_gt_a": null, "a_gt_v": null, "v_gt_v": null, "v_gt_a": null},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    },
+    ">=0.8": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    },
+    ">=0.9": {
+     "twins": null,
+     "gt_same": null,
+     "excess": null,
+     "among_gt_separate": {
+      "<=0.1": {"n": 0, "twins": null},
+      "<=0.2": {"n": 0, "twins": null},
+      "<=0.3": {"n": 0, "twins": null}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 0,
+    "mean_index": null,
+    "mean_index_location": null,
+    "only_gt_a": 0,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 0
+   },
+   "n_intervals": {"pred_a": {}, "pred_v": {}, "gt_a": {"1": 10}, "gt_v": {"1": 10}}
+  },
+  "by_capability": {
+   "Entity Binding": {
+    "n": 4,
+    "n_with_output": 0,
+    "n_loop": 0,
+    "n_evaluable": 0,
+    "identical_lists": null,
+    "twins": null,
+    "gt_same": null,
+    "excess": null,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 0, "twins": null, "gt_same": null, "excess": null}
+   },
+   "Event Binding": {
+    "n": 3,
+    "n_with_output": 0,
+    "n_loop": 0,
+    "n_evaluable": 0,
+    "identical_lists": null,
+    "twins": null,
+    "gt_same": null,
+    "excess": null,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 0, "twins": null, "gt_same": null, "excess": null}
+   },
+   "Temporal Alignment": {
+    "n": 3,
+    "n_with_output": 0,
+    "n_loop": 0,
+    "n_evaluable": 0,
+    "identical_lists": null,
+    "twins": null,
+    "gt_same": null,
+    "excess": null,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 0, "twins": null, "gt_same": null, "excess": null}
+   }
+  }
+ },
+ "input": {
+  "n_questions": 10,
+  "n_recorded": 0,
+  "n_ok": 0,
+  "missing": 10,
+  "errors_by_type": {},
+  "prompt_tokens_min_max": null,
+  "video_tokens_min_max": null,
+  "audio_tokens_min_max": null,
+  "frames_min_max": null,
+  "video_seconds_min_max": null,
+  "audio_seconds_min_max": null,
+  "context_fraction_max": null
+ },
+ "questions": [
+  {
+   "qa_id": 7,
+   "video_id": "344",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "G", "visual": [[119.0, 124.0]], "audio": [[119.0, 124.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 45,
+   "video_id": "275",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "E", "visual": [[479.0, 482.0]], "audio": [[479.0, 482.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 62,
+   "video_id": "029",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "F", "visual": [[60.0, 63.0]], "audio": [[58.0, 60.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 3.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": -0.585
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 190,
+   "video_id": "202",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "C", "visual": [[64.0, 66.0]], "audio": [[63.0, 65.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 0.333,
+     "overlap": 0.5,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 348,
+   "video_id": "368",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "B", "visual": [[97.0, 99.0]], "audio": [[97.0, 100.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.585
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 416,
+   "video_id": "054",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "G", "visual": [[56.0, 59.0]], "audio": [[56.0, 59.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 418,
+   "video_id": "340",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "F", "visual": [[52.0, 54.0]], "audio": [[52.0, 55.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.585
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 459,
+   "video_id": "383",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "A", "visual": [[106.0, 116.0]], "audio": [[106.0, 112.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 6.0,
+     "dur_v": 10.0,
+     "iou": 0.6,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": -0.737
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 507,
+   "video_id": "392",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "G", "visual": [[30.0, 33.0]], "audio": [[30.0, 33.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  },
+  {
+   "qa_id": 854,
+   "video_id": "053",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "missing",
+   "answer_source": "no_output",
+   "stop_cause": null,
+   "prompt_tokens": null,
+   "n_output_tokens": null,
+   "gt": {"answer": "H", "visual": [[197.0, 200.0]], "audio": [[197.0, 200.0]]},
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": null,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": 0.0
+    },
+    "pred": null
+   }
+  }
+ ]
+}

@@ -65,3 +65,7 @@ Predicted letters (strict, overall): {"B": 1, "E": 2, "G": 3, "H": 2, "none": 2}
 Stop causes: {"natural_stop": 9, "length": 1}
 Format, questions with: {"fully_well_formed": 8, "has_missing_brackets": 1, "generation_cut_length": 1, "json_truncated": 1}
 Format, timestamps: {"strict_ok": 16, "missing_brackets": 2}
+
+Scored       : 2026-12-01T15:29:45+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:02:09+01:00  -> evaluation/

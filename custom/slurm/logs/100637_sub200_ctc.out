@@ -1,6 +1,0 @@
-job 100637 on coruscant, CUDA_VISIBLE_DEVICES=0,1,2,3, Tue Dec  1 10:46:45 CET 2026
-index, name, uuid, driver_version, memory.total [MiB]
-0, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-613bfab4-8bde-b04b-7eb9-26ecc153e6ba, 595.91.07, 97887 MiB
-1, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-9cec4d5a-4124-fa9f-05ef-f8020a59359a, 595.91.07, 97887 MiB
-2, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-33a63e44-df20-55ff-a6a0-895bca9c64f5, 595.91.07, 97887 MiB
-3, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-1f8360ba-26a4-c679-6b5c-01eaa8326198, 595.91.07, 97887 MiB

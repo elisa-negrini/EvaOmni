@@ -29,16 +29,39 @@ B.G. = 0 by construction; evaluation.txt adds the grounding of the given modalit
 Questions missing from the results file, or with a failed status, score zero
 and stay in the denominator (as in the paper, App. D.3).
 
-Also reported: an "always A" baseline, the chance baseline computed per
-question as 1/n_options, and Wilson 95% confidence intervals for accuracy.
+Also reported: an "always A" baseline and the chance baseline computed per
+question as 1/n_options. (Wilson intervals and the authors' Mean / Thr@0.3/0.5/0.7
+were reported until 2026-12-01 and are no longer.)
+
+Per scoring mode and level, besides Acc. / C.G. / B.G. (custom/NOTE.md, "Measures"):
+  IoU_a, IoU_v       mean temporal IoU of the audio / visual prediction with the GT,
+                     NOT multiplied by correctness (paper Table 5, columns A and V)
+  R@0.3_a, R@0.3_v   % of questions whose audio / visual IoU >= 0.3 (Hit; Yan et al.)
+  C,G / C,notG / notC,G / notC,notG   answer correct (C) x both IoUs >= 0.5 (G), % of
+                     all questions (paper Table 5)
+
+Descriptive measures (custom/intervals.py; video+audio runs only), on the predictions
+read by the most tolerant parser (diag_no_brackets): number of intervals per modality,
+loops, identical audio/visual lists, IoU / overlap / gap / length ratio between the
+audio and visual prediction and between the audio and visual GT, "twins"
+(IoU(pred_a, pred_v) >= 0.8) and their excess over the GT, the cross IoUs prediction x
+GT of both modalities and the anchoring of twins. Per question in "intervals",
+aggregated in "intervals_summary".
+
+Answer probabilities (runs made with --answer-logprobs / --forced-answer-from;
+custom/answer_probs.py): per question in "probs" (letters renormalised over the
+question's options, p of the answer, p of the correct letter, margin, forced readout),
+aggregated in "probs_summary" (tau = mean |logit p(answer)|, accuracy per confidence
+threshold, agreement of the forced readout with the reference).
 
 With --run-dir it reads the run's output.jsonl and writes the folder
 <run>/evaluation/:
-  results.json     summary per mode and level (all metrics, 95% CI), per-capability
-                   metrics, baselines, diagnostics, input statistics, and one entry
-                   per question (ground truth, prediction and scores in every mode)
-  evaluation.txt   readable summary: every mode vs the paper's Table 2, baselines,
-                   diagnostics
+  results.json     summary per mode and level, per-capability metrics, baselines,
+                   diagnostics, intervals_summary, probs_summary, input statistics,
+                   and one entry per question (ground truth, prediction and scores in
+                   every mode, intervals, probs)
+  evaluation.txt   readable summary: every mode vs the paper's Table 2, grounding
+                   detail, baselines, answer probabilities, intervals, diagnostics
 It also appends a line to info.txt and rebuilds custom/output/RUNS.md.
 
 Usage:
@@ -60,6 +83,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runinfo import flatten, load_outputs, pretty_json, read_records, read_run_meta  # noqa: E402
+import answer_probs  # noqa: E402
+import intervals as iv  # noqa: E402
 
 
 def _load_module(name: str, path: Path):
@@ -76,7 +101,9 @@ compute_grounded_scores = eval_example.compute_grounded_scores
 parse_evidence_interval = eval_example.parse_evidence_interval
 
 MAIN_METRICS = ("Acc.", "C.G.", "B.G.")
-ALL_METRICS = ("Acc.", "C.G.", "B.G.", "Mean", "Thr@0.3", "Thr@0.5", "Thr@0.7")
+# Grounding detail added to every summary block (see the module docstring).
+GROUNDING_DETAIL = ("IoU_a", "IoU_v", "R@0.3_a", "R@0.3_v", "C,G", "C,notG", "notC,G", "notC,notG")
+QUADRANT_IOU = 0.5  # paper Table 5: G = both modality IoUs >= 0.5
 _OPTION_RE = re.compile(r"(?m)^\s*([A-Z])\.\s")
 
 
@@ -365,37 +392,47 @@ def build_latest_for_scorer(records: list[dict], results: dict[str, dict], mode:
 
 
 # ---------------------------------------------------------------- stats
-def wilson_ci(successes: float, n: int, z: float = 1.959964) -> tuple[float, float]:
-    if n == 0:
-        return (0.0, 0.0)
-    p = successes / n
-    denom = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / denom
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
-    return (100 * max(0.0, centre - half), 100 * min(1.0, centre + half))
-
-
 def n_options(rec: dict) -> int:
     return len(_OPTION_RE.findall(rec["options"])) or 8
 
 
+def metrics_block(rows: list[dict], n_key: str = "n") -> dict:
+    """Acc. / C.G. / B.G. (means of the authors' per-question scores) and the grounding
+    detail, in %, over rows of compute_grounded_scores()["per_question"]. Failed or
+    missing answers are in the rows with IoU 0 (the authors' convention)."""
+    n = len(rows)
+    out = {n_key: n}
+    pct = lambda xs: 100 * math.fsum(xs) / n if n else 0.0  # noqa: E731
+    for m in MAIN_METRICS:
+        out[m] = pct(r["scores"][m] for r in rows)
+    out["IoU_a"] = pct(r["audio_iou"] for r in rows)
+    out["IoU_v"] = pct(r["visual_iou"] for r in rows)
+    out["R@0.3_a"] = pct(r["audio_iou"] >= iv.HIT_IOU for r in rows)
+    out["R@0.3_v"] = pct(r["visual_iou"] >= iv.HIT_IOU for r in rows)
+    g = [min(r["audio_iou"], r["visual_iou"]) >= QUADRANT_IOU for r in rows]
+    c = [bool(r["scores"]["Acc."]) for r in rows]
+    out["C,G"] = pct(ci and gi for ci, gi in zip(c, g))
+    out["C,notG"] = pct(ci and not gi for ci, gi in zip(c, g))
+    out["notC,G"] = pct(not ci and gi for ci, gi in zip(c, g))
+    out["notC,notG"] = pct(not ci and not gi for ci, gi in zip(c, g))
+    return out
+
+
 def summarise(grounded: dict) -> dict:
-    """Overall + per-level metrics with Wilson CI on accuracy."""
+    """Overall + per-level metrics."""
     rows = grounded["per_question"]
-
-    def block(subset):
-        n = len(subset)
-        out = {"n": n}
-        for m in ALL_METRICS:
-            out[m] = 100 * math.fsum(r["scores"][m] for r in subset) / n if n else 0.0
-        correct = sum(r["scores"]["Acc."] for r in subset)
-        out["Acc. 95% CI"] = wilson_ci(correct, n)
-        return out
-
     levels = sorted({str(r["level"]) for r in rows})
-    result = {f"Level {lv}": block([r for r in rows if str(r["level"]) == lv]) for lv in levels}
-    result["Overall"] = block(rows)
+    result = {f"Level {lv}": metrics_block([r for r in rows if str(r["level"]) == lv]) for lv in levels}
+    result["Overall"] = metrics_block(rows)
     return result
+
+
+def by_capability(grounded: dict) -> dict:
+    """Per-capability metrics ('count' as in the authors' breakdown)."""
+    groups: dict[str, list] = {}
+    for r in grounded["per_question"]:
+        groups.setdefault(str(r["capability"]), []).append(r)
+    return {cap: metrics_block(rows, "count") for cap, rows in groups.items()}
 
 
 def _level_groups(records):
@@ -452,7 +489,7 @@ def score_mode(records, results, mode, unasked=()):
                       for r in grounded["per_question"]},
             "parsing": {"parsed": diag["ok"], "unparsable": diag["parse_fail"],
                         "failed_or_missing": diag["infer_error_or_missing"]},
-            "by_capability": grounded["by_capability"],
+            "by_capability": by_capability(grounded),
             "scores": {str(r["qa_id"]): r["scores"] for r in grounded["per_question"]},
             "preds": {k: v["prediction"] for k, v in latest.items()}}
 
@@ -530,6 +567,269 @@ def given_modality_report(records, modes, modality: str) -> dict:
     return {"modality": modality, "by_mode": out}
 
 
+# ---------------------------------------------------------------- intervals (descriptive)
+DESCRIPTIVE_MODE = "diag_no_brackets"  # most tolerant reading of the predicted intervals
+
+
+def _raw_lists(raw: str) -> dict | None:
+    """The evidence lists exactly as written ({"visual": [time strings] or None, "audio": ...}),
+    or None when no JSON object can be read (e.g. output cut by max_tokens)."""
+    obj = _json_object(raw)
+    if obj is None:
+        return None
+    out = {}
+    for m in ("visual", "audio"):
+        items = obj.get(f"{m}_evidence")
+        out[m] = [it.get("time") if isinstance(it, dict) else it for it in items] if isinstance(items, list) else None
+    return out
+
+
+def question_intervals(rec: dict, res: dict | None, pred: dict | None, t: float | None) -> dict:
+    """Per-question descriptive block. pred: the DESCRIPTIVE_MODE prediction (or None).
+    gt: annotated evidence; pred: None if the question has no successful output."""
+    gt_a = iv.union(_intervals(rec["evidence"]["audio"]))
+    gt_v = iv.union(_intervals(rec["evidence"]["visual"]))
+    out = {"video_seconds": t,
+           "gt": {"n_a": len(rec["evidence"]["audio"]), "n_v": len(rec["evidence"]["visual"]),
+                  **iv.pair_stats(gt_a, gt_v, t)},
+           "pred": None}
+    if not res or res.get("status") != "ok":
+        return out
+    lists = _raw_lists(res.get("raw_response", ""))
+    n_a = len(lists["audio"]) if lists and lists["audio"] is not None else None
+    n_v = len(lists["visual"]) if lists and lists["visual"] is not None else None
+    # runs before 2026-11-16 have only finish_reason (as in format_report / stop_cause_counts)
+    cause = res.get("stop_cause") or ("length" if res.get("finish_reason") == "length" else "natural_stop")
+    loop = cause != "natural_stop" or max(n_a or 0, n_v or 0) >= iv.LOOP_MIN_ITEMS
+    p_a = iv.union(pred.get("audio_evidence", [])) if pred else []
+    p_v = iv.union(pred.get("visual_evidence", [])) if pred else []
+    both = iv.union(p_a + p_v)
+    cross = {"a_gt_a": iv.iou(p_a, gt_a), "a_gt_v": iv.iou(p_a, gt_v),
+             "v_gt_v": iv.iou(p_v, gt_v), "v_gt_a": iv.iou(p_v, gt_a)}
+    anchor_a, anchor_v = iv.iou(both, gt_a), iv.iou(both, gt_v)
+    lb = iv.length(both)
+    # location-only index: share of the predicted time inside GT_a minus inside GT_v
+    # (the IoU index also depends on how long each GT is)
+    loc = ((iv.intersection_length(both, gt_a) - iv.intersection_length(both, gt_v)) / lb) if lb > 0 else None
+    out["pred"] = {
+        "n_a": n_a, "n_v": n_v, "loop": loop,
+        "identical_lists": (lists["audio"] == lists["visual"]
+                            if lists and lists["audio"] is not None and lists["visual"] is not None else None),
+        "evaluable": bool(p_a) and bool(p_v) and not loop,
+        **iv.pair_stats(p_a, p_v, t),
+        "frac_video_a": iv.clipped_length(p_a, t) / t if t else None,
+        "frac_video_v": iv.clipped_length(p_v, t) / t if t else None,
+        "cross_iou": cross,
+        "hit_a": cross["a_gt_a"] >= iv.HIT_IOU, "hit_v": cross["v_gt_v"] >= iv.HIT_IOU,
+        # union of the audio and visual prediction vs each GT (anchoring of twins)
+        "anchor": {"iou_gt_a": anchor_a, "iou_gt_v": anchor_v, "index": anchor_a - anchor_v,
+                   "index_location": loc},
+        "both_lists_nonempty": bool(p_a) and bool(p_v),
+    }
+    return out
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return math.fsum(xs) / len(xs) if xs else None
+
+
+def _median(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    k = len(xs) // 2
+    return xs[k] if len(xs) % 2 else (xs[k - 1] + xs[k]) / 2
+
+
+def _share(k: int, n: int):
+    return 100 * k / n if n else None
+
+
+def _hist(values) -> dict:
+    counts = {b: 0 for b in iv.BUCKETS}
+    for v in values:
+        counts[iv.bucket(v)] += 1
+    return {b: c for b, c in counts.items() if c}
+
+
+def intervals_group(items: list[dict], compact: bool = False) -> dict:
+    """Aggregate of per-question interval blocks. Geometry means are over the
+    'evaluable' questions (successful output, both predicted lists non-empty after the
+    tolerant parser, no loop); GT values are on the SAME questions, so that predictions
+    and GT are compared pairwise. Shares in %."""
+    with_pred = [x for x in items if x["pred"] is not None]
+    ev = [x for x in with_pred if x["pred"]["evaluable"]]
+    P = lambda x: x["pred"]  # noqa: E731
+    G = lambda x: x["gt"]  # noqa: E731
+
+    def twins_block(t_twin):
+        twins = sum(P(x)["iou"] >= t_twin for x in ev)
+        same = sum(G(x)["iou"] >= t_twin for x in ev)
+        blk = {"twins": _share(twins, len(ev)), "gt_same": _share(same, len(ev)),
+               "excess": (_share(twins, len(ev)) - _share(same, len(ev))) if ev else None,
+               "among_gt_separate": {}}
+        for s in iv.SEPARATE_GRID:
+            sep = [x for x in ev if G(x)["iou"] <= s]
+            blk["among_gt_separate"][f"<={s}"] = {"n": len(sep),
+                                                  "twins": _share(sum(P(x)["iou"] >= t_twin for x in sep), len(sep))}
+        return blk
+
+    main = twins_block(iv.TWIN_IOU)
+    sep_main = [x for x in ev if G(x)["iou"] <= iv.SEPARATE_IOU]
+    # sensitivity: loops included when their lists are readable (e.g. --constrained json runs)
+    wl = [x for x in with_pred if P(x)["both_lists_nonempty"]]
+    incl_loops = {"n": len(wl), "twins": _share(sum(P(x)["iou"] >= iv.TWIN_IOU for x in wl), len(wl)),
+                  "gt_same": _share(sum(G(x)["iou"] >= iv.TWIN_IOU for x in wl), len(wl))}
+    incl_loops["excess"] = (incl_loops["twins"] - incl_loops["gt_same"]) if wl else None
+    out = {"n": len(items), "n_with_output": len(with_pred),
+           "n_loop": sum(P(x)["loop"] for x in with_pred), "n_evaluable": len(ev),
+           "identical_lists": _share(sum(P(x)["identical_lists"] is True for x in ev), len(ev)),
+           "twins": main["twins"], "gt_same": main["gt_same"], "excess": main["excess"],
+           "n_gt_separate": len(sep_main),
+           "twins_among_gt_separate": main["among_gt_separate"][f"<={iv.SEPARATE_IOU}"]["twins"],
+           "including_readable_loops": incl_loops}
+    if compact:
+        return out
+    S = [x for x in sep_main if P(x)["iou"] >= iv.TWIN_IOU]
+    hit_a = [P(x)["anchor"]["iou_gt_a"] > 0 for x in S]
+    hit_v = [P(x)["anchor"]["iou_gt_v"] > 0 for x in S]
+    geo = lambda get: {  # noqa: E731
+        "iou": _mean(get(x)["iou"] for x in ev), "overlap": _mean(get(x)["overlap"] for x in ev),
+        "gap_norm_median": _median(get(x)["gap_norm"] for x in ev),
+        "centre_dist_norm_median": _median(get(x)["centre_dist_norm"] for x in ev),
+        "log2_len_ratio": _mean(get(x)["log2_len_ratio"] for x in ev),
+        "dur_a": _mean(get(x)["dur_a"] for x in ev), "dur_v": _mean(get(x)["dur_v"] for x in ev)}
+    out.update({
+        "pred": {**geo(P), "frac_video_a": _mean(P(x)["frac_video_a"] for x in ev),
+                 "frac_video_v": _mean(P(x)["frac_video_v"] for x in ev)},
+        "gt": {**geo(G), "share_same_ge_0.8": main["gt_same"],
+               "share_separate_le_0.2": _share(len(sep_main), len(ev))},
+        "cross_iou": {k: (100 * v if (v := _mean(P(x)["cross_iou"][k] for x in ev)) is not None else None)
+                      for k in ("a_gt_a", "a_gt_v", "v_gt_v", "v_gt_a")},
+        "sensitivity": {f">={t}": twins_block(t) for t in iv.TWIN_GRID},
+        "anchoring_twins_gt_separate": {
+            "n": len(S), "mean_index": _mean(P(x)["anchor"]["index"] for x in S),
+            "mean_index_location": _mean(P(x)["anchor"]["index_location"] for x in S),
+            "only_gt_a": sum(a and not v for a, v in zip(hit_a, hit_v)),
+            "only_gt_v": sum(v and not a for a, v in zip(hit_a, hit_v)),
+            "both": sum(a and v for a, v in zip(hit_a, hit_v)),
+            "none": sum(not a and not v for a, v in zip(hit_a, hit_v))},
+        "n_intervals": {"pred_a": _hist(P(x)["n_a"] for x in with_pred),
+                        "pred_v": _hist(P(x)["n_v"] for x in with_pred),
+                        "gt_a": _hist(G(x)["n_a"] for x in items), "gt_v": _hist(G(x)["n_v"] for x in items)},
+    })
+    return out
+
+
+def intervals_summary(records: list[dict], blocks: dict[str, dict]) -> dict:
+    by_level = {name: intervals_group([blocks[str(r["qa_id"])] for r in rs])
+                for name, rs in _level_groups(records).items()}
+    caps: dict[str, list] = {}
+    for r in records:
+        caps.setdefault(r["capability"], []).append(blocks[str(r["qa_id"])])
+    return {"parser": DESCRIPTIVE_MODE,
+            "thresholds": {"twin_iou": iv.TWIN_IOU, "separate_iou": iv.SEPARATE_IOU,
+                           "hit_iou": iv.HIT_IOU, "loop_min_items": iv.LOOP_MIN_ITEMS},
+            **by_level,
+            "by_capability": {c: intervals_group(b, compact=True) for c, b in sorted(caps.items())}}
+
+
+# ---------------------------------------------------------------- answer probabilities
+CONFIDENCE_GRID = (0.3, 0.5, 0.7, 0.9)
+
+
+def _letter_probs(letters: dict | None, answer: str | None, gt: str) -> dict | None:
+    p = answer_probs.renormalise(letters) if letters else None
+    if p is None:
+        return None
+    top = sorted(p.values(), reverse=True)
+    return {"p": p, "argmax": max(p, key=p.get), "p_answer": p.get(answer) if answer else None,
+            "p_gt": p.get(gt), "margin": top[0] - (top[1] if len(top) > 1 else 0.0)}
+
+
+def question_probs(rec: dict, res: dict | None) -> dict | None:
+    """Per-question probabilities (None if the run stored none)."""
+    if not res or res.get("status") != "ok":
+        return None
+    out = {}
+    alp = res.get("answer_logprobs")
+    if isinstance(alp, dict):
+        if alp.get("found"):
+            answer = alp["chosen"].strip() if alp.get("chosen_is_letter") else None
+            lp = _letter_probs(alp.get("letters"), answer, rec["answer"])
+            out["generation"] = {"found": True, "answer": answer, **(lp or {}),
+                                 "letter_mass": alp.get("letter_mass"),
+                                 "missing_letters": alp.get("missing_letters")}
+        else:
+            out["generation"] = {"found": False, "reason": alp.get("reason")}
+    fa = res.get("forced_answer")
+    if isinstance(fa, dict):
+        if fa.get("found"):
+            ref = fa["reference_answer"]
+            lp = _letter_probs(fa.get("letters"), ref, rec["answer"]) or {}
+            blk = {"found": True, "reference_answer": ref, **lp, "letter_mass": fa.get("letter_mass"),
+                   "prefix_tokens_match": fa.get("prefix_tokens_match")}
+            ref_lp = _letter_probs(fa.get("reference_letters"), ref, rec["answer"])
+            if ref_lp and lp.get("p_answer") is not None:
+                # > 0: this run's input supports the reference answer less than the reference input did
+                blk["reference_p_answer"] = ref_lp["p_answer"]
+                blk["delta_logit"] = (answer_probs.clipped_logit(ref_lp["p_answer"])
+                                      - answer_probs.clipped_logit(lp["p_answer"]))
+            out["forced"] = blk
+        else:
+            out["forced"] = {"found": False, "reason": fa.get("reason")}
+    return out or None
+
+
+def probs_group(rows: list[tuple[dict, dict | None]]) -> dict | None:
+    """rows: (annotation record, per-question probs block). None if no probabilities."""
+    gen = [(r, q["generation"]) for r, q in rows if q and q.get("generation", {}).get("found")]
+    frc = [(r, q["forced"]) for r, q in rows if q and "forced" in q]
+    if not gen and not frc:
+        return None
+    out = {"n": len(rows)}
+    if gen:
+        pa = [(r, g) for r, g in gen if g.get("p_answer") is not None]
+        out["generation"] = {
+            "n_found": len(gen),
+            "n_not_found": sum(1 for _, q in rows if q and q.get("generation") and not q["generation"].get("found")),
+            "mean_p_answer": _mean(g["p_answer"] for _, g in pa),
+            "median_p_answer": _median(g["p_answer"] for _, g in pa),
+            "mean_p_gt": _mean(g.get("p_gt") for _, g in gen),
+            "mean_margin": _mean(g.get("margin") for _, g in gen),
+            "tau": _mean(abs(answer_probs.clipped_logit(g["p_answer"])) for _, g in pa),
+            "mean_letter_mass": _mean(g.get("letter_mass") for _, g in gen),
+            "n_with_missing_letters": sum(bool(g.get("missing_letters")) for _, g in gen),
+            "acc_at_answer_position": _share(sum(g["answer"] == r["answer"] for r, g in pa), len(pa)),
+            "by_confidence": {f">={t}": {"n": len(sel := [(r, g) for r, g in pa if g["p_answer"] >= t]),
+                                         "acc": _share(sum(g["answer"] == r["answer"] for r, g in sel), len(sel))}
+                              for t in CONFIDENCE_GRID},
+        }
+    if frc:
+        ok = [(r, f) for r, f in frc if f.get("found")]
+        # deltas only where the forced prompt ends with exactly the reference's tokens
+        with_ref = [f for _, f in ok if "delta_logit" in f and f.get("prefix_tokens_match") is not False]
+        out["forced"] = {
+            "n": len(frc), "n_found": len(ok),
+            "n_prefix_tokens_mismatch": sum(f.get("prefix_tokens_match") is False for _, f in ok),
+            "mean_p_reference_answer": _mean(f.get("p_answer") for _, f in ok),
+            "argmax_is_reference_answer": _share(sum(f.get("argmax") == f["reference_answer"] for _, f in ok), len(ok)),
+            "n_with_reference_p": len(with_ref),
+            "mean_delta_logit": _mean(f["delta_logit"] for f in with_ref),
+            "mean_abs_delta_logit": _mean(abs(f["delta_logit"]) for f in with_ref),
+            "max_abs_delta_p": max((abs(f["p_answer"] - f["reference_p_answer"]) for f in with_ref), default=None),
+            "mean_abs_delta_p": _mean(abs(f["p_answer"] - f["reference_p_answer"]) for f in with_ref),
+        }
+    return out
+
+
+def probs_summary(records: list[dict], blocks: dict[str, dict | None]) -> dict | None:
+    out = {name: probs_group([(r, blocks.get(str(r["qa_id"]))) for r in rs])
+           for name, rs in _level_groups(records).items()}
+    return out if out.get("Overall") else None
+
+
 def score_records(records: list[dict], results: dict[str, dict],
                   video_seconds: dict[str, float] | None = None, input_mode: str = "av") -> dict:
     """Everything that results.json holds except run name and input statistics.
@@ -538,6 +838,14 @@ def score_records(records: list[dict], results: dict[str, dict],
     unasked = UNASKED_BY_INPUT.get(input_mode, ())
     modes = {m: score_mode(records, results, m, unasked) for m in MODES}
     sources = answer_source_report(records, results)
+    vsec = video_seconds or {}
+    # Descriptive interval measures: video+audio runs only (in v/a/t runs one or both
+    # lists are not asked for, so audio-vs-visual comparisons are meaningless).
+    iblocks = ({str(r["qa_id"]): question_intervals(r, results.get(str(r["qa_id"])),
+                                                    modes[DESCRIPTIVE_MODE]["preds"].get(str(r["qa_id"])),
+                                                    vsec.get(r["video_id"]))
+                for r in records} if not unasked else None)
+    pblocks = {str(r["qa_id"]): question_probs(r, results.get(str(r["qa_id"]))) for r in records}
     questions = []
     for rec in records:
         key = str(rec["qa_id"])
@@ -559,12 +867,14 @@ def score_records(records: list[dict], results: dict[str, dict],
                          if (p := modes[m]["preds"].get(key)) else None) for m in MODES},
             "scores": {m: {k: modes[m]["scores"][key][k] for k in MAIN_METRICS} for m in MODES},
         })
+        if iblocks is not None:
+            q["intervals"] = iblocks[key]
         questions.append(q)
     letters = {"gt": letter_distribution(records, lambda r: r["answer"])}
     for m in MODES:
         letters[m] = letter_distribution(records, lambda r, m=m: (modes[m]["preds"].get(str(r["qa_id"]))
                                                                    or {}).get("answer"))
-    return _rounded({
+    out = _rounded({
         "n_questions": len(records),
         "summary": {m: modes[m]["summary"] for m in MODES},
         "by_capability": {m: modes[m]["by_capability"] for m in MODES},
@@ -580,8 +890,19 @@ def score_records(records: list[dict], results: dict[str, dict],
         **({"input_mode": input_mode, "unasked_evidence_scored_empty": list(unasked)} if unasked else {}),
         **({"given_modality": given_modality_report(records, modes, GIVEN_MODALITY[input_mode])}
            if input_mode in GIVEN_MODALITY else {}),
+        **({"intervals_summary": intervals_summary(records, iblocks)} if iblocks is not None else {}),
         "questions": questions,
     })
+    # Probabilities keep 6 decimals (3 would turn p in [0.9995, 1) into 1.0 and hide the
+    # small differences the forced readout is checked on).
+    ps = probs_summary(records, pblocks)
+    if ps:
+        out = {**{k: v for k, v in out.items() if k != "questions"}, "probs_summary": _rounded(ps, 6),
+               "questions": out["questions"]}
+    for q in out["questions"]:
+        if pblocks[str(q["qa_id"])] is not None:
+            q["probs"] = _rounded(pblocks[str(q["qa_id"])], 6)
+    return out
 
 
 def score_file(results_path: Path, annotation: Path) -> dict:
@@ -622,8 +943,11 @@ def run_scores(run_dir: Path) -> dict | None:
         res = json.loads(new.read_text(encoding="utf-8"))
         if "summary" not in res:
             return None  # stats-only run
+        ov_i = (res.get("intervals_summary") or {}).get("Overall") or {}
+        ov_p = ((res.get("probs_summary") or {}).get("Overall") or {}).get("generation") or {}
         return {"summary": res["summary"],
-                "questions": {m: {q["qa_id"]: q["scores"][m] for q in res["questions"]} for m in res["summary"]}}
+                "questions": {m: {q["qa_id"]: q["scores"][m] for q in res["questions"]} for m in res["summary"]},
+                "twins": ov_i.get("twins"), "mean_p_answer": ov_p.get("mean_p_answer")}
     if old.exists():
         sc = json.loads(old.read_text(encoding="utf-8"))
         modes = [m for m in MODES if m in sc]
@@ -653,19 +977,24 @@ def rebuild_runs_md() -> None:
             ov = {m: v["Overall"] for m, v in sc["summary"].items()}
             cells = [fmt(ov["strict"]), fmt(ov["permissive"]),
                      f"{ov['permissive_no_free_text']['Acc.']:.1f}" if "permissive_no_free_text" in ov else "-",
-                     fmt(ov["diag_no_brackets"]) if "diag_no_brackets" in ov else "-"]
+                     fmt(ov["diag_no_brackets"]) if "diag_no_brackets" in ov else "-",
+                     f"{sc['twins']:.1f}" if sc.get("twins") is not None else "-",
+                     f"{sc['mean_p_answer']:.3f}" if sc.get("mean_p_answer") is not None else "-"]
         else:
-            cells = ["(stats only)" if st.get("stats_only") else "(not scored)"] * 2 + ["-", "-"]
+            cells = ["(stats only)" if st.get("stats_only") else "(not scored)"] * 2 + ["-"] * 4
         desc = rt["description"].replace("|", "/").replace("\n", " ")
         rows.append((rt["started"], f"| {d.name} | {rt['started'][:16].replace('T', ' ')} | {n} | {desc} | "
                      + " | ".join(cells) + f" | {n_ok} / {n - n_ok} |\n"))
     head = ["# Runs\n", "\n",
-            "All scores are percentages over the run's subset (failed questions = 0). The last score column is "
-            "DIAGNOSTIC ONLY (permissive + timestamps without square brackets accepted). See each run's "
-            "evaluation/ folder for details.\n", "\n",
+            "Acc / C.G. / B.G. are percentages over the run's subset (failed questions = 0). The diag no-brackets "
+            "column is DIAGNOSTIC ONLY (permissive + timestamps without square brackets accepted). "
+            "twins % = questions whose predicted audio and visual intervals have IoU >= 0.8, among those with "
+            "both lists non-empty and no loop (video+audio runs; tolerant parser). mean p(answer) = mean "
+            "probability of the model's answer letter, renormalised over the options (runs with "
+            "--answer-logprobs). See each run's evaluation/ folder for details.\n", "\n",
             "| run | date | n | description | strict Acc / C.G. / B.G. | permissive Acc / C.G. / B.G. "
-            "| no-free-text Acc | diag no-brackets Acc / C.G. / B.G. | ok / failed |\n",
-            "|---|---|---:|---|---|---|---:|---|---|\n"]
+            "| no-free-text Acc | diag no-brackets Acc / C.G. / B.G. | twins % | mean p(answer) | ok / failed |\n",
+            "|---|---|---:|---|---|---|---:|---|---:|---:|---|\n"]
     RUNS_MD.write_text("".join(head + [r for _, r in sorted(rows)]), encoding="utf-8")
 
 
@@ -687,6 +1016,102 @@ MODE_LABELS = {"strict": "STRICT", "permissive": "PERMISSIVE",
                "permissive_no_free_text": "PERMISSIVE, NO FREE TEXT",
                "diag_no_brackets": "DIAGNOSTIC ONLY: permissive + timestamps without [] accepted"}
 LEVELS = ("Level 1", "Level 2", "Level 3", "Overall")
+
+
+def _f(v, fmt="{:.1f}", none="-"):
+    """Format v; None -> '-' padded to the field width of fmt (keeps table columns aligned)."""
+    if v is not None:
+        return fmt.format(v)
+    m = re.match(r"\{:[+-]?(\d+)", fmt)
+    return none.rjust(int(m.group(1))) if m else none
+
+
+def format_grounding_detail(res: dict) -> list[str]:
+    L = ["", "GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied "
+             "by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5",
+         f"  {'':26s}" + "".join(f"{k.replace('not', '¬'):>9s}" for k in GROUNDING_DETAIL)]
+    for mode in ("strict", "permissive", DESCRIPTIVE_MODE):
+        for lv in LEVELS:
+            b = res["summary"][mode].get(lv)
+            if b is not None:
+                L.append(f"  {mode:17s}{lv:9s}" + "".join(f"{b[k]:9.1f}" for k in GROUNDING_DETAIL))
+    return L
+
+
+def format_probs(ps: dict | None) -> list[str]:
+    if not ps:
+        return []
+    L = ["", "ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)"]
+    if any((ps.get(lv) or {}).get("generation") for lv in LEVELS):
+        L.append(f"  generation   {'n':>5s}{'p(ans)':>8s}{'median':>8s}{'p(GT)':>8s}{'margin':>8s}{'tau':>7s}"
+                 f"{'mass':>7s}{'acc@pos':>9s}   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9")
+        for lv in LEVELS:
+            g = (ps.get(lv) or {}).get("generation")
+            if not g:
+                continue
+            conf = " / ".join(f"{_f(c['acc'])} ({c['n']})" for c in g["by_confidence"].values())
+            L.append(f"  {lv:12s} {g['n_found']:5d}{_f(g['mean_p_answer'], '{:8.3f}')}"
+                     f"{_f(g['median_p_answer'], '{:8.3f}')}{_f(g['mean_p_gt'], '{:8.3f}')}"
+                     f"{_f(g['mean_margin'], '{:8.3f}')}{_f(g['tau'], '{:7.2f}')}{_f(g['mean_letter_mass'], '{:7.3f}')}"
+                     f"{_f(g['acc_at_answer_position'], '{:9.1f}')}   {conf}")
+        ov = ps["Overall"].get("generation") or {}
+        if ov:
+            L.append(f"  answer position not found: {ov['n_not_found']}; questions with a letter outside the "
+                     f"top-20: {ov['n_with_missing_letters']}")
+    fo = (ps.get("Overall") or {}).get("forced")
+    if fo:
+        L += ["  forced readout (reference run's text before its answer letter, on this run's input):",
+              f"    n {fo['n']}, found {fo['n_found']}, prefix tokens mismatching {fo['n_prefix_tokens_mismatch']}, "
+              f"mean p(reference answer) {_f(fo['mean_p_reference_answer'], '{:.3f}')}, "
+              f"argmax = reference answer {_f(fo['argmax_is_reference_answer'])}%",
+              f"    vs the reference's own p (n {fo['n_with_reference_p']}, prefix tokens matching): mean delta logit "
+              f"{_f(fo['mean_delta_logit'], '{:+.4f}')}, mean |delta logit| {_f(fo['mean_abs_delta_logit'], '{:.4f}')}, "
+              f"mean |delta p| {_f(fo['mean_abs_delta_p'], '{:.4f}')}, max |delta p| {_f(fo['max_abs_delta_p'], '{:.4f}')}"
+              "   (delta logit = logit p_reference - logit p_this_run; > 0 = less support here)"]
+    return L
+
+
+def format_intervals(isum: dict | None) -> list[str]:
+    if not isum:
+        return []
+    th = isum["thresholds"]
+    L = ["", f"INTERVALS (descriptive; parser {isum['parser']}; custom/intervals.py). twins = IoU(pred audio, pred "
+             f"visual) >= {th['twin_iou']}; GT same = IoU(GT audio, GT visual) >= {th['twin_iou']}; GT separate = "
+             f"IoU <= {th['separate_iou']}; loop = >= {th['loop_min_items']} intervals or cut by max_tokens.",
+         "  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, "
+         "eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.",
+         f"  {'':12s}{'n':>6s}{'loops':>6s}{'eval':>6s}{'identical':>10s}{'twins':>7s}{'GT same':>8s}{'excess':>8s}"
+         f"{'GT sep':>7s}{'twins|sep':>10s}{'IoU p':>7s}{'IoU GT':>7s}"]
+    for lv in LEVELS:
+        g = isum.get(lv)
+        if not g:
+            continue
+        L.append(f"  {lv:12s}{g['n']:6d}{g['n_loop']:6d}{g['n_evaluable']:6d}{_f(g['identical_lists'], '{:10.1f}')}"
+                 f"{_f(g['twins'], '{:7.1f}')}{_f(g['gt_same'], '{:8.1f}')}{_f(g['excess'], '{:+8.1f}')}"
+                 f"{g['n_gt_separate']:7d}{_f(g['twins_among_gt_separate'], '{:10.1f}')}"
+                 f"{_f(g['pred']['iou'], '{:7.2f}')}{_f(g['gt']['iou'], '{:7.2f}')}")
+    ov = isum.get("Overall")
+    if ov:
+        cx = ov["cross_iou"]
+        an = ov["anchoring_twins_gt_separate"]
+        il = ov["including_readable_loops"]
+        L += [f"  Overall, loops included when their lists are readable (n {il['n']}): twins {_f(il['twins'])}, "
+              f"GT same {_f(il['gt_same'])}, excess {_f(il['excess'], '{:+.1f}')}",
+              f"  Overall, evaluable questions only, {isum['parser']} parser (NOT the IoU_a / IoU_v above, which are "
+              f"over all questions): mean IoU x 100 pred_a-GT_a {_f(cx['a_gt_a'])}, pred_a-GT_v {_f(cx['a_gt_v'])}, "
+              f"pred_v-GT_v {_f(cx['v_gt_v'])}, pred_v-GT_a {_f(cx['v_gt_a'])}",
+              f"    pred: overlap {_f(ov['pred']['overlap'], '{:.2f}')}, log2 len ratio a/v "
+              f"{_f(ov['pred']['log2_len_ratio'], '{:+.2f}')}, video claimed a/v {_f(ov['pred']['frac_video_a'], '{:.3f}')}"
+              f" / {_f(ov['pred']['frac_video_v'], '{:.3f}')}; GT: overlap {_f(ov['gt']['overlap'], '{:.2f}')}, "
+              f"log2 len ratio a/v {_f(ov['gt']['log2_len_ratio'], '{:+.2f}')}",
+              f"    twins with separate GT (n {an['n']}): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) "
+              f"{_f(an['mean_index'], '{:+.3f}')} (also depends on the GT lengths), mean of share of P inside GT_a "
+              f"- inside GT_v {_f(an['mean_index_location'], '{:+.3f}')} (location only); P = union of the audio and "
+              f"visual prediction; P overlaps only GT_a {an['only_gt_a']}, only GT_v {an['only_gt_v']}, both "
+              f"{an['both']}, neither {an['none']} questions",
+              "    n intervals per question, pred a / pred v / GT a / GT v: "
+              + " / ".join(json.dumps(ov["n_intervals"][k]) for k in ("pred_a", "pred_v", "gt_a", "gt_v"))]
+    return L
 
 
 def format_evaluation(res: dict, title: str, scored: str, meta: dict | None = None) -> str:
@@ -720,7 +1145,7 @@ def format_evaluation(res: dict, title: str, scored: str, meta: dict | None = No
     if res["n_questions"] != 1027:
         L += [f"WARNING: {res['n_questions']} questions, not the full benchmark; "
               "the paper's numbers are on all 1027 questions.", ""]
-    L += [f"{'':12s}{'Acc.':>14s}{'C.G.':>14s}{'B.G.':>14s}{'n':>7s}   Acc. 95% CI", "PAPER"]
+    L += [f"{'':12s}{'Acc.':>14s}{'C.G.':>14s}{'B.G.':>14s}{'n':>7s}", "PAPER"]
     for lv in LEVELS:
         L.append(f"  {lv:10s}" + "".join(f"{v:14.1f}" for v in paper[lv]))
     for mode, summ in res["summary"].items():
@@ -733,8 +1158,8 @@ def format_evaluation(res: dict, title: str, scored: str, meta: dict | None = No
                 continue
             cells = "".join((f"{f'{b[m]:.1f} ({b[m] - q:+.1f})':>14s}" if show_diff else f"{b[m]:14.1f}")
                             for m, q in zip(MAIN_METRICS, paper[lv]))
-            lo, hi = b["Acc. 95% CI"]
-            L.append(f"  {lv:10s}{cells}{b['n']:7d}   [{lo:.1f}, {hi:.1f}]")
+            L.append(f"  {lv:10s}{cells}{b['n']:7d}")
+    L += format_grounding_detail(res)
     if "given_modality" in res:
         gm = res["given_modality"]
         L += ["", f"GROUNDING OF THE GIVEN MODALITY ({gm['modality']}) ALONE",
@@ -754,6 +1179,8 @@ def format_evaluation(res: dict, title: str, scored: str, meta: dict | None = No
         if lv in bl["chance"]:
             L.append(f"  {lv:10s}  always 'A' {bl['always_A'][lv]['Acc.']:5.1f}   "
                      f"chance {bl['chance'][lv]['Acc.']:5.1f}")
+    L += format_probs(res.get("probs_summary"))
+    L += format_intervals(res.get("intervals_summary"))
     dg = res["diagnostics"]
     L += ["", "DIAGNOSTICS",
           "  answer sources (permissive): " + json.dumps(

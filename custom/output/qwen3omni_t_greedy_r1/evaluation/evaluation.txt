@@ -3,7 +3,7 @@ Modality ablation run 1 of 2: text only (question and options), all 1027 questio
 
 Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
 Subset   : full (n=1027)   decoding: greedy   input: t   seed: 1234
-Scored   : 2026-11-17T16:57:48+01:00
+Scored   : 2026-12-01T16:02:17+01:00
 Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
 INPUT    : t only (question and options, no video, no audio). The PAPER rows are Table 2 (video+audio input),
            shown for reference only, no differences printed.
@@ -11,7 +11,7 @@ INPUT    : t only (question and options, no video, no audio). The PAPER rows are
            Evidence lists the prompt does not ask for are scored as empty: C.G. <= Acc./2, B.G. = 0.
 Values in %. Failed or missing answers count 0.
 
-                      Acc.          C.G.          B.G.      n   Acc. 95% CI
+                      Acc.          C.G.          B.G.      n
 PAPER
   Level 1             28.6           5.1           0.6
   Level 2             22.4           3.4           0.4
@@ -19,28 +19,43 @@ PAPER
   Overall             25.2           4.0           0.4
 
 STRICT   (parsed 1027, unparsable 0, failed/missing 0)
-  Level 1              8.5           0.0           0.0    436   [6.2, 11.5]
-  Level 2              9.4           0.0           0.0    438   [7.0, 12.5]
-  Level 3              3.3           0.0           0.0    153   [1.4, 7.4]
-  Overall              8.1           0.0           0.0   1027   [6.6, 9.9]
+  Level 1              8.5           0.0           0.0    436
+  Level 2              9.4           0.0           0.0    438
+  Level 3              3.3           0.0           0.0    153
+  Overall              8.1           0.0           0.0   1027
 
 PERMISSIVE   (parsed 1027, unparsable 0, failed/missing 0)
-  Level 1              8.5           0.0           0.0    436   [6.2, 11.5]
-  Level 2              9.4           0.0           0.0    438   [7.0, 12.5]
-  Level 3              3.3           0.0           0.0    153   [1.4, 7.4]
-  Overall              8.1           0.0           0.0   1027   [6.6, 9.9]
+  Level 1              8.5           0.0           0.0    436
+  Level 2              9.4           0.0           0.0    438
+  Level 3              3.3           0.0           0.0    153
+  Overall              8.1           0.0           0.0   1027
 
 PERMISSIVE, NO FREE TEXT   (parsed 1027, unparsable 0, failed/missing 0)
-  Level 1              8.5           0.0           0.0    436   [6.2, 11.5]
-  Level 2              9.4           0.0           0.0    438   [7.0, 12.5]
-  Level 3              3.3           0.0           0.0    153   [1.4, 7.4]
-  Overall              8.1           0.0           0.0   1027   [6.6, 9.9]
+  Level 1              8.5           0.0           0.0    436
+  Level 2              9.4           0.0           0.0    438
+  Level 3              3.3           0.0           0.0    153
+  Overall              8.1           0.0           0.0   1027
 
 DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1027, unparsable 0, failed/missing 0)
-  Level 1              8.5           0.0           0.0    436   [6.2, 11.5]
-  Level 2              9.4           0.0           0.0    438   [7.0, 12.5]
-  Level 3              3.3           0.0           0.0    153   [1.4, 7.4]
-  Overall              8.1           0.0           0.0   1027   [6.6, 9.9]
+  Level 1              8.5           0.0           0.0    436
+  Level 2              9.4           0.0           0.0    438
+  Level 3              3.3           0.0           0.0    153
+  Overall              8.1           0.0           0.0   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1        0.0      0.0      0.0      0.0      0.0      8.5      0.0     91.5
+  strict           Level 2        0.0      0.0      0.0      0.0      0.0      9.4      0.0     90.6
+  strict           Level 3        0.0      0.0      0.0      0.0      0.0      3.3      0.0     96.7
+  strict           Overall        0.0      0.0      0.0      0.0      0.0      8.1      0.0     91.9
+  permissive       Level 1        0.0      0.0      0.0      0.0      0.0      8.5      0.0     91.5
+  permissive       Level 2        0.0      0.0      0.0      0.0      0.0      9.4      0.0     90.6
+  permissive       Level 3        0.0      0.0      0.0      0.0      0.0      3.3      0.0     96.7
+  permissive       Overall        0.0      0.0      0.0      0.0      0.0      8.1      0.0     91.9
+  diag_no_brackets Level 1        0.0      0.0      0.0      0.0      0.0      8.5      0.0     91.5
+  diag_no_brackets Level 2        0.0      0.0      0.0      0.0      0.0      9.4      0.0     90.6
+  diag_no_brackets Level 3        0.0      0.0      0.0      0.0      0.0      3.3      0.0     96.7
+  diag_no_brackets Overall        0.0      0.0      0.0      0.0      0.0      8.1      0.0     91.9
 
 BASELINES (Acc.)
   Level 1     always 'A'  11.7   chance  12.5

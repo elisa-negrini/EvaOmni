@@ -1,0 +1,2450 @@
+{
+ "qa_id": 72,
+ "video_id": "002",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:24:56+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 556.01,
+  "frames": 556,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 556.01,
+  "audio_peak": 0.5866917967796326,
+  "preprocess_s": 6.48,
+  "prompt_tokens": 44985,
+  "video_tokens": 37530,
+  "audio_tokens": 7229,
+  "text_and_special_tokens": 226,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.686
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:55,03:58]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:55,03:58]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.104303359985352,
+    "B": -5.979303359985352,
+    "C": -5.354303359985352,
+    "D": -2.3543033599853516,
+    "E": -0.4793033003807068,
+    "F": -3.1043033599853516,
+    "G": -1.4793033599853516,
+    "H": -5.604303359985352
+   },
+   "letter_mass": 0.9999999372438928,
+   "missing_letters": [],
+   "top5": [["E", -0.4793], ["G", -1.4793], ["D", -2.3543], ["F", -3.1043], ["C", -5.3543]]
+  }
+ }
+}
+{
+ "qa_id": 242,
+ "video_id": "017",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:24:56+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 684.0,
+  "frames": 684,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 683.69,
+  "audio_peak": 0.9440460205078125,
+  "preprocess_s": 6.8,
+  "prompt_tokens": 55370,
+  "video_tokens": 46170,
+  "audio_tokens": 8888,
+  "text_and_special_tokens": 312,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.845
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[04:18,04:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[04:18,04:20]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -1.9890751838684082,
+    "B": -2.739075183868408,
+    "C": -5.489075183868408,
+    "D": -4.614075183868408,
+    "E": -4.864075183868408,
+    "F": -2.239075183868408,
+    "G": -2.864075183868408,
+    "H": -0.489075243473053
+   },
+   "letter_mass": 1.000000009921828,
+   "missing_letters": [],
+   "top5": [["H", -0.4891], ["A", -1.9891], ["F", -2.2391], ["B", -2.7391], ["G", -2.8641]]
+  }
+ }
+}
+{
+ "qa_id": 278,
+ "video_id": "048",
+ "level": 3,
+ "capability": "Multi-Evidence Chain",
+ "time": "2026-12-01T16:24:56+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 267.0,
+  "frames": 266,
+  "frame_hw_after_qwen_omni_utils": [308, 476],
+  "sample_fps": 0.9962546816479401,
+  "audio_seconds": 266.99,
+  "audio_peak": 0.9335101246833801,
+  "preprocess_s": 5.11,
+  "prompt_tokens": 24382,
+  "video_tokens": 19950,
+  "audio_tokens": 3471,
+  "text_and_special_tokens": 961,
+  "video_tokens_per_temporal_grid": 150.0,
+  "context_fraction": 0.372
+ },
+ "output": {
+  "stop_cause": "max_tokens_reached",
+  "n_output_tokens": 2048,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:00,00:15]\"},\n    {\"time\": \"[00:15,00:30]\"},\n    {\"time\": \"[00:30,00:45]\"},\n    {\"time\": \"[00:45,01:00]\"},\n    {\"time\": \"[01:00,01:15]\"},\n    {\"time\": \"[01:15,01:30]\"},\n    {\"time\": \"[01:30,01:45]\"},\n    {\"time\": \"[01:45,02:00]\"},\n    {\"time\": \"[02:00,02:15]\"},\n    {\"time\": \"[02:15,02:30]\"},\n    {\"time\": \"[02:30,02:45]\"},\n    {\"time\": \"[02:45,03:00]\"},\n    {\"time\": \"[03:00,03:15]\"},\n    {\"time\": \"[03:15,03:30]\"},\n    {\"time\": \"[03:30,03:45]\"},\n    {\"time\": \"[03:45,04:00]\"},\n    {\"time\": \"[04:00,04:15]\"},\n    {\"time\": \"[04:15,04:30]\"},\n    {\"time\": \"[04:30,04:45]\"},\n    {\"time\": \"[04:45,05:00]\"},\n    {\"time\": \"[05:00,05:15]\"},\n    {\"time\": \"[05:15,05:30]\"},\n    {\"time\": \"[05:30,05:45]\"},\n    {\"time\": \"[05:45,06:00]\"},\n    {\"time\": \"[06:00,06:15]\"},\n    {\"time\": \"[06:15,06:30]\"},\n    {\"time\": \"[06:30,06:45]\"},\n    {\"time\": \"[06:45,07:00]\"},\n    {\"time\": \"[07:00,07:15]\"},\n    {\"time\": \"[07:15,07:30]\"},\n    {\"time\": \"[07:30,07:45]\"},\n    {\"time\": \"[07:45,08:00]\"},\n    {\"time\": \"[08:00,08:15]\"},\n    {\"time\": \"[08:15,08:30]\"},\n    {\"time\": \"[08:30,08:45]\"},\n    {\"time\": \"[08:45,09:00]\"},\n    {\"time\": \"[09:00,09:15]\"},\n    {\"time\": \"[09:15,09:30]\"},\n    {\"time\": \"[09:30,09:45]\"},\n    {\"time\": \"[09:45,10:00]\"},\n    {\"time\": \"[10:00,10:15]\"},\n    {\"time\": \"[10:15,10:30]\"},\n    {\"time\": \"[10:30,10:45]\"},\n    {\"time\": \"[10:45,11:00]\"},\n    {\"time\": \"[11:00,11:15]\"},\n    {\"time\": \"[11:15,11:30]\"},\n    {\"time\": \"[11:30,11:45]\"},\n    {\"time\": \"[11:45,12:00]\"},\n    {\"time\": \"[12:00,12:15]\"},\n    {\"time\": \"[12:15,12:30]\"},\n    {\"time\": \"[12:30,12:45]\"},\n    {\"time\": \"[12:45,13:00]\"},\n    {\"time\": \"[13:00,13:15]\"},\n    {\"time\": \"[13:15,13:30]\"},\n    {\"time\": \"[13:30,13:45]\"},\n    {\"time\": \"[13:45,14:00]\"},\n    {\"time\": \"[14:00,14:15]\"},\n    {\"time\": \"[14:15,14:30]\"},\n    {\"time\": \"[14:30,14:45]\"},\n    {\"time\": \"[14:45,15:00]\"},\n    {\"time\": \"[15:00,15:15]\"},\n    {\"time\": \"[15:15,15:30]\"},\n    {\"time\": \"[15:30,15:45]\"},\n    {\"time\": \"[15:45,16:00]\"},\n    {\"time\": \"[16:00,16:15]\"},\n    {\"time\": \"[16:15,16:30]\"},\n    {\"time\": \"[16:30,16:45]\"},\n    {\"time\": \"[16:45,17:00]\"},\n    {\"time\": \"[17:00,17:15]\"},\n    {\"time\": \"[17:15,17:30]\"},\n    {\"time\": \"[17:30,17:45]\"},\n    {\"time\": \"[17:45,18:00]\"},\n    {\"time\": \"[18:00,18:15]\"},\n    {\"time\": \"[18:15,18:30]\"},\n    {\"time\": \"[18:30,18:45]\"},\n    {\"time\": \"[18:45,19:00]\"},\n    {\"time\": \"[19:00,19:15]\"},\n    {\"time\": \"[19:15,19:30]\"},\n    {\"time\": \"[19:30,19:45]\"},\n    {\"time\": \"[19:45,20:00]\"},\n    {\"time\": \"[20:00,20:15]\"},\n    {\"time\": \"[20:15,20:30]\"},\n    {\"time\": \"[20:30,20:45]\"},\n    {\"time\": \"[20:45,21:00]\"},\n    {\"time\": \"[21:00,21:15]\"},\n    {\"time\": \"[21:15,21:30]\"},\n    {\"time\": \"[21:30,21:45]\"},\n    {\"time\": \"[21:45,22:00]\"},\n    {\"time\": \"[22:00,22:15]\"},\n    {\"time\": \"[22:15,22:30]\"},\n    {\"time\": \"[22:30,22:45]\"},\n    {\"time\": \"[22:45,23:00]\"},\n    {\"time\": \"[23:00,23:15]\"},\n    {\"time\": \"[23:15,23:30]\"},\n    {\"time\": \"[23:30,23:45]\"},\n    {\"time\": \"[23:45,24:00]\"},\n    {\"time\": \"[24:00,24:15]\"},\n    {\"time\": \"[24:15,24:30]\"},\n    {\"time\": \"[24:30,24:45]\"},\n    {\"time\": \"[24:45,25:00]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:00,00:15]\"},\n    {\"time\": \"[00:15,00:30]\"},\n    {\"time\": \"[00:30,00:45]\"},\n    {\"time\": \"[00:45,01:00]\"},\n    {\"time\": \"[01:00,01:15]\"},\n    {\"time\": \"[01:15,01:30]\"},\n    {\"time\": \"[01:3",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -7.502979278564453,
+    "B": -10.127979278564453,
+    "C": -6.127979278564453,
+    "D": -9.252979278564453,
+    "E": -10.377979278564453,
+    "F": -9.877979278564453,
+    "G": -10.627979278564453,
+    "H": -0.002979246899485588
+   },
+   "letter_mass": 1.0000000116189915,
+   "missing_letters": [],
+   "top5": [["H", -0.003], ["C", -6.128], ["A", -7.503], ["D", -9.253], ["F", -9.878]]
+  }
+ }
+}
+{
+ "qa_id": 305,
+ "video_id": "081",
+ "level": 3,
+ "capability": "Multi-hop Reasoning",
+ "time": "2026-12-01T16:24:56+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 515.39,
+  "frames": 514,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9980582524271845,
+  "audio_seconds": 515.39,
+  "audio_peak": 0.7679906487464905,
+  "preprocess_s": 3.45,
+  "prompt_tokens": 41941,
+  "video_tokens": 34695,
+  "audio_tokens": 6700,
+  "text_and_special_tokens": 546,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.64
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[04:52,04:55]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[04:52,04:55]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.979771614074707,
+    "B": -7.479771614074707,
+    "C": -3.854771614074707,
+    "D": -2.104771614074707,
+    "E": -2.854771614074707,
+    "F": -0.22977150976657867,
+    "G": -7.354771614074707,
+    "H": -5.979771614074707
+   },
+   "letter_mass": 0.9999999182368742,
+   "missing_letters": [],
+   "top5": [["F", -0.2298], ["D", -2.1048], ["E", -2.8548], ["C", -3.8548], ["H", -5.9798]]
+  }
+ }
+}
+{
+ "qa_id": 187,
+ "video_id": "084",
+ "level": 3,
+ "capability": "Multi-Evidence Chain",
+ "time": "2026-12-01T16:27:15+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 429.0,
+  "frames": 428,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9976689976689976,
+  "audio_seconds": 428.51,
+  "audio_peak": 0.3400763273239136,
+  "preprocess_s": 2.96,
+  "prompt_tokens": 34863,
+  "video_tokens": 28890,
+  "audio_tokens": 5571,
+  "text_and_special_tokens": 402,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.532
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 180,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:01,02:03]\"},\n    {\"time\": \"[02:04,02:06]\"},\n    {\"time\": \"[02:07,02:09]\"},\n    {\"time\": \"[02:10,02:12]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:01,02:03]\"},\n    {\"time\": \"[02:04,02:06]\"},\n    {\"time\": \"[02:07,02:09]\"},\n    {\"time\": \"[02:10,02:12]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -0.9168164730072021,
+    "B": -6.791816711425781,
+    "C": -6.916816711425781,
+    "D": -4.791816711425781,
+    "E": -5.166816711425781,
+    "F": -6.416816711425781,
+    "G": -7.166816711425781,
+    "H": -0.5418164730072021
+   },
+   "letter_mass": 1.0000000195515548,
+   "missing_letters": [],
+   "top5": [["H", -0.5418], ["A", -0.9168], ["D", -4.7918], ["E", -5.1668], ["F", -6.4168]]
+  }
+ }
+}
+{
+ "qa_id": 273,
+ "video_id": "089",
+ "level": 3,
+ "capability": "Multi-Evidence Chain",
+ "time": "2026-12-01T16:27:15+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 312.0,
+  "frames": 312,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 311.77,
+  "audio_peak": 1.0208690166473389,
+  "preprocess_s": 1.83,
+  "prompt_tokens": 25516,
+  "video_tokens": 21060,
+  "audio_tokens": 4053,
+  "text_and_special_tokens": 403,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.389
+ },
+ "output": {
+  "stop_cause": "max_tokens_reached",
+  "n_output_tokens": 2048,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:00,03:02]\"},\n    {\"time\": \"[03:03,03:05]\"},\n    {\"time\": \"[03:06,03:08]\"},\n    {\"time\": \"[03:09,03:11]\"},\n    {\"time\": \"[03:12,03:14]\"},\n    {\"time\": \"[03:15,03:17]\"},\n    {\"time\": \"[03:18,03:20]\"},\n    {\"time\": \"[03:21,03:23]\"},\n    {\"time\": \"[03:24,03:26]\"},\n    {\"time\": \"[03:27,03:29]\"},\n    {\"time\": \"[03:30,03:32]\"},\n    {\"time\": \"[03:33,03:35]\"},\n    {\"time\": \"[03:36,03:38]\"},\n    {\"time\": \"[03:39,03:41]\"},\n    {\"time\": \"[03:42,03:44]\"},\n    {\"time\": \"[03:45,03:47]\"},\n    {\"time\": \"[03:48,03:50]\"},\n    {\"time\": \"[03:51,03:53]\"},\n    {\"time\": \"[03:54,03:56]\"},\n    {\"time\": \"[03:57,03:59]\"},\n    {\"time\": \"[04:00,04:02]\"},\n    {\"time\": \"[04:03,04:05]\"},\n    {\"time\": \"[04:06,04:08]\"},\n    {\"time\": \"[04:09,04:11]\"},\n    {\"time\": \"[04:12,04:14]\"},\n    {\"time\": \"[04:15,04:17]\"},\n    {\"time\": \"[04:18,04:20]\"},\n    {\"time\": \"[04:21,04:23]\"},\n    {\"time\": \"[04:24,04:26]\"},\n    {\"time\": \"[04:27,04:29]\"},\n    {\"time\": \"[04:30,04:32]\"},\n    {\"time\": \"[04:33,04:35]\"},\n    {\"time\": \"[04:36,04:38]\"},\n    {\"time\": \"[04:39,04:41]\"},\n    {\"time\": \"[04:42,04:44]\"},\n    {\"time\": \"[04:45,04:47]\"},\n    {\"time\": \"[04:48,04:50]\"},\n    {\"time\": \"[04:51,04:53]\"},\n    {\"time\": \"[04:54,04:56]\"},\n    {\"time\": \"[04:57,04:59]\"},\n    {\"time\": \"[05:00,05:02]\"},\n    {\"time\": \"[05:03,05:05]\"},\n    {\"time\": \"[05:06,05:08]\"},\n    {\"time\": \"[05:09,05:11]\"},\n    {\"time\": \"[05:12,05:14]\"},\n    {\"time\": \"[05:15,05:17]\"},\n    {\"time\": \"[05:18,05:20]\"},\n    {\"time\": \"[05:21,05:23]\"},\n    {\"time\": \"[05:24,05:26]\"},\n    {\"time\": \"[05:27,05:29]\"},\n    {\"time\": \"[05:30,05:32]\"},\n    {\"time\": \"[05:33,05:35]\"},\n    {\"time\": \"[05:36,05:38]\"},\n    {\"time\": \"[05:39,05:41]\"},\n    {\"time\": \"[05:42,05:44]\"},\n    {\"time\": \"[05:45,05:47]\"},\n    {\"time\": \"[05:48,05:50]\"},\n    {\"time\": \"[05:51,05:53]\"},\n    {\"time\": \"[05:54,05:56]\"},\n    {\"time\": \"[05:57,05:59]\"},\n    {\"time\": \"[06:00,06:02]\"},\n    {\"time\": \"[06:03,06:05]\"},\n    {\"time\": \"[06:06,06:08]\"},\n    {\"time\": \"[06:09,06:11]\"},\n    {\"time\": \"[06:12,06:14]\"},\n    {\"time\": \"[06:15,06:17]\"},\n    {\"time\": \"[06:18,06:20]\"},\n    {\"time\": \"[06:21,06:23]\"},\n    {\"time\": \"[06:24,06:26]\"},\n    {\"time\": \"[06:27,06:29]\"},\n    {\"time\": \"[06:30,06:32]\"},\n    {\"time\": \"[06:33,06:35]\"},\n    {\"time\": \"[06:36,06:38]\"},\n    {\"time\": \"[06:39,06:41]\"},\n    {\"time\": \"[06:42,06:44]\"},\n    {\"time\": \"[06:45,06:47]\"},\n    {\"time\": \"[06:48,06:50]\"},\n    {\"time\": \"[06:51,06:53]\"},\n    {\"time\": \"[06:54,06:56]\"},\n    {\"time\": \"[06:57,06:59]\"},\n    {\"time\": \"[07:00,07:02]\"},\n    {\"time\": \"[07:03,07:05]\"},\n    {\"time\": \"[07:06,07:08]\"},\n    {\"time\": \"[07:09,07:11]\"},\n    {\"time\": \"[07:12,07:14]\"},\n    {\"time\": \"[07:15,07:17]\"},\n    {\"time\": \"[07:18,07:20]\"},\n    {\"time\": \"[07:21,07:23]\"},\n    {\"time\": \"[07:24,07:26]\"},\n    {\"time\": \"[07:27,07:29]\"},\n    {\"time\": \"[07:30,07:32]\"},\n    {\"time\": \"[07:33,07:35]\"},\n    {\"time\": \"[07:36,07:38]\"},\n    {\"time\": \"[07:39,07:41]\"},\n    {\"time\": \"[07:42,07:44]\"},\n    {\"time\": \"[07:45,07:47]\"},\n    {\"time\": \"[07:48,07:50]\"},\n    {\"time\": \"[07:51,07:53]\"},\n    {\"time\": \"[07:54,07:56]\"},\n    {\"time\": \"[07:57,07:59]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:00,00:02]\"},\n    {\"time\": \"[00:03,00:05]\"},\n    {\"time\": \"[00:06,00:08]\"},\n    {\"time\": \"[00:09,00:11]\"},\n    {\"time\": \"[00:12,00:14]\"},\n    {\"time\": \"[00:15,00:17]\"},\n    {\"time\": \"[00:1",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -5.14079475402832,
+    "B": -9.39079475402832,
+    "C": -9.26579475402832,
+    "D": -5.26579475402832,
+    "E": -8.01579475402832,
+    "F": -5.51579475402832,
+    "G": -0.01579488255083561,
+    "H": -9.01579475402832
+   },
+   "letter_mass": 1.00000003002499,
+   "missing_letters": [],
+   "top5": [["G", -0.0158], ["A", -5.1408], ["D", -5.2658], ["F", -5.5158], ["E", -8.0158]]
+  }
+ }
+}
+{
+ "qa_id": 517,
+ "video_id": "101",
+ "level": 3,
+ "capability": "Multi-hop Reasoning",
+ "time": "2026-12-01T16:27:15+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 601.0,
+  "frames": 600,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9983361064891847,
+  "audio_seconds": 600.95,
+  "audio_peak": 0.9855867624282837,
+  "preprocess_s": 3.19,
+  "prompt_tokens": 48859,
+  "video_tokens": 40500,
+  "audio_tokens": 7812,
+  "text_and_special_tokens": 547,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.746
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 142,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[04:14,04:16]\"},\n    {\"time\": \"[04:17,04:19]\"},\n    {\"time\": \"[04:20,04:22]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[04:14,04:16]\"},\n    {\"time\": \"[04:17,04:19]\"},\n    {\"time\": \"[04:20,04:22]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -5.986494064331055,
+    "B": -7.236494064331055,
+    "C": -0.3614939749240875,
+    "D": -7.861494064331055,
+    "E": -1.4864939451217651,
+    "F": -6.861494064331055,
+    "G": -4.861494064331055,
+    "H": -2.7364940643310547
+   },
+   "letter_mass": 0.9999999749797518,
+   "missing_letters": [],
+   "top5": [["C", -0.3615], ["E", -1.4865], ["H", -2.7365], ["G", -4.8615], ["A", -5.9865]]
+  }
+ }
+}
+{
+ "qa_id": 106,
+ "video_id": "118",
+ "level": 3,
+ "capability": "Multi-Evidence Chain",
+ "time": "2026-12-01T16:27:15+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 695.05,
+  "frames": 694,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9985611510791367,
+  "audio_seconds": 695.05,
+  "audio_peak": 0.5421003699302673,
+  "preprocess_s": 3.47,
+  "prompt_tokens": 56199,
+  "video_tokens": 46845,
+  "audio_tokens": 9036,
+  "text_and_special_tokens": 318,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.858
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 82,
+  "raw_response": "{\n  \"answer\": \"D\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:14,02:17]\"},\n    {\"time\": \"[02:18,02:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:14,02:17]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "D",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -7.878042221069336,
+    "B": -10.253042221069336,
+    "C": -10.128042221069336,
+    "D": -0.003042119089514017,
+    "E": -6.003042221069336,
+    "F": -10.878042221069336,
+    "G": -10.503042221069336,
+    "H": -9.628042221069336
+   },
+   "letter_mass": 1.0000000708404524,
+   "missing_letters": [],
+   "top5": [["D", -0.003], ["E", -6.003], ["A", -7.878], ["H", -9.628], ["C", -10.128]]
+  }
+ }
+}
+{
+ "qa_id": 983,
+ "video_id": "140",
+ "level": 3,
+ "capability": "Multi-hop Reasoning",
+ "time": "2026-12-01T16:27:42+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 330.0,
+  "frames": 330,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 329.61,
+  "audio_peak": 1.002101182937622,
+  "preprocess_s": 2.26,
+  "prompt_tokens": 26939,
+  "video_tokens": 22275,
+  "audio_tokens": 4285,
+  "text_and_special_tokens": 379,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.411
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:58,03:00]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:58,03:00]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -3.607161521911621,
+    "B": -3.482161521911621,
+    "C": -5.857161521911621,
+    "D": -2.232161521911621,
+    "E": -6.232161521911621,
+    "F": -3.982161521911621,
+    "G": -1.1071614027023315,
+    "H": -0.7321614027023315
+   },
+   "letter_mass": 1.0000000223481722,
+   "missing_letters": [],
+   "top5": [["H", -0.7322], ["G", -1.1072], ["D", -2.2322], ["B", -3.4822], ["A", -3.6072]]
+  }
+ }
+}
+{
+ "qa_id": 105,
+ "video_id": "141",
+ "level": 3,
+ "capability": "Multi-hop Reasoning",
+ "time": "2026-12-01T16:27:42+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 324.13,
+  "frames": 324,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 324.13,
+  "audio_peak": 0.9126152992248535,
+  "preprocess_s": 2.18,
+  "prompt_tokens": 26536,
+  "video_tokens": 21870,
+  "audio_tokens": 4214,
+  "text_and_special_tokens": 452,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.405
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"A\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:17,03:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:17,03:20]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "A",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -0.2854388654232025,
+    "B": -8.785438537597656,
+    "C": -8.285438537597656,
+    "D": -1.410438895225525,
+    "E": -5.7854390144348145,
+    "F": -7.5354390144348145,
+    "G": -9.535438537597656,
+    "H": -8.535438537597656
+   },
+   "letter_mass": 0.9999999710767978,
+   "missing_letters": [],
+   "top5": [["A", -0.2854], ["D", -1.4104], ["E", -5.7854], ["F", -7.5354], ["C", -8.2854]]
+  }
+ }
+}
+{
+ "qa_id": 786,
+ "video_id": "147",
+ "level": 1,
+ "capability": "Entity Binding",
+ "time": "2026-12-01T16:27:42+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 210.23,
+  "frames": 210,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 210.23,
+  "audio_peak": 0.8064730167388916,
+  "preprocess_s": 1.33,
+  "prompt_tokens": 17211,
+  "video_tokens": 14175,
+  "audio_tokens": 2733,
+  "text_and_special_tokens": 303,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.263
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:17,02:21]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:17,02:21]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -9.634982109069824,
+    "B": -5.759981632232666,
+    "C": -0.009981716983020306,
+    "D": -7.384981632232666,
+    "E": -6.009981632232666,
+    "F": -8.759982109069824,
+    "G": -5.884981632232666,
+    "H": -7.259981632232666
+   },
+   "letter_mass": 1.0000000458823686,
+   "missing_letters": [],
+   "top5": [["C", -0.01], ["B", -5.76], ["G", -5.885], ["E", -6.01], ["H", -7.26]]
+  }
+ }
+}
+{
+ "qa_id": 134,
+ "video_id": "172",
+ "level": 2,
+ "capability": "Temporal Understanding",
+ "time": "2026-12-01T16:27:42+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 593.0,
+  "frames": 592,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9983136593591906,
+  "audio_seconds": 592.61,
+  "audio_peak": 1.0123653411865234,
+  "preprocess_s": 2.94,
+  "prompt_tokens": 48032,
+  "video_tokens": 39960,
+  "audio_tokens": 7704,
+  "text_and_special_tokens": 368,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.733
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[07:15,07:17]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[07:15,07:17]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.836645603179932,
+    "B": -2.2116456031799316,
+    "C": -2.2116456031799316,
+    "D": -2.8366456031799316,
+    "E": -2.2116456031799316,
+    "F": -5.336645603179932,
+    "G": -1.0866457223892212,
+    "H": -1.3366457223892212
+   },
+   "letter_mass": 1.0000000015859754,
+   "missing_letters": [],
+   "top5": [["G", -1.0866], ["H", -1.3366], ["E", -2.2116], ["C", -2.2116], ["B", -2.2116]]
+  }
+ }
+}
+{
+ "qa_id": 621,
+ "video_id": "179",
+ "level": 2,
+ "capability": "Conditional Counting",
+ "time": "2026-12-01T16:28:05+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 293.19,
+  "frames": 292,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9965870307167235,
+  "audio_seconds": 293.19,
+  "audio_peak": 1.2114388942718506,
+  "preprocess_s": 1.87,
+  "prompt_tokens": 23860,
+  "video_tokens": 19710,
+  "audio_tokens": 3812,
+  "text_and_special_tokens": 338,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.364
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"A\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:28,02:30]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:28,02:30]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "A",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -0.2566879093647003,
+    "B": -2.381687879562378,
+    "C": -3.631687879562378,
+    "D": -2.756687879562378,
+    "E": -4.256688117980957,
+    "F": -4.131688117980957,
+    "G": -5.506688117980957,
+    "H": -4.631688117980957
+   },
+   "letter_mass": 1.0000000582613078,
+   "missing_letters": [],
+   "top5": [["A", -0.2567], ["B", -2.3817], ["D", -2.7567], ["C", -3.6317], ["F", -4.1317]]
+  }
+ }
+}
+{
+ "qa_id": 980,
+ "video_id": "190",
+ "level": 2,
+ "capability": "Spatial Understanding",
+ "time": "2026-12-01T16:28:05+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 384.45,
+  "frames": 384,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 384.45,
+  "audio_peak": 1.0886497497558594,
+  "preprocess_s": 2.14,
+  "prompt_tokens": 31190,
+  "video_tokens": 25920,
+  "audio_tokens": 4998,
+  "text_and_special_tokens": 272,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.476
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:43,03:45]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:43,03:45]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.021102905273438,
+    "B": -7.5211029052734375,
+    "C": -7.1461029052734375,
+    "D": -9.771102905273438,
+    "E": -2.0211031436920166,
+    "F": -0.14610309898853302,
+    "G": -6.8961029052734375,
+    "H": -7.2711029052734375
+   },
+   "letter_mass": 0.9999998855625398,
+   "missing_letters": [],
+   "top5": [["F", -0.1461], ["E", -2.0211], ["G", -6.8961], ["C", -7.1461], ["H", -7.2711]]
+  }
+ }
+}
+{
+ "qa_id": 1000,
+ "video_id": "195",
+ "level": 2,
+ "capability": "Temporal Understanding",
+ "time": "2026-12-01T16:28:05+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 321.0,
+  "frames": 320,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9968847352024922,
+  "audio_seconds": 320.83,
+  "audio_peak": 0.9834423661231995,
+  "preprocess_s": 2.05,
+  "prompt_tokens": 26083,
+  "video_tokens": 21600,
+  "audio_tokens": 4171,
+  "text_and_special_tokens": 312,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.398
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:27,02:28]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:27,02:28]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.234665393829346,
+    "B": -1.4846653938293457,
+    "C": -7.609665393829346,
+    "D": -8.359664916992188,
+    "E": -7.609665393829346,
+    "F": -8.984664916992188,
+    "G": -1.4846653938293457,
+    "H": -0.6096653938293457
+   },
+   "letter_mass": 0.9999999929621527,
+   "missing_letters": [],
+   "top5": [["H", -0.6097], ["G", -1.4847], ["B", -1.4847], ["A", -6.2347], ["E", -7.6097]]
+  }
+ }
+}
+{
+ "qa_id": 717,
+ "video_id": "196",
+ "level": 2,
+ "capability": "Conditional Counting",
+ "time": "2026-12-01T16:28:05+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 273.32,
+  "frames": 272,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9963369963369964,
+  "audio_seconds": 273.32,
+  "audio_peak": 1.1770163774490356,
+  "preprocess_s": 1.45,
+  "prompt_tokens": 22162,
+  "video_tokens": 18360,
+  "audio_tokens": 3554,
+  "text_and_special_tokens": 248,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.338
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 82,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:24,02:25]\"},\n    {\"time\": \"[02:26,02:27]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:42,01:43]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -2.9331741333007812,
+    "B": -1.5581742525100708,
+    "C": -0.6831742525100708,
+    "D": -1.6831742525100708,
+    "E": -3.1831741333007812,
+    "F": -6.058174133300781,
+    "G": -6.558174133300781,
+    "H": -8.308174133300781
+   },
+   "letter_mass": 1.0000001222727792,
+   "missing_letters": [],
+   "top5": [["C", -0.6832], ["B", -1.5582], ["D", -1.6832], ["A", -2.9332], ["E", -3.1832]]
+  }
+ }
+}
+{
+ "qa_id": 583,
+ "video_id": "201",
+ "level": 2,
+ "capability": "Causal Reasoning",
+ "time": "2026-12-01T16:28:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 246.0,
+  "frames": 246,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 245.69,
+  "audio_peak": 0.33338332176208496,
+  "preprocess_s": 1.53,
+  "prompt_tokens": 20062,
+  "video_tokens": 16605,
+  "audio_tokens": 3194,
+  "text_and_special_tokens": 263,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.306
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:13,00:14]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:13,00:14]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -7.012321472167969,
+    "B": -7.137321472167969,
+    "C": -7.012321472167969,
+    "D": -8.137321472167969,
+    "E": -7.137321472167969,
+    "F": -0.01232154294848442,
+    "G": -4.887321472167969,
+    "H": -6.887321472167969
+   },
+   "letter_mass": 0.9999999027239049,
+   "missing_letters": [],
+   "top5": [["F", -0.0123], ["G", -4.8873], ["H", -6.8873], ["C", -7.0123], ["A", -7.0123]]
+  }
+ }
+}
+{
+ "qa_id": 76,
+ "video_id": "210",
+ "level": 1,
+ "capability": "Entity Binding",
+ "time": "2026-12-01T16:28:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 260.47,
+  "frames": 260,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 260.47,
+  "audio_peak": 0.8833157420158386,
+  "preprocess_s": 1.53,
+  "prompt_tokens": 21162,
+  "video_tokens": 17550,
+  "audio_tokens": 3386,
+  "text_and_special_tokens": 226,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.323
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:33,00:34]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:33,00:34]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.215507507324219,
+    "B": -7.9655070304870605,
+    "C": -2.4655072689056396,
+    "D": -8.715507507324219,
+    "E": -0.09050723165273666,
+    "F": -7.3405070304870605,
+    "G": -9.215507507324219,
+    "H": -10.215507507324219
+   },
+   "letter_mass": 0.9999999486869927,
+   "missing_letters": [],
+   "top5": [["E", -0.0905], ["C", -2.4655], ["F", -7.3405], ["B", -7.9655], ["A", -8.2155]]
+  }
+ }
+}
+{
+ "qa_id": 855,
+ "video_id": "211",
+ "level": 2,
+ "capability": "Emotional Intelligence",
+ "time": "2026-12-01T16:28:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 168.17,
+  "frames": 168,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 168.17,
+  "audio_peak": 0.9297705888748169,
+  "preprocess_s": 1.2,
+  "prompt_tokens": 13753,
+  "video_tokens": 11340,
+  "audio_tokens": 2187,
+  "text_and_special_tokens": 226,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.21
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:35,00:37]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:35,00:37]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.324733257293701,
+    "B": -8.699732780456543,
+    "C": -6.699733257293701,
+    "D": -8.824732780456543,
+    "E": -0.07473324984312057,
+    "F": -3.949733257293701,
+    "G": -4.324733257293701,
+    "H": -3.699733257293701
+   },
+   "letter_mass": 1.0000000381487966,
+   "missing_letters": [],
+   "top5": [["E", -0.0747], ["H", -3.6997], ["F", -3.9497], ["G", -4.3247], ["A", -4.3247]]
+  }
+ }
+}
+{
+ "qa_id": 965,
+ "video_id": "216",
+ "level": 2,
+ "capability": "Emotional Intelligence",
+ "time": "2026-12-01T16:28:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 384.33,
+  "frames": 384,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 384.33,
+  "audio_peak": 0.6998284459114075,
+  "preprocess_s": 1.76,
+  "prompt_tokens": 31155,
+  "video_tokens": 25920,
+  "audio_tokens": 4997,
+  "text_and_special_tokens": 238,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.475
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:22,01:23]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:22,01:23]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -7.842218399047852,
+    "B": -3.3422181606292725,
+    "C": -0.4672182500362396,
+    "D": -2.2172181606292725,
+    "E": -4.842218399047852,
+    "F": -5.467218399047852,
+    "G": -1.592218279838562,
+    "H": -4.342218399047852
+   },
+   "letter_mass": 1.0000000719435838,
+   "missing_letters": [],
+   "top5": [["C", -0.4672], ["G", -1.5922], ["D", -2.2172], ["B", -3.3422], ["H", -4.3422]]
+  }
+ }
+}
+{
+ "qa_id": 426,
+ "video_id": "222",
+ "level": 2,
+ "capability": "Causal Reasoning",
+ "time": "2026-12-01T16:28:57+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 287.17,
+  "frames": 286,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9965156794425087,
+  "audio_seconds": 287.17,
+  "audio_peak": 1.0357491970062256,
+  "preprocess_s": 1.36,
+  "prompt_tokens": 23321,
+  "video_tokens": 19305,
+  "audio_tokens": 3734,
+  "text_and_special_tokens": 282,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.356
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:14,01:15]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:14,01:15]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.245145320892334,
+    "B": -7.120145320892334,
+    "C": -0.2451455146074295,
+    "D": -4.370145320892334,
+    "E": -5.620145320892334,
+    "F": -7.995145320892334,
+    "G": -1.620145559310913,
+    "H": -8.620145797729492
+   },
+   "letter_mass": 1.0000000903719541,
+   "missing_letters": [],
+   "top5": [["C", -0.2451], ["G", -1.6201], ["D", -4.3701], ["E", -5.6201], ["A", -6.2451]]
+  }
+ }
+}
+{
+ "qa_id": 488,
+ "video_id": "224",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:28:57+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 621.21,
+  "frames": 620,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.998389694041868,
+  "audio_seconds": 621.21,
+  "audio_peak": 1.002543568611145,
+  "preprocess_s": 3.79,
+  "prompt_tokens": 50250,
+  "video_tokens": 41850,
+  "audio_tokens": 8076,
+  "text_and_special_tokens": 324,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.767
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:35,02:40]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:35,02:40]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.94349479675293,
+    "B": -8.56849479675293,
+    "C": -7.56849479675293,
+    "D": -8.44349479675293,
+    "E": -1.0684950351715088,
+    "F": -4.31849479675293,
+    "G": -0.4434950351715088,
+    "H": -8.06849479675293
+   },
+   "letter_mass": 1.0000000619649214,
+   "missing_letters": [],
+   "top5": [["G", -0.4435], ["E", -1.0685], ["F", -4.3185], ["C", -7.5685], ["H", -8.0685]]
+  }
+ }
+}
+{
+ "qa_id": 146,
+ "video_id": "230",
+ "level": 1,
+ "capability": "Entity Binding",
+ "time": "2026-12-01T16:28:57+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 470.0,
+  "frames": 470,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 469.51,
+  "audio_peak": 1.0655279159545898,
+  "preprocess_s": 2.88,
+  "prompt_tokens": 38101,
+  "video_tokens": 31725,
+  "audio_tokens": 6104,
+  "text_and_special_tokens": 272,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.581
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:47,00:48]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:46,00:48]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -5.507693290710449,
+    "B": -2.88269305229187,
+    "C": -1.1326930522918701,
+    "D": -4.132693290710449,
+    "E": -1.5076930522918701,
+    "F": -1.6326930522918701,
+    "G": -4.382693290710449,
+    "H": -1.7576930522918701
+   },
+   "letter_mass": 1.0000000657493355,
+   "missing_letters": [],
+   "top5": [["C", -1.1327], ["E", -1.5077], ["F", -1.6327], ["H", -1.7577], ["B", -2.8827]]
+  }
+ }
+}
+{
+ "qa_id": 810,
+ "video_id": "241",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:28:57+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 495.01,
+  "frames": 494,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.997979797979798,
+  "audio_seconds": 495.01,
+  "audio_peak": 0.63173508644104,
+  "preprocess_s": 3.4,
+  "prompt_tokens": 40050,
+  "video_tokens": 33345,
+  "audio_tokens": 6436,
+  "text_and_special_tokens": 269,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.611
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"C\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:45,02:47]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:45,02:47]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "C",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.083026885986328,
+    "B": -5.458026885986328,
+    "C": -0.08302706480026245,
+    "D": -3.3330271244049072,
+    "E": -5.708026885986328,
+    "F": -6.958026885986328,
+    "G": -5.208026885986328,
+    "H": -4.333026885986328
+   },
+   "letter_mass": 0.999999878283665,
+   "missing_letters": [],
+   "top5": [["C", -0.083], ["D", -3.333], ["A", -4.083], ["H", -4.333], ["G", -5.208]]
+  }
+ }
+}
+{
+ "qa_id": 889,
+ "video_id": "250",
+ "level": 2,
+ "capability": "Causal Reasoning",
+ "time": "2026-12-01T16:29:32+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 493.05,
+  "frames": 492,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9979716024340771,
+  "audio_seconds": 493.05,
+  "audio_peak": 0.9494534730911255,
+  "preprocess_s": 3.47,
+  "prompt_tokens": 39921,
+  "video_tokens": 33210,
+  "audio_tokens": 6410,
+  "text_and_special_tokens": 301,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.609
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:38,00:40]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:38,00:40]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.383977890014648,
+    "B": -5.258977890014648,
+    "C": -8.508977890014648,
+    "D": -6.633977890014648,
+    "E": -8.633977890014648,
+    "F": -9.258977890014648,
+    "G": -8.258977890014648,
+    "H": -0.008977879770100117
+   },
+   "letter_mass": 1.0000000153686248,
+   "missing_letters": [],
+   "top5": [["H", -0.009], ["B", -5.259], ["A", -6.384], ["D", -6.634], ["G", -8.259]]
+  }
+ }
+}
+{
+ "qa_id": 244,
+ "video_id": "261",
+ "level": 1,
+ "capability": "Event Binding",
+ "time": "2026-12-01T16:29:32+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 515.0,
+  "frames": 514,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9980582524271845,
+  "audio_seconds": 514.85,
+  "audio_peak": 0.9164491891860962,
+  "preprocess_s": 3.41,
+  "prompt_tokens": 41677,
+  "video_tokens": 34695,
+  "audio_tokens": 6693,
+  "text_and_special_tokens": 289,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.636
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:12,02:13]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:12,02:13]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.515477180480957,
+    "B": -4.765477180480957,
+    "C": -6.015477180480957,
+    "D": -6.515477180480957,
+    "E": -3.890476942062378,
+    "F": -0.1404770314693451,
+    "G": -4.140477180480957,
+    "H": -2.640476942062378
+   },
+   "letter_mass": 0.9999999572345188,
+   "missing_letters": [],
+   "top5": [["F", -0.1405], ["H", -2.6405], ["E", -3.8905], ["G", -4.1405], ["A", -4.5155]]
+  }
+ }
+}
+{
+ "qa_id": 923,
+ "video_id": "263",
+ "level": 2,
+ "capability": "Causal Reasoning",
+ "time": "2026-12-01T16:29:32+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 430.41,
+  "frames": 430,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 430.41,
+  "audio_peak": 0.8815919756889343,
+  "preprocess_s": 2.92,
+  "prompt_tokens": 34968,
+  "video_tokens": 29025,
+  "audio_tokens": 5596,
+  "text_and_special_tokens": 347,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.534
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:27,02:28]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:27,02:28]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -5.3686323165893555,
+    "B": -5.8686323165893555,
+    "C": -6.6186323165893555,
+    "D": -7.3686323165893555,
+    "E": -4.8686323165893555,
+    "F": -6.9936323165893555,
+    "G": -1.618632435798645,
+    "H": -0.24363239109516144
+   },
+   "letter_mass": 1.000000025861201,
+   "missing_letters": [],
+   "top5": [["H", -0.2436], ["G", -1.6186], ["E", -4.8686], ["A", -5.3686], ["B", -5.8686]]
+  }
+ }
+}
+{
+ "qa_id": 882,
+ "video_id": "278",
+ "level": 1,
+ "capability": "Event Binding",
+ "time": "2026-12-01T16:29:32+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 501.41,
+  "frames": 500,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.998003992015968,
+  "audio_seconds": 501.41,
+  "audio_peak": 1.0150315761566162,
+  "preprocess_s": 2.26,
+  "prompt_tokens": 40592,
+  "video_tokens": 33750,
+  "audio_tokens": 6519,
+  "text_and_special_tokens": 323,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.619
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:51,03:52]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:51,03:52]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -2.5380845069885254,
+    "B": -2.7880845069885254,
+    "C": -2.7880845069885254,
+    "D": -4.538084506988525,
+    "E": -3.6630845069885254,
+    "F": -1.788084626197815,
+    "G": -0.6630846261978149,
+    "H": -2.5380845069885254
+   },
+   "letter_mass": 1.000000081193791,
+   "missing_letters": [],
+   "top5": [["G", -0.6631], ["F", -1.7881], ["H", -2.5381], ["A", -2.5381], ["C", -2.7881]]
+  }
+ }
+}
+{
+ "qa_id": 546,
+ "video_id": "279",
+ "level": 1,
+ "capability": "Event Binding",
+ "time": "2026-12-01T16:29:59+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 498.01,
+  "frames": 498,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 498.01,
+  "audio_peak": 1.1701338291168213,
+  "preprocess_s": 2.41,
+  "prompt_tokens": 40459,
+  "video_tokens": 33615,
+  "audio_tokens": 6475,
+  "text_and_special_tokens": 369,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.617
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"A\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:48,01:50]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:48,01:50]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "A",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -0.6761775016784668,
+    "B": -6.301177501678467,
+    "C": -6.176177501678467,
+    "D": -7.176177501678467,
+    "E": -0.8011775016784668,
+    "F": -7.176177501678467,
+    "G": -3.301177501678467,
+    "H": -7.926177501678467
+   },
+   "letter_mass": 1.0000000288667525,
+   "missing_letters": [],
+   "top5": [["A", -0.6762], ["E", -0.8012], ["G", -3.3012], ["C", -6.1762], ["B", -6.3012]]
+  }
+ }
+}
+{
+ "qa_id": 241,
+ "video_id": "295",
+ "level": 2,
+ "capability": "Atmosphere Understanding",
+ "time": "2026-12-01T16:29:59+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 616.19,
+  "frames": 616,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 616.19,
+  "audio_peak": 1.0072197914123535,
+  "preprocess_s": 2.87,
+  "prompt_tokens": 49949,
+  "video_tokens": 41580,
+  "audio_tokens": 8011,
+  "text_and_special_tokens": 358,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.762
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[06:25,06:28]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[06:25,06:28]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.696715831756592,
+    "B": -7.821715831756592,
+    "C": -1.8217158317565918,
+    "D": -8.19671630859375,
+    "E": -0.1967158317565918,
+    "F": -7.821715831756592,
+    "G": -5.071715831756592,
+    "H": -7.946715831756592
+   },
+   "letter_mass": 1.0000000950988819,
+   "missing_letters": [],
+   "top5": [["E", -0.1967], ["C", -1.8217], ["A", -4.6967], ["G", -5.0717], ["F", -7.8217]]
+  }
+ }
+}
+{
+ "qa_id": 702,
+ "video_id": "299",
+ "level": 1,
+ "capability": "Entity Binding",
+ "time": "2026-12-01T16:29:59+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 101.19,
+  "frames": 100,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9900990099009901,
+  "audio_seconds": 101.19,
+  "audio_peak": 0.780197262763977,
+  "preprocess_s": 0.55,
+  "prompt_tokens": 8368,
+  "video_tokens": 6750,
+  "audio_tokens": 1316,
+  "text_and_special_tokens": 302,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.128
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"A\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:02,01:10]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:02,01:10]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "A",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -0.6130691766738892,
+    "B": -2.6130690574645996,
+    "C": -4.1130690574646,
+    "D": -5.9880690574646,
+    "E": -3.6130690574645996,
+    "F": -5.2380690574646,
+    "G": -1.1130691766738892,
+    "H": -5.2380690574646
+   },
+   "letter_mass": 0.9999999821443124,
+   "missing_letters": [],
+   "top5": [["A", -0.6131], ["G", -1.1131], ["B", -2.6131], ["E", -3.6131], ["C", -4.1131]]
+  }
+ }
+}
+{
+ "qa_id": 652,
+ "video_id": "309",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:29:59+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 92.44,
+  "frames": 92,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 92.44,
+  "audio_peak": 0.6988312005996704,
+  "preprocess_s": 0.54,
+  "prompt_tokens": 7659,
+  "video_tokens": 6210,
+  "audio_tokens": 1202,
+  "text_and_special_tokens": 247,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.117
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:28,00:30]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:30,00:32]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -9.330307960510254,
+    "B": -2.080307960510254,
+    "C": -7.330307960510254,
+    "D": -8.080307960510254,
+    "E": -0.20530784130096436,
+    "F": -7.705307960510254,
+    "G": -2.830307960510254,
+    "H": -8.455307960510254
+   },
+   "letter_mass": 0.999999840647226,
+   "missing_letters": [],
+   "top5": [["E", -0.2053], ["B", -2.0803], ["G", -2.8303], ["C", -7.3303], ["F", -7.7053]]
+  }
+ }
+}
+{
+ "qa_id": 502,
+ "video_id": "317",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:30:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 282.29,
+  "frames": 282,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 282.29,
+  "audio_peak": 0.799293041229248,
+  "preprocess_s": 1.86,
+  "prompt_tokens": 22929,
+  "video_tokens": 19035,
+  "audio_tokens": 3670,
+  "text_and_special_tokens": 224,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.35
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:46,00:48]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:46,00:48]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.930880069732666,
+    "B": -5.805880069732666,
+    "C": -5.555880069732666,
+    "D": -1.680879831314087,
+    "E": -0.3058798909187317,
+    "F": -3.680879831314087,
+    "G": -3.430879831314087,
+    "H": -4.430880069732666
+   },
+   "letter_mass": 1.0000000126624613,
+   "missing_letters": [],
+   "top5": [["E", -0.3059], ["D", -1.6809], ["G", -3.4309], ["F", -3.6809], ["H", -4.4309]]
+  }
+ }
+}
+{
+ "qa_id": 257,
+ "video_id": "321",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:30:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 331.13,
+  "frames": 330,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9969788519637462,
+  "audio_seconds": 331.13,
+  "audio_peak": 0.8605026006698608,
+  "preprocess_s": 2.08,
+  "prompt_tokens": 26802,
+  "video_tokens": 22275,
+  "audio_tokens": 4305,
+  "text_and_special_tokens": 222,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.409
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:20,01:21]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:20,01:21]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -2.563232898712158,
+    "B": -2.188232898712158,
+    "C": -2.063232898712158,
+    "D": -2.063232898712158,
+    "E": -1.6882330179214478,
+    "F": -2.063232898712158,
+    "G": -1.6882330179214478,
+    "H": -2.813232898712158
+   },
+   "letter_mass": 1.0000000654956216,
+   "missing_letters": [],
+   "top5": [["E", -1.6882], ["G", -1.6882], ["F", -2.0632], ["D", -2.0632], ["C", -2.0632]]
+  }
+ }
+}
+{
+ "qa_id": 775,
+ "video_id": "322",
+ "level": 1,
+ "capability": "Entity Binding",
+ "time": "2026-12-01T16:30:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 353.0,
+  "frames": 352,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9971671388101983,
+  "audio_seconds": 352.71,
+  "audio_peak": 0.8371211290359497,
+  "preprocess_s": 2.13,
+  "prompt_tokens": 28640,
+  "video_tokens": 23760,
+  "audio_tokens": 4585,
+  "text_and_special_tokens": 295,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.437
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:15,03:18]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:47,02:50]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -2.207812786102295,
+    "B": -4.207812786102295,
+    "C": -2.332812786102295,
+    "D": -5.332812786102295,
+    "E": -3.082812786102295,
+    "F": -6.457812786102295,
+    "G": -0.33281269669532776,
+    "H": -4.707812786102295
+   },
+   "letter_mass": 0.9999999906620866,
+   "missing_letters": [],
+   "top5": [["G", -0.3328], ["A", -2.2078], ["C", -2.3328], ["E", -3.0828], ["B", -4.2078]]
+  }
+ }
+}
+{
+ "qa_id": 375,
+ "video_id": "326",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:30:24+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 360.0,
+  "frames": 360,
+  "frame_hw_after_qwen_omni_utils": [364, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 359.97,
+  "audio_peak": 0.582942008972168,
+  "preprocess_s": 1.55,
+  "prompt_tokens": 34712,
+  "video_tokens": 29700,
+  "audio_tokens": 4680,
+  "text_and_special_tokens": 332,
+  "video_tokens_per_temporal_grid": 165.0,
+  "context_fraction": 0.53
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"B\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:18,01:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:18,01:20]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "B",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -10.189075469970703,
+    "B": -0.3140752911567688,
+    "C": -9.814075469970703,
+    "D": -1.314075231552124,
+    "E": -7.939075469970703,
+    "F": -8.939075469970703,
+    "G": -9.189075469970703,
+    "H": -8.939075469970703
+   },
+   "letter_mass": 1.0000000081472602,
+   "missing_letters": [],
+   "top5": [["B", -0.3141], ["D", -1.3141], ["E", -7.9391], ["H", -8.9391], ["F", -8.9391]]
+  }
+ }
+}
+{
+ "qa_id": 81,
+ "video_id": "331",
+ "level": 2,
+ "capability": "Emotional Intelligence",
+ "time": "2026-12-01T16:31:00+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 421.0,
+  "frames": 420,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.997624703087886,
+  "audio_seconds": 420.77,
+  "audio_peak": 0.8986614346504211,
+  "preprocess_s": 3.23,
+  "prompt_tokens": 34143,
+  "video_tokens": 28350,
+  "audio_tokens": 5470,
+  "text_and_special_tokens": 323,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.521
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"D\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:48,02:50]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:47,02:50]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "D",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -3.6183619499206543,
+    "B": -5.868361949920654,
+    "C": -7.493361949920654,
+    "D": -0.11836206912994385,
+    "E": -5.868361949920654,
+    "F": -2.6183619499206543,
+    "G": -7.868361949920654,
+    "H": -5.243361949920654
+   },
+   "letter_mass": 1.0000000390214403,
+   "missing_letters": [],
+   "top5": [["D", -0.1184], ["F", -2.6184], ["A", -3.6184], ["H", -5.2434], ["E", -5.8684]]
+  }
+ }
+}
+{
+ "qa_id": 1006,
+ "video_id": "333",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:31:00+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 551.37,
+  "frames": 550,
+  "frame_hw_after_qwen_omni_utils": [364, 476],
+  "sample_fps": 0.9981851179673321,
+  "audio_seconds": 551.37,
+  "audio_peak": 0.431327223777771,
+  "preprocess_s": 3.84,
+  "prompt_tokens": 52826,
+  "video_tokens": 45375,
+  "audio_tokens": 7168,
+  "text_and_special_tokens": 283,
+  "video_tokens_per_temporal_grid": 165.0,
+  "context_fraction": 0.806
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[06:00,06:02]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[06:00,06:02]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.108282089233398,
+    "B": -8.108282089233398,
+    "C": -8.108282089233398,
+    "D": -1.7332823276519775,
+    "E": -6.608282089233398,
+    "F": -2.1082823276519775,
+    "G": -0.35828226804733276,
+    "H": -7.233282089233398
+   },
+   "letter_mass": 1.0000000291959492,
+   "missing_letters": [],
+   "top5": [["G", -0.3583], ["D", -1.7333], ["F", -2.1083], ["E", -6.6083], ["H", -7.2333]]
+  }
+ }
+}
+{
+ "qa_id": 180,
+ "video_id": "344",
+ "level": 1,
+ "capability": "Event Binding",
+ "time": "2026-12-01T16:31:00+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 530.05,
+  "frames": 530,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 530.05,
+  "audio_peak": 0.6502441167831421,
+  "preprocess_s": 3.73,
+  "prompt_tokens": 42970,
+  "video_tokens": 35775,
+  "audio_tokens": 6891,
+  "text_and_special_tokens": 304,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.656
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 70,
+  "raw_response": "{\n  \"answer\": \"B\",\n  \"audio_evidence\": [\n    {\n      \"time\": \"[07:00,07:05]\"\n    }\n  ],\n  \"visual_evidence\": [\n    {\n      \"time\": \"[07:00,07:05]\"\n    }\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "B",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.253339767456055,
+    "B": -0.003339549293741584,
+    "C": -7.753339767456055,
+    "D": -8.503339767456055,
+    "E": -8.003339767456055,
+    "F": -8.378339767456055,
+    "G": -6.503339767456055,
+    "H": -7.878339767456055
+   },
+   "letter_mass": 0.9999999278237957,
+   "missing_letters": [],
+   "top5": [["B", -0.0033], ["G", -6.5033], ["C", -7.7533], ["H", -7.8783], ["E", -8.0033]]
+  }
+ }
+}
+{
+ "qa_id": 729,
+ "video_id": "347",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:31:00+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 302.0,
+  "frames": 302,
+  "frame_hw_after_qwen_omni_utils": [364, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 301.51,
+  "audio_peak": 0.3778628706932068,
+  "preprocess_s": 1.64,
+  "prompt_tokens": 29132,
+  "video_tokens": 24915,
+  "audio_tokens": 3920,
+  "text_and_special_tokens": 297,
+  "video_tokens_per_temporal_grid": 165.0,
+  "context_fraction": 0.445
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:28,02:34]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:28,02:34]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -1.6398826837539673,
+    "B": -5.389882564544678,
+    "C": -4.764882564544678,
+    "D": -4.264882564544678,
+    "E": -5.639882564544678,
+    "F": -1.0148826837539673,
+    "G": -0.8898826837539673,
+    "H": -6.139882564544678
+   },
+   "letter_mass": 1.000000058898461,
+   "missing_letters": [],
+   "top5": [["G", -0.8899], ["F", -1.0149], ["A", -1.6399], ["D", -4.2649], ["C", -4.7649]]
+  }
+ }
+}
+{
+ "qa_id": 59,
+ "video_id": "349",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:31:38+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 314.0,
+  "frames": 314,
+  "frame_hw_after_qwen_omni_utils": [364, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 313.75,
+  "audio_peak": 0.6243783235549927,
+  "preprocess_s": 1.8,
+  "prompt_tokens": 30290,
+  "video_tokens": 25905,
+  "audio_tokens": 4079,
+  "text_and_special_tokens": 306,
+  "video_tokens_per_temporal_grid": 165.0,
+  "context_fraction": 0.462
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"B\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:00,01:01]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:00,01:01]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "B",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.7324042320251465,
+    "B": -0.35740402340888977,
+    "C": -6.1074042320251465,
+    "D": -6.4824042320251465,
+    "E": -1.9824039936065674,
+    "F": -6.9824042320251465,
+    "G": -1.8574039936065674,
+    "H": -7.1074042320251465
+   },
+   "letter_mass": 1.0000000330081933,
+   "missing_letters": [],
+   "top5": [["B", -0.3574], ["G", -1.8574], ["E", -1.9824], ["C", -6.1074], ["D", -6.4824]]
+  }
+ }
+}
+{
+ "qa_id": 556,
+ "video_id": "351",
+ "level": 2,
+ "capability": "Emotional Intelligence",
+ "time": "2026-12-01T16:31:38+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 470.0,
+  "frames": 470,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 469.53,
+  "audio_peak": 0.9473786950111389,
+  "preprocess_s": 2.69,
+  "prompt_tokens": 38056,
+  "video_tokens": 31725,
+  "audio_tokens": 6104,
+  "text_and_special_tokens": 227,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.581
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[00:55,00:56]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[00:55,00:56]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -3.7413058280944824,
+    "B": -2.7413058280944824,
+    "C": -4.741305828094482,
+    "D": -2.8663058280944824,
+    "E": -3.6163058280944824,
+    "F": -0.24130579829216003,
+    "G": -3.4913058280944824,
+    "H": -5.741305828094482
+   },
+   "letter_mass": 0.9999999964610251,
+   "missing_letters": [],
+   "top5": [["F", -0.2413], ["B", -2.7413], ["D", -2.8663], ["G", -3.4913], ["E", -3.6163]]
+  }
+ }
+}
+{
+ "qa_id": 117,
+ "video_id": "354",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:31:38+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 617.13,
+  "frames": 616,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9983792544570502,
+  "audio_seconds": 617.13,
+  "audio_peak": 0.43185991048812866,
+  "preprocess_s": 3.94,
+  "prompt_tokens": 49912,
+  "video_tokens": 41580,
+  "audio_tokens": 8023,
+  "text_and_special_tokens": 309,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.762
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:15,03:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:15,03:20]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -6.724265098571777,
+    "B": -6.724265098571777,
+    "C": -5.974265098571777,
+    "D": -5.224265098571777,
+    "E": -1.0992653369903564,
+    "F": -0.47426527738571167,
+    "G": -4.349265098571777,
+    "H": -3.8492653369903564
+   },
+   "letter_mass": 1.0000000282248713,
+   "missing_letters": [],
+   "top5": [["F", -0.4743], ["E", -1.0993], ["H", -3.8493], ["G", -4.3493], ["D", -5.2243]]
+  }
+ }
+}
+{
+ "qa_id": 493,
+ "video_id": "355",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:31:38+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 631.17,
+  "frames": 630,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9984152139461173,
+  "audio_seconds": 631.17,
+  "audio_peak": 0.5615505576133728,
+  "preprocess_s": 3.22,
+  "prompt_tokens": 51075,
+  "video_tokens": 42525,
+  "audio_tokens": 8206,
+  "text_and_special_tokens": 344,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.779
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"H\",\n  \"audio_evidence\": [\n    {\"time\": \"[03:15,03:20]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[03:15,03:20]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "H",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -1.3659018278121948,
+    "B": -7.490901947021484,
+    "C": -2.2409019470214844,
+    "D": -5.740901947021484,
+    "E": -6.115901947021484,
+    "F": -5.490901947021484,
+    "G": -4.115901947021484,
+    "H": -0.4909018278121948
+   },
+   "letter_mass": 0.9999999957210016,
+   "missing_letters": [],
+   "top5": [["H", -0.4909], ["A", -1.3659], ["C", -2.2409], ["G", -4.1159], ["F", -5.4909]]
+  }
+ }
+}
+{
+ "qa_id": 745,
+ "video_id": "362",
+ "level": 2,
+ "capability": "Intent Understanding",
+ "time": "2026-12-01T16:32:14+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 481.49,
+  "frames": 480,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.997920997920998,
+  "audio_seconds": 481.49,
+  "audio_peak": 0.8865376710891724,
+  "preprocess_s": 2.46,
+  "prompt_tokens": 38975,
+  "video_tokens": 32400,
+  "audio_tokens": 6260,
+  "text_and_special_tokens": 315,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.595
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"E\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:15,01:18]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:14,01:18]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "E",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -8.382492065429688,
+    "B": -7.382491588592529,
+    "C": -7.632491588592529,
+    "D": -7.632491588592529,
+    "E": -0.007491589989513159,
+    "F": -5.507491588592529,
+    "G": -6.507491588592529,
+    "H": -9.257492065429688
+   },
+   "letter_mass": 1.0000000764589023,
+   "missing_letters": [],
+   "top5": [["E", -0.0075], ["F", -5.5075], ["G", -6.5075], ["B", -7.3825], ["D", -7.6325]]
+  }
+ }
+}
+{
+ "qa_id": 83,
+ "video_id": "365",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:32:14+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 188.43,
+  "frames": 188,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 188.43,
+  "audio_peak": 0.9009070992469788,
+  "preprocess_s": 1.07,
+  "prompt_tokens": 15482,
+  "video_tokens": 12690,
+  "audio_tokens": 2450,
+  "text_and_special_tokens": 342,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.236
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"F\",\n  \"audio_evidence\": [\n    {\"time\": \"[01:54,01:56]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[01:54,01:56]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "F",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -5.014647960662842,
+    "B": -7.889647960662842,
+    "C": -6.764647960662842,
+    "D": -10.0146484375,
+    "E": -5.139647960662842,
+    "F": -0.014648037031292915,
+    "G": -8.8896484375,
+    "H": -8.0146484375
+   },
+   "letter_mass": 1.000000032247628,
+   "missing_letters": [],
+   "top5": [["F", -0.0146], ["A", -5.0146], ["E", -5.1396], ["C", -6.7646], ["B", -7.8896]]
+  }
+ }
+}
+{
+ "qa_id": 525,
+ "video_id": "369",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:32:14+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 701.0,
+  "frames": 700,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9985734664764622,
+  "audio_seconds": 700.93,
+  "audio_peak": 0.726875901222229,
+  "preprocess_s": 4.29,
+  "prompt_tokens": 56661,
+  "video_tokens": 47250,
+  "audio_tokens": 9112,
+  "text_and_special_tokens": 299,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.865
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 64,
+  "raw_response": "{\n  \"answer\": \"G\",\n  \"audio_evidence\": [\n    {\"time\": \"[02:27,02:30]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[02:27,02:30]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "G",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -4.81943416595459,
+    "B": -5.81943416595459,
+    "C": -4.69443416595459,
+    "D": -6.31943416595459,
+    "E": -0.8194339275360107,
+    "F": -3.3194339275360107,
+    "G": -0.6944339275360107,
+    "H": -6.31943416595459
+   },
+   "letter_mass": 0.9999999875091083,
+   "missing_letters": [],
+   "top5": [["G", -0.6944], ["E", -0.8194], ["F", -3.3194], ["C", -4.6944], ["A", -4.8194]]
+  }
+ }
+}
+{
+ "qa_id": 495,
+ "video_id": "371",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:32:14+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 587.31,
+  "frames": 586,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9982964224872232,
+  "audio_seconds": 587.31,
+  "audio_peak": 0.9139949083328247,
+  "preprocess_s": 3.73,
+  "prompt_tokens": 47520,
+  "video_tokens": 39555,
+  "audio_tokens": 7635,
+  "text_and_special_tokens": 330,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.725
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 66,
+  "raw_response": "{\n  \"answer\": \"B\",\n  \"audio_evidence\": [\n    {\"time\": \"[04:15,04:17]\"}\n  ],\n  \"visual_evidence\": [\n    {\"time\": \"[04:15,04:17]\"}\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "B",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -7.042733669281006,
+    "B": -0.29273369908332825,
+    "C": -1.9177336692810059,
+    "D": -7.417733669281006,
+    "E": -5.917733669281006,
+    "F": -2.292733669281006,
+    "G": -6.667733669281006,
+    "H": -7.792733669281006
+   },
+   "letter_mass": 0.9999999788788699,
+   "missing_letters": [],
+   "top5": [["B", -0.2927], ["C", -1.9177], ["F", -2.2927], ["E", -5.9177], ["G", -6.6677]]
+  }
+ }
+}
+{
+ "qa_id": 294,
+ "video_id": "380",
+ "level": 1,
+ "capability": "Event Binding",
+ "time": "2026-12-01T16:32:26+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 59.01,
+  "frames": 58,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 0.9830508474576272,
+  "audio_seconds": 59.01,
+  "audio_peak": 0.9530413150787354,
+  "preprocess_s": 0.29,
+  "prompt_tokens": 4954,
+  "video_tokens": 3915,
+  "audio_tokens": 768,
+  "text_and_special_tokens": 271,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.076
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 70,
+  "raw_response": "{\n  \"answer\": \"B\",\n  \"audio_evidence\": [\n    {\n      \"time\": \"[00:46,00:47]\"\n    }\n  ],\n  \"visual_evidence\": [\n    {\n      \"time\": \"[00:46,00:47]\"\n    }\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "B",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -12.250131607055664,
+    "B": -0.00013147920253686607,
+    "C": -10.875131607055664,
+    "D": -11.875131607055664,
+    "E": -10.500131607055664,
+    "F": -10.750131607055664,
+    "G": -10.625131607055664,
+    "H": -10.500131607055664
+   },
+   "letter_mass": 1.0000000042031347,
+   "missing_letters": [],
+   "top5": [["B", -0.0001], ["H", -10.5001], ["E", -10.5001], ["G", -10.6251], ["F", -10.7501]]
+  }
+ }
+}
+{
+ "qa_id": 34,
+ "video_id": "388",
+ "level": 1,
+ "capability": "Temporal Alignment",
+ "time": "2026-12-01T16:32:26+01:00",
+ "status": "ok",
+ "input": {
+  "video_seconds": 520.41,
+  "frames": 520,
+  "frame_hw_after_qwen_omni_utils": [280, 476],
+  "sample_fps": 1.0,
+  "audio_seconds": 520.41,
+  "audio_peak": 1.0065444707870483,
+  "preprocess_s": 1.93,
+  "prompt_tokens": 42190,
+  "video_tokens": 35100,
+  "audio_tokens": 6766,
+  "text_and_special_tokens": 324,
+  "video_tokens_per_temporal_grid": 135.0,
+  "context_fraction": 0.644
+ },
+ "output": {
+  "stop_cause": "natural_stop",
+  "n_output_tokens": 70,
+  "raw_response": "{\n  \"answer\": \"D\",\n  \"audio_evidence\": [\n    {\n      \"time\": \"[01:02,01:07]\"\n    }\n  ],\n  \"visual_evidence\": [\n    {\n      \"time\": \"[00:54,00:57]\"\n    }\n  ]\n}",
+  "answer_logprobs": {
+   "found": true,
+   "token_index": 6,
+   "chosen": "D",
+   "chosen_is_letter": true,
+   "answer_prefix": "{\n  \"answer\": \"",
+   "answer_prefix_token_ids": [515, 220, 330, 9217, 788, 330],
+   "letters": {
+    "A": -1.529436469078064,
+    "B": -2.2794365882873535,
+    "C": -2.7794365882873535,
+    "D": -1.279436469078064,
+    "E": -3.6544365882873535,
+    "F": -3.6544365882873535,
+    "G": -4.5294365882873535,
+    "H": -1.279436469078064
+   },
+   "letter_mass": 0.9999999984819078,
+   "missing_letters": [],
+   "top5": [["D", -1.2794], ["H", -1.2794], ["A", -1.5294], ["B", -2.2794], ["C", -2.7794]]
+  }
+ }
+}

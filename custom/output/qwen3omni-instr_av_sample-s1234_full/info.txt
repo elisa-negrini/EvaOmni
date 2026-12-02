@@ -55,3 +55,7 @@ Predicted letters (strict, overall): {"A": 70, "B": 66, "C": 81, "D": 90, "E": 1
 Stop causes: {"natural_stop": 994, "max_tokens_reached": 26, "max_model_len_reached": 3, "no_output": 4}
 Format, questions with: {"fully_well_formed": 678, "has_missing_brackets": 296, "json_truncated": 29, "generation_cut_max_tokens_reached": 26, "has_zero_length": 24, "has_single_point": 11, "empty_audio_evidence_list": 4, "no_output_or_infer_error": 4, "generation_cut_max_model_len_reached": 3, "empty_visual_evidence_list": 1, "has_beyond_video_end": 1, "has_readable_non_strict": 1}
 Format, timestamps: {"strict_ok": 2458, "missing_brackets": 829, "beyond_video_end": 597, "single_point": 112, "zero_length": 39, "readable_non_strict": 1}
+
+Scored       : 2026-12-01T15:29:46+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:02:11+01:00  -> evaluation/

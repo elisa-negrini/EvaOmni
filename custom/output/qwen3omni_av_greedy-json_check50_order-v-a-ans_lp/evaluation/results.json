@@ -1,0 +1,5737 @@
+{
+ "run": "qwen3omni_av_greedy-json_check50_order-v-a-ans_lp",
+ "scored": "2026-12-01T16:41:51+01:00",
+ "n_questions": 50,
+ "summary": {
+  "strict": {
+   "Level 1": {
+    "n": 21,
+    "Acc.": 38.095,
+    "C.G.": 21.429,
+    "B.G.": 8.915,
+    "IoU_a": 17.725,
+    "IoU_v": 16.625,
+    "R@0.3_a": 23.81,
+    "R@0.3_v": 23.81,
+    "C,G": 9.524,
+    "C,notG": 28.571,
+    "notC,G": 4.762,
+    "notC,notG": 57.143
+   },
+   "Level 2": {
+    "n": 21,
+    "Acc.": 14.286,
+    "C.G.": 7.143,
+    "B.G.": 1.587,
+    "IoU_a": 10.025,
+    "IoU_v": 7.861,
+    "R@0.3_a": 19.048,
+    "R@0.3_v": 14.286,
+    "C,G": 0.0,
+    "C,notG": 14.286,
+    "notC,G": 0.0,
+    "notC,notG": 85.714
+   },
+   "Level 3": {
+    "n": 8,
+    "Acc.": 12.5,
+    "C.G.": 7.812,
+    "B.G.": 0.338,
+    "IoU_a": 2.555,
+    "IoU_v": 2.302,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 12.5,
+    "notC,G": 0.0,
+    "notC,notG": 87.5
+   },
+   "Overall": {
+    "n": 50,
+    "Acc.": 24.0,
+    "C.G.": 13.25,
+    "B.G.": 4.465,
+    "IoU_a": 12.064,
+    "IoU_v": 10.652,
+    "R@0.3_a": 18.0,
+    "R@0.3_v": 16.0,
+    "C,G": 4.0,
+    "C,notG": 20.0,
+    "notC,G": 2.0,
+    "notC,notG": 74.0
+   }
+  },
+  "permissive": {
+   "Level 1": {
+    "n": 21,
+    "Acc.": 38.095,
+    "C.G.": 21.429,
+    "B.G.": 8.915,
+    "IoU_a": 17.725,
+    "IoU_v": 16.625,
+    "R@0.3_a": 23.81,
+    "R@0.3_v": 23.81,
+    "C,G": 9.524,
+    "C,notG": 28.571,
+    "notC,G": 4.762,
+    "notC,notG": 57.143
+   },
+   "Level 2": {
+    "n": 21,
+    "Acc.": 14.286,
+    "C.G.": 7.143,
+    "B.G.": 1.587,
+    "IoU_a": 10.025,
+    "IoU_v": 7.861,
+    "R@0.3_a": 19.048,
+    "R@0.3_v": 14.286,
+    "C,G": 0.0,
+    "C,notG": 14.286,
+    "notC,G": 0.0,
+    "notC,notG": 85.714
+   },
+   "Level 3": {
+    "n": 8,
+    "Acc.": 12.5,
+    "C.G.": 7.812,
+    "B.G.": 0.338,
+    "IoU_a": 2.555,
+    "IoU_v": 2.302,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 12.5,
+    "notC,G": 0.0,
+    "notC,notG": 87.5
+   },
+   "Overall": {
+    "n": 50,
+    "Acc.": 24.0,
+    "C.G.": 13.25,
+    "B.G.": 4.465,
+    "IoU_a": 12.064,
+    "IoU_v": 10.652,
+    "R@0.3_a": 18.0,
+    "R@0.3_v": 16.0,
+    "C,G": 4.0,
+    "C,notG": 20.0,
+    "notC,G": 2.0,
+    "notC,notG": 74.0
+   }
+  },
+  "permissive_no_free_text": {
+   "Level 1": {
+    "n": 21,
+    "Acc.": 38.095,
+    "C.G.": 21.429,
+    "B.G.": 8.915,
+    "IoU_a": 17.725,
+    "IoU_v": 16.625,
+    "R@0.3_a": 23.81,
+    "R@0.3_v": 23.81,
+    "C,G": 9.524,
+    "C,notG": 28.571,
+    "notC,G": 4.762,
+    "notC,notG": 57.143
+   },
+   "Level 2": {
+    "n": 21,
+    "Acc.": 14.286,
+    "C.G.": 7.143,
+    "B.G.": 1.587,
+    "IoU_a": 10.025,
+    "IoU_v": 7.861,
+    "R@0.3_a": 19.048,
+    "R@0.3_v": 14.286,
+    "C,G": 0.0,
+    "C,notG": 14.286,
+    "notC,G": 0.0,
+    "notC,notG": 85.714
+   },
+   "Level 3": {
+    "n": 8,
+    "Acc.": 12.5,
+    "C.G.": 7.812,
+    "B.G.": 0.338,
+    "IoU_a": 2.555,
+    "IoU_v": 2.302,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 12.5,
+    "notC,G": 0.0,
+    "notC,notG": 87.5
+   },
+   "Overall": {
+    "n": 50,
+    "Acc.": 24.0,
+    "C.G.": 13.25,
+    "B.G.": 4.465,
+    "IoU_a": 12.064,
+    "IoU_v": 10.652,
+    "R@0.3_a": 18.0,
+    "R@0.3_v": 16.0,
+    "C,G": 4.0,
+    "C,notG": 20.0,
+    "notC,G": 2.0,
+    "notC,notG": 74.0
+   }
+  },
+  "diag_no_brackets": {
+   "Level 1": {
+    "n": 21,
+    "Acc.": 38.095,
+    "C.G.": 21.429,
+    "B.G.": 8.915,
+    "IoU_a": 17.725,
+    "IoU_v": 16.625,
+    "R@0.3_a": 23.81,
+    "R@0.3_v": 23.81,
+    "C,G": 9.524,
+    "C,notG": 28.571,
+    "notC,G": 4.762,
+    "notC,notG": 57.143
+   },
+   "Level 2": {
+    "n": 21,
+    "Acc.": 14.286,
+    "C.G.": 7.143,
+    "B.G.": 1.587,
+    "IoU_a": 10.025,
+    "IoU_v": 7.861,
+    "R@0.3_a": 19.048,
+    "R@0.3_v": 14.286,
+    "C,G": 0.0,
+    "C,notG": 14.286,
+    "notC,G": 0.0,
+    "notC,notG": 85.714
+   },
+   "Level 3": {
+    "n": 8,
+    "Acc.": 12.5,
+    "C.G.": 7.812,
+    "B.G.": 0.338,
+    "IoU_a": 2.555,
+    "IoU_v": 2.302,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 12.5,
+    "notC,G": 0.0,
+    "notC,notG": 87.5
+   },
+   "Overall": {
+    "n": 50,
+    "Acc.": 24.0,
+    "C.G.": 13.25,
+    "B.G.": 4.465,
+    "IoU_a": 12.064,
+    "IoU_v": 10.652,
+    "R@0.3_a": 18.0,
+    "R@0.3_v": 16.0,
+    "C,G": 4.0,
+    "C,notG": 20.0,
+    "notC,G": 2.0,
+    "notC,notG": 74.0
+   }
+  }
+ },
+ "by_capability": {
+  "strict": {
+   "Temporal Alignment": {
+    "count": 11,
+    "Acc.": 36.364,
+    "C.G.": 18.182,
+    "B.G.": 9.697,
+    "IoU_a": 19.697,
+    "IoU_v": 21.385,
+    "R@0.3_a": 27.273,
+    "R@0.3_v": 27.273,
+    "C,G": 9.091,
+    "C,notG": 27.273,
+    "notC,G": 9.091,
+    "notC,notG": 54.545
+   },
+   "Intent Understanding": {
+    "count": 7,
+    "Acc.": 28.571,
+    "C.G.": 21.429,
+    "B.G.": 4.762,
+    "IoU_a": 26.902,
+    "IoU_v": 20.408,
+    "R@0.3_a": 57.143,
+    "R@0.3_v": 42.857,
+    "C,G": 0.0,
+    "C,notG": 28.571,
+    "notC,G": 0.0,
+    "notC,notG": 71.429
+   },
+   "Entity Binding": {
+    "count": 5,
+    "Acc.": 60.0,
+    "C.G.": 30.0,
+    "B.G.": 11.111,
+    "IoU_a": 11.111,
+    "IoU_v": 17.778,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 40.0,
+    "C,G": 20.0,
+    "C,notG": 40.0,
+    "notC,G": 0.0,
+    "notC,notG": 40.0
+   },
+   "Emotional Intelligence": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Multi-hop Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 1.974,
+    "IoU_v": 2.679,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Multi-Evidence Chain": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 15.625,
+    "B.G.": 0.676,
+    "IoU_a": 3.137,
+    "IoU_v": 1.926,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Temporal Understanding": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Event Binding": {
+    "count": 5,
+    "Acc.": 20.0,
+    "C.G.": 20.0,
+    "B.G.": 5.0,
+    "IoU_a": 20.0,
+    "IoU_v": 5.0,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 20.0,
+    "notC,G": 0.0,
+    "notC,notG": 80.0
+   },
+   "Atmosphere Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Causal Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 5.556,
+    "IoU_v": 5.556,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Conditional Counting": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Spatial Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive": {
+   "Temporal Alignment": {
+    "count": 11,
+    "Acc.": 36.364,
+    "C.G.": 18.182,
+    "B.G.": 9.697,
+    "IoU_a": 19.697,
+    "IoU_v": 21.385,
+    "R@0.3_a": 27.273,
+    "R@0.3_v": 27.273,
+    "C,G": 9.091,
+    "C,notG": 27.273,
+    "notC,G": 9.091,
+    "notC,notG": 54.545
+   },
+   "Intent Understanding": {
+    "count": 7,
+    "Acc.": 28.571,
+    "C.G.": 21.429,
+    "B.G.": 4.762,
+    "IoU_a": 26.902,
+    "IoU_v": 20.408,
+    "R@0.3_a": 57.143,
+    "R@0.3_v": 42.857,
+    "C,G": 0.0,
+    "C,notG": 28.571,
+    "notC,G": 0.0,
+    "notC,notG": 71.429
+   },
+   "Entity Binding": {
+    "count": 5,
+    "Acc.": 60.0,
+    "C.G.": 30.0,
+    "B.G.": 11.111,
+    "IoU_a": 11.111,
+    "IoU_v": 17.778,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 40.0,
+    "C,G": 20.0,
+    "C,notG": 40.0,
+    "notC,G": 0.0,
+    "notC,notG": 40.0
+   },
+   "Emotional Intelligence": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Multi-hop Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 1.974,
+    "IoU_v": 2.679,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Multi-Evidence Chain": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 15.625,
+    "B.G.": 0.676,
+    "IoU_a": 3.137,
+    "IoU_v": 1.926,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Temporal Understanding": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Event Binding": {
+    "count": 5,
+    "Acc.": 20.0,
+    "C.G.": 20.0,
+    "B.G.": 5.0,
+    "IoU_a": 20.0,
+    "IoU_v": 5.0,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 20.0,
+    "notC,G": 0.0,
+    "notC,notG": 80.0
+   },
+   "Atmosphere Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Causal Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 5.556,
+    "IoU_v": 5.556,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Conditional Counting": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Spatial Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "permissive_no_free_text": {
+   "Temporal Alignment": {
+    "count": 11,
+    "Acc.": 36.364,
+    "C.G.": 18.182,
+    "B.G.": 9.697,
+    "IoU_a": 19.697,
+    "IoU_v": 21.385,
+    "R@0.3_a": 27.273,
+    "R@0.3_v": 27.273,
+    "C,G": 9.091,
+    "C,notG": 27.273,
+    "notC,G": 9.091,
+    "notC,notG": 54.545
+   },
+   "Intent Understanding": {
+    "count": 7,
+    "Acc.": 28.571,
+    "C.G.": 21.429,
+    "B.G.": 4.762,
+    "IoU_a": 26.902,
+    "IoU_v": 20.408,
+    "R@0.3_a": 57.143,
+    "R@0.3_v": 42.857,
+    "C,G": 0.0,
+    "C,notG": 28.571,
+    "notC,G": 0.0,
+    "notC,notG": 71.429
+   },
+   "Entity Binding": {
+    "count": 5,
+    "Acc.": 60.0,
+    "C.G.": 30.0,
+    "B.G.": 11.111,
+    "IoU_a": 11.111,
+    "IoU_v": 17.778,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 40.0,
+    "C,G": 20.0,
+    "C,notG": 40.0,
+    "notC,G": 0.0,
+    "notC,notG": 40.0
+   },
+   "Emotional Intelligence": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Multi-hop Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 1.974,
+    "IoU_v": 2.679,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Multi-Evidence Chain": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 15.625,
+    "B.G.": 0.676,
+    "IoU_a": 3.137,
+    "IoU_v": 1.926,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Temporal Understanding": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Event Binding": {
+    "count": 5,
+    "Acc.": 20.0,
+    "C.G.": 20.0,
+    "B.G.": 5.0,
+    "IoU_a": 20.0,
+    "IoU_v": 5.0,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 20.0,
+    "notC,G": 0.0,
+    "notC,notG": 80.0
+   },
+   "Atmosphere Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Causal Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 5.556,
+    "IoU_v": 5.556,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Conditional Counting": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Spatial Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  },
+  "diag_no_brackets": {
+   "Temporal Alignment": {
+    "count": 11,
+    "Acc.": 36.364,
+    "C.G.": 18.182,
+    "B.G.": 9.697,
+    "IoU_a": 19.697,
+    "IoU_v": 21.385,
+    "R@0.3_a": 27.273,
+    "R@0.3_v": 27.273,
+    "C,G": 9.091,
+    "C,notG": 27.273,
+    "notC,G": 9.091,
+    "notC,notG": 54.545
+   },
+   "Intent Understanding": {
+    "count": 7,
+    "Acc.": 28.571,
+    "C.G.": 21.429,
+    "B.G.": 4.762,
+    "IoU_a": 26.902,
+    "IoU_v": 20.408,
+    "R@0.3_a": 57.143,
+    "R@0.3_v": 42.857,
+    "C,G": 0.0,
+    "C,notG": 28.571,
+    "notC,G": 0.0,
+    "notC,notG": 71.429
+   },
+   "Entity Binding": {
+    "count": 5,
+    "Acc.": 60.0,
+    "C.G.": 30.0,
+    "B.G.": 11.111,
+    "IoU_a": 11.111,
+    "IoU_v": 17.778,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 40.0,
+    "C,G": 20.0,
+    "C,notG": 40.0,
+    "notC,G": 0.0,
+    "notC,notG": 40.0
+   },
+   "Emotional Intelligence": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Multi-hop Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 1.974,
+    "IoU_v": 2.679,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Multi-Evidence Chain": {
+    "count": 4,
+    "Acc.": 25.0,
+    "C.G.": 15.625,
+    "B.G.": 0.676,
+    "IoU_a": 3.137,
+    "IoU_v": 1.926,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 25.0,
+    "notC,G": 0.0,
+    "notC,notG": 75.0
+   },
+   "Temporal Understanding": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Event Binding": {
+    "count": 5,
+    "Acc.": 20.0,
+    "C.G.": 20.0,
+    "B.G.": 5.0,
+    "IoU_a": 20.0,
+    "IoU_v": 5.0,
+    "R@0.3_a": 20.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 20.0,
+    "notC,G": 0.0,
+    "notC,notG": 80.0
+   },
+   "Atmosphere Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Causal Reasoning": {
+    "count": 4,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 5.556,
+    "IoU_v": 5.556,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Conditional Counting": {
+    "count": 2,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   },
+   "Spatial Understanding": {
+    "count": 1,
+    "Acc.": 0.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 0.0,
+    "notC,G": 0.0,
+    "notC,notG": 100.0
+   }
+  }
+ },
+ "baselines": {
+  "always_A": {
+   "Level 1": {
+    "n": 21,
+    "Acc.": 19.048,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 19.048,
+    "notC,G": 0.0,
+    "notC,notG": 80.952
+   },
+   "Level 2": {
+    "n": 21,
+    "Acc.": 28.571,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 28.571,
+    "notC,G": 0.0,
+    "notC,notG": 71.429
+   },
+   "Level 3": {
+    "n": 8,
+    "Acc.": 37.5,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 37.5,
+    "notC,G": 0.0,
+    "notC,notG": 62.5
+   },
+   "Overall": {
+    "n": 50,
+    "Acc.": 26.0,
+    "C.G.": 0.0,
+    "B.G.": 0.0,
+    "IoU_a": 0.0,
+    "IoU_v": 0.0,
+    "R@0.3_a": 0.0,
+    "R@0.3_v": 0.0,
+    "C,G": 0.0,
+    "C,notG": 26.0,
+    "notC,G": 0.0,
+    "notC,notG": 74.0
+   }
+  },
+  "chance": {
+   "Level 1": {"n": 21, "Acc.": 12.5},
+   "Level 2": {"n": 21, "Acc.": 12.5},
+   "Level 3": {"n": 8, "Acc.": 12.5},
+   "Overall": {"n": 50, "Acc.": 12.5}
+  }
+ },
+ "diagnostics": {
+  "parsing": {
+   "strict": {"parsed": 49, "unparsable": 1, "failed_or_missing": 0},
+   "permissive": {"parsed": 49, "unparsable": 1, "failed_or_missing": 0},
+   "permissive_no_free_text": {"parsed": 49, "unparsable": 1, "failed_or_missing": 0},
+   "diag_no_brackets": {"parsed": 49, "unparsable": 1, "failed_or_missing": 0}
+  },
+  "answer_sources": {
+   "json_letter": {
+    "n": 49,
+    "correct": 12,
+    "letters": {"A": 1, "B": 6, "C": 7, "D": 3, "E": 10, "F": 7, "G": 6, "H": 9}
+   },
+   "none": {"n": 1, "correct": 0, "letters": {"none": 1}}
+  },
+  "stop_causes": {"natural_stop": 49, "max_tokens_reached": 1},
+  "format_errors": {
+   "n_questions": 50,
+   "questions_with": {"fully_well_formed": 49, "generation_cut_max_tokens_reached": 1, "no_answer": 1},
+   "timestamps": {"strict_ok": 114},
+   "example_qa_ids": {
+    "strict_ok": [34, 59, 72, 76, 81, 83, 105, 106, 117, 134],
+    "fully_well_formed": [34, 59, 72, 76, 81, 83, 105, 106, 117, 134],
+    "generation_cut_max_tokens_reached": [273],
+    "no_answer": [273]
+   }
+  },
+  "letters": {
+   "gt": {
+    "Overall": {"A": 13, "B": 9, "C": 6, "D": 4, "E": 8, "F": 3, "G": 2, "H": 5},
+    "Level 1": {"A": 4, "B": 2, "C": 4, "D": 1, "E": 5, "F": 1, "H": 4},
+    "Level 2": {"A": 6, "B": 7, "C": 1, "D": 2, "E": 3, "F": 1, "G": 1},
+    "Level 3": {"A": 3, "C": 1, "D": 1, "F": 1, "G": 1, "H": 1}
+   },
+   "strict": {
+    "Overall": {"A": 1, "B": 6, "C": 7, "D": 3, "E": 10, "F": 7, "G": 6, "H": 9, "none": 1},
+    "Level 1": {"A": 1, "B": 2, "C": 3, "E": 6, "F": 2, "G": 4, "H": 3},
+    "Level 2": {"B": 4, "C": 3, "D": 1, "E": 3, "F": 5, "G": 2, "H": 3},
+    "Level 3": {"C": 1, "D": 2, "E": 1, "H": 3, "none": 1}
+   },
+   "permissive": {
+    "Overall": {"A": 1, "B": 6, "C": 7, "D": 3, "E": 10, "F": 7, "G": 6, "H": 9, "none": 1},
+    "Level 1": {"A": 1, "B": 2, "C": 3, "E": 6, "F": 2, "G": 4, "H": 3},
+    "Level 2": {"B": 4, "C": 3, "D": 1, "E": 3, "F": 5, "G": 2, "H": 3},
+    "Level 3": {"C": 1, "D": 2, "E": 1, "H": 3, "none": 1}
+   },
+   "permissive_no_free_text": {
+    "Overall": {"A": 1, "B": 6, "C": 7, "D": 3, "E": 10, "F": 7, "G": 6, "H": 9, "none": 1},
+    "Level 1": {"A": 1, "B": 2, "C": 3, "E": 6, "F": 2, "G": 4, "H": 3},
+    "Level 2": {"B": 4, "C": 3, "D": 1, "E": 3, "F": 5, "G": 2, "H": 3},
+    "Level 3": {"C": 1, "D": 2, "E": 1, "H": 3, "none": 1}
+   },
+   "diag_no_brackets": {
+    "Overall": {"A": 1, "B": 6, "C": 7, "D": 3, "E": 10, "F": 7, "G": 6, "H": 9, "none": 1},
+    "Level 1": {"A": 1, "B": 2, "C": 3, "E": 6, "F": 2, "G": 4, "H": 3},
+    "Level 2": {"B": 4, "C": 3, "D": 1, "E": 3, "F": 5, "G": 2, "H": 3},
+    "Level 3": {"C": 1, "D": 2, "E": 1, "H": 3, "none": 1}
+   }
+  }
+ },
+ "intervals_summary": {
+  "parser": "diag_no_brackets",
+  "thresholds": {"twin_iou": 0.8, "separate_iou": 0.2, "hit_iou": 0.3, "loop_min_items": 10},
+  "Overall": {
+   "n": 50,
+   "n_with_output": 50,
+   "n_loop": 1,
+   "n_evaluable": 49,
+   "identical_lists": 83.673,
+   "twins": 83.673,
+   "gt_same": 48.98,
+   "excess": 34.694,
+   "n_gt_separate": 12,
+   "twins_among_gt_separate": 83.333,
+   "including_readable_loops": {"n": 49, "twins": 83.673, "gt_same": 48.98, "excess": 34.694},
+   "pred": {
+    "iou": 0.889,
+    "overlap": 0.949,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": 0.11,
+    "dur_a": 3.143,
+    "dur_v": 2.735,
+    "frac_video_a": 0.01,
+    "frac_video_v": 0.009
+   },
+   "gt": {
+    "iou": 0.646,
+    "overlap": 0.825,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.001,
+    "log2_len_ratio": -0.206,
+    "dur_a": 8.592,
+    "dur_v": 9.653,
+    "share_same_ge_0.8": 48.98,
+    "share_separate_le_0.2": 24.49
+   },
+   "cross_iou": {"a_gt_a": 12.31, "a_gt_v": 11.19, "v_gt_v": 10.87, "v_gt_a": 10.659},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": 83.673,
+     "gt_same": 51.02,
+     "excess": 32.653,
+     "among_gt_separate": {
+      "<=0.1": {"n": 7, "twins": 85.714},
+      "<=0.2": {"n": 12, "twins": 83.333},
+      "<=0.3": {"n": 13, "twins": 84.615}
+     }
+    },
+    ">=0.8": {
+     "twins": 83.673,
+     "gt_same": 48.98,
+     "excess": 34.694,
+     "among_gt_separate": {
+      "<=0.1": {"n": 7, "twins": 85.714},
+      "<=0.2": {"n": 12, "twins": 83.333},
+      "<=0.3": {"n": 13, "twins": 84.615}
+     }
+    },
+    ">=0.9": {
+     "twins": 83.673,
+     "gt_same": 46.939,
+     "excess": 36.735,
+     "among_gt_separate": {
+      "<=0.1": {"n": 7, "twins": 85.714},
+      "<=0.2": {"n": 12, "twins": 83.333},
+      "<=0.3": {"n": 13, "twins": 84.615}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 10,
+    "mean_index": 0.05,
+    "mean_index_location": 0.1,
+    "only_gt_a": 1,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 9
+   },
+   "n_intervals": {
+    "pred_a": {"1": 46, "3": 1, "4-9": 2, "unknown": 1},
+    "pred_v": {"1": 46, "3": 1, "4-9": 2, "unknown": 1},
+    "gt_a": {"1": 44, "2": 1, "3": 3, "4-9": 2},
+    "gt_v": {"1": 43, "2": 2, "3": 3, "4-9": 2}
+   }
+  },
+  "Level 1": {
+   "n": 21,
+   "n_with_output": 21,
+   "n_loop": 0,
+   "n_evaluable": 21,
+   "identical_lists": 76.19,
+   "twins": 76.19,
+   "gt_same": 52.381,
+   "excess": 23.81,
+   "n_gt_separate": 3,
+   "twins_among_gt_separate": 33.333,
+   "including_readable_loops": {"n": 21, "twins": 76.19, "gt_same": 52.381, "excess": 23.81},
+   "pred": {
+    "iou": 0.841,
+    "overlap": 0.929,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": 0.143,
+    "dur_a": 3.095,
+    "dur_v": 2.714,
+    "frac_video_a": 0.012,
+    "frac_video_v": 0.011
+   },
+   "gt": {
+    "iou": 0.708,
+    "overlap": 0.881,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": -0.281,
+    "dur_a": 3.81,
+    "dur_v": 4.952,
+    "share_same_ge_0.8": 52.381,
+    "share_separate_le_0.2": 14.286
+   },
+   "cross_iou": {"a_gt_a": 17.725, "a_gt_v": 17.169, "v_gt_v": 16.625, "v_gt_a": 14.074},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": 76.19,
+     "gt_same": 57.143,
+     "excess": 19.048,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 50.0},
+      "<=0.2": {"n": 3, "twins": 33.333},
+      "<=0.3": {"n": 4, "twins": 50.0}
+     }
+    },
+    ">=0.8": {
+     "twins": 76.19,
+     "gt_same": 52.381,
+     "excess": 23.81,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 50.0},
+      "<=0.2": {"n": 3, "twins": 33.333},
+      "<=0.3": {"n": 4, "twins": 50.0}
+     }
+    },
+    ">=0.9": {
+     "twins": 76.19,
+     "gt_same": 52.381,
+     "excess": 23.81,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 50.0},
+      "<=0.2": {"n": 3, "twins": 33.333},
+      "<=0.3": {"n": 4, "twins": 50.0}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 1,
+    "mean_index": 0.0,
+    "mean_index_location": 0.0,
+    "only_gt_a": 0,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 1
+   },
+   "n_intervals": {"pred_a": {"1": 21}, "pred_v": {"1": 21}, "gt_a": {"1": 21}, "gt_v": {"1": 21}}
+  },
+  "Level 2": {
+   "n": 21,
+   "n_with_output": 21,
+   "n_loop": 0,
+   "n_evaluable": 21,
+   "identical_lists": 90.476,
+   "twins": 90.476,
+   "gt_same": 57.143,
+   "excess": 33.333,
+   "n_gt_separate": 6,
+   "twins_among_gt_separate": 100.0,
+   "including_readable_loops": {"n": 21, "twins": 90.476, "gt_same": 57.143, "excess": 33.333},
+   "pred": {
+    "iou": 0.921,
+    "overlap": 0.952,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": 0.075,
+    "dur_a": 2.571,
+    "dur_v": 2.286,
+    "frac_video_a": 0.007,
+    "frac_video_v": 0.006
+   },
+   "gt": {
+    "iou": 0.672,
+    "overlap": 0.821,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": -0.112,
+    "dur_a": 6.524,
+    "dur_v": 7.714,
+    "share_same_ge_0.8": 57.143,
+    "share_separate_le_0.2": 28.571
+   },
+   "cross_iou": {"a_gt_a": 10.025, "a_gt_v": 7.985, "v_gt_v": 7.861, "v_gt_a": 9.902},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": 90.476,
+     "gt_same": 57.143,
+     "excess": 33.333,
+     "among_gt_separate": {
+      "<=0.1": {"n": 3, "twins": 100.0},
+      "<=0.2": {"n": 6, "twins": 100.0},
+      "<=0.3": {"n": 6, "twins": 100.0}
+     }
+    },
+    ">=0.8": {
+     "twins": 90.476,
+     "gt_same": 57.143,
+     "excess": 33.333,
+     "among_gt_separate": {
+      "<=0.1": {"n": 3, "twins": 100.0},
+      "<=0.2": {"n": 6, "twins": 100.0},
+      "<=0.3": {"n": 6, "twins": 100.0}
+     }
+    },
+    ">=0.9": {
+     "twins": 90.476,
+     "gt_same": 52.381,
+     "excess": 38.095,
+     "among_gt_separate": {
+      "<=0.1": {"n": 3, "twins": 100.0},
+      "<=0.2": {"n": 6, "twins": 100.0},
+      "<=0.3": {"n": 6, "twins": 100.0}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 6,
+    "mean_index": 0.083,
+    "mean_index_location": 0.167,
+    "only_gt_a": 1,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 5
+   },
+   "n_intervals": {"pred_a": {"1": 20, "3": 1}, "pred_v": {"1": 20, "3": 1}, "gt_a": {"1": 21}, "gt_v": {"1": 21}}
+  },
+  "Level 3": {
+   "n": 8,
+   "n_with_output": 8,
+   "n_loop": 1,
+   "n_evaluable": 7,
+   "identical_lists": 85.714,
+   "twins": 85.714,
+   "gt_same": 14.286,
+   "excess": 71.429,
+   "n_gt_separate": 3,
+   "twins_among_gt_separate": 100.0,
+   "including_readable_loops": {"n": 7, "twins": 85.714, "gt_same": 14.286, "excess": 71.429},
+   "pred": {
+    "iou": 0.939,
+    "overlap": 1.0,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.0,
+    "log2_len_ratio": 0.115,
+    "dur_a": 5.0,
+    "dur_v": 4.143,
+    "frac_video_a": 0.014,
+    "frac_video_v": 0.011
+   },
+   "gt": {
+    "iou": 0.382,
+    "overlap": 0.67,
+    "gap_norm_median": 0.0,
+    "centre_dist_norm_median": 0.097,
+    "log2_len_ratio": -0.264,
+    "dur_a": 29.143,
+    "dur_v": 29.571,
+    "share_same_ge_0.8": 14.286,
+    "share_separate_le_0.2": 42.857
+   },
+   "cross_iou": {"a_gt_a": 2.921, "a_gt_v": 2.869, "v_gt_v": 2.631, "v_gt_a": 2.682},
+   "sensitivity": {
+    ">=0.7": {
+     "twins": 85.714,
+     "gt_same": 14.286,
+     "excess": 71.429,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 100.0},
+      "<=0.2": {"n": 3, "twins": 100.0},
+      "<=0.3": {"n": 3, "twins": 100.0}
+     }
+    },
+    ">=0.8": {
+     "twins": 85.714,
+     "gt_same": 14.286,
+     "excess": 71.429,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 100.0},
+      "<=0.2": {"n": 3, "twins": 100.0},
+      "<=0.3": {"n": 3, "twins": 100.0}
+     }
+    },
+    ">=0.9": {
+     "twins": 85.714,
+     "gt_same": 14.286,
+     "excess": 71.429,
+     "among_gt_separate": {
+      "<=0.1": {"n": 2, "twins": 100.0},
+      "<=0.2": {"n": 3, "twins": 100.0},
+      "<=0.3": {"n": 3, "twins": 100.0}
+     }
+    }
+   },
+   "anchoring_twins_gt_separate": {
+    "n": 3,
+    "mean_index": 0.0,
+    "mean_index_location": 0.0,
+    "only_gt_a": 0,
+    "only_gt_v": 0,
+    "both": 0,
+    "none": 3
+   },
+   "n_intervals": {
+    "pred_a": {"1": 5, "4-9": 2, "unknown": 1},
+    "pred_v": {"1": 5, "4-9": 2, "unknown": 1},
+    "gt_a": {"1": 2, "2": 1, "3": 3, "4-9": 2},
+    "gt_v": {"1": 1, "2": 2, "3": 3, "4-9": 2}
+   }
+  },
+  "by_capability": {
+   "Atmosphere Understanding": {
+    "n": 1,
+    "n_with_output": 1,
+    "n_loop": 0,
+    "n_evaluable": 1,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 100.0,
+    "excess": 0.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 1, "twins": 100.0, "gt_same": 100.0, "excess": 0.0}
+   },
+   "Causal Reasoning": {
+    "n": 4,
+    "n_with_output": 4,
+    "n_loop": 0,
+    "n_evaluable": 4,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 100.0,
+    "excess": 0.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 4, "twins": 100.0, "gt_same": 100.0, "excess": 0.0}
+   },
+   "Conditional Counting": {
+    "n": 2,
+    "n_with_output": 2,
+    "n_loop": 0,
+    "n_evaluable": 2,
+    "identical_lists": 50.0,
+    "twins": 50.0,
+    "gt_same": 50.0,
+    "excess": 0.0,
+    "n_gt_separate": 1,
+    "twins_among_gt_separate": 100.0,
+    "including_readable_loops": {"n": 2, "twins": 50.0, "gt_same": 50.0, "excess": 0.0}
+   },
+   "Emotional Intelligence": {
+    "n": 4,
+    "n_with_output": 4,
+    "n_loop": 0,
+    "n_evaluable": 4,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 50.0,
+    "excess": 50.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 4, "twins": 100.0, "gt_same": 50.0, "excess": 50.0}
+   },
+   "Entity Binding": {
+    "n": 5,
+    "n_with_output": 5,
+    "n_loop": 0,
+    "n_evaluable": 5,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 60.0,
+    "excess": 40.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 5, "twins": 100.0, "gt_same": 60.0, "excess": 40.0}
+   },
+   "Event Binding": {
+    "n": 5,
+    "n_with_output": 5,
+    "n_loop": 0,
+    "n_evaluable": 5,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 80.0,
+    "excess": 20.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 5, "twins": 100.0, "gt_same": 80.0, "excess": 20.0}
+   },
+   "Intent Understanding": {
+    "n": 7,
+    "n_with_output": 7,
+    "n_loop": 0,
+    "n_evaluable": 7,
+    "identical_lists": 85.714,
+    "twins": 85.714,
+    "gt_same": 57.143,
+    "excess": 28.571,
+    "n_gt_separate": 3,
+    "twins_among_gt_separate": 100.0,
+    "including_readable_loops": {"n": 7, "twins": 85.714, "gt_same": 57.143, "excess": 28.571}
+   },
+   "Multi-Evidence Chain": {
+    "n": 4,
+    "n_with_output": 4,
+    "n_loop": 1,
+    "n_evaluable": 3,
+    "identical_lists": 66.667,
+    "twins": 66.667,
+    "gt_same": 33.333,
+    "excess": 33.333,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 3, "twins": 66.667, "gt_same": 33.333, "excess": 33.333}
+   },
+   "Multi-hop Reasoning": {
+    "n": 4,
+    "n_with_output": 4,
+    "n_loop": 0,
+    "n_evaluable": 4,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 0.0,
+    "excess": 100.0,
+    "n_gt_separate": 3,
+    "twins_among_gt_separate": 100.0,
+    "including_readable_loops": {"n": 4, "twins": 100.0, "gt_same": 0.0, "excess": 100.0}
+   },
+   "Spatial Understanding": {
+    "n": 1,
+    "n_with_output": 1,
+    "n_loop": 0,
+    "n_evaluable": 1,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 0.0,
+    "excess": 100.0,
+    "n_gt_separate": 0,
+    "twins_among_gt_separate": null,
+    "including_readable_loops": {"n": 1, "twins": 100.0, "gt_same": 0.0, "excess": 100.0}
+   },
+   "Temporal Alignment": {
+    "n": 11,
+    "n_with_output": 11,
+    "n_loop": 0,
+    "n_evaluable": 11,
+    "identical_lists": 54.545,
+    "twins": 54.545,
+    "gt_same": 36.364,
+    "excess": 18.182,
+    "n_gt_separate": 3,
+    "twins_among_gt_separate": 33.333,
+    "including_readable_loops": {"n": 11, "twins": 54.545, "gt_same": 36.364, "excess": 18.182}
+   },
+   "Temporal Understanding": {
+    "n": 2,
+    "n_with_output": 2,
+    "n_loop": 0,
+    "n_evaluable": 2,
+    "identical_lists": 100.0,
+    "twins": 100.0,
+    "gt_same": 0.0,
+    "excess": 100.0,
+    "n_gt_separate": 2,
+    "twins_among_gt_separate": 100.0,
+    "including_readable_loops": {"n": 2, "twins": 100.0, "gt_same": 0.0, "excess": 100.0}
+   }
+  }
+ },
+ "probs_summary": {
+  "Overall": {
+   "n": 50,
+   "generation": {
+    "n_found": 49,
+    "n_not_found": 1,
+    "mean_p_answer": 0.72971,
+    "median_p_answer": 0.767223,
+    "mean_p_gt": 0.258125,
+    "mean_margin": 0.567619,
+    "tau": 1.802885,
+    "mean_letter_mass": 1.0,
+    "n_with_missing_letters": 0,
+    "acc_at_answer_position": 24.489796,
+    "by_confidence": {
+     ">=0.3": {"n": 48, "acc": 25.0},
+     ">=0.5": {"n": 41, "acc": 29.268293},
+     ">=0.7": {"n": 29, "acc": 31.034483},
+     ">=0.9": {"n": 12, "acc": 33.333333}
+    }
+   }
+  },
+  "Level 1": {
+   "n": 21,
+   "generation": {
+    "n_found": 21,
+    "n_not_found": 0,
+    "mean_p_answer": 0.689239,
+    "median_p_answer": 0.719528,
+    "mean_p_gt": 0.361671,
+    "mean_margin": 0.509885,
+    "tau": 1.777068,
+    "mean_letter_mass": 1.0,
+    "n_with_missing_letters": 0,
+    "acc_at_answer_position": 38.095238,
+    "by_confidence": {
+     ">=0.3": {"n": 20, "acc": 40.0},
+     ">=0.5": {"n": 17, "acc": 47.058824},
+     ">=0.7": {"n": 11, "acc": 54.545455},
+     ">=0.9": {"n": 4, "acc": 75.0}
+    }
+   }
+  },
+  "Level 2": {
+   "n": 21,
+   "generation": {
+    "n_found": 21,
+    "n_not_found": 0,
+    "mean_p_answer": 0.771274,
+    "median_p_answer": 0.81608,
+    "mean_p_gt": 0.152217,
+    "mean_margin": 0.634382,
+    "tau": 1.85699,
+    "mean_letter_mass": 1.0,
+    "n_with_missing_letters": 0,
+    "acc_at_answer_position": 14.285714,
+    "by_confidence": {
+     ">=0.3": {"n": 21, "acc": 14.285714},
+     ">=0.5": {"n": 19, "acc": 15.789474},
+     ">=0.7": {"n": 14, "acc": 14.285714},
+     ">=0.9": {"n": 5, "acc": 20.0}
+    }
+   }
+  },
+  "Level 3": {
+   "n": 8,
+   "generation": {
+    "n_found": 7,
+    "n_not_found": 1,
+    "mean_p_answer": 0.726433,
+    "median_p_answer": 0.756813,
+    "mean_p_gt": 0.265211,
+    "mean_margin": 0.540531,
+    "tau": 1.718019,
+    "mean_letter_mass": 1.0,
+    "n_with_missing_letters": 0,
+    "acc_at_answer_position": 14.285714,
+    "by_confidence": {
+     ">=0.3": {"n": 7, "acc": 14.285714},
+     ">=0.5": {"n": 5, "acc": 20.0},
+     ">=0.7": {"n": 4, "acc": 25.0},
+     ">=0.9": {"n": 3, "acc": 0.0}
+    }
+   }
+  }
+ },
+ "input": {
+  "n_questions": 50,
+  "n_recorded": 50,
+  "n_ok": 50,
+  "missing": 0,
+  "errors_by_type": {},
+  "prompt_tokens_min_max": [4954, 56661],
+  "video_tokens_min_max": [3915, 47250],
+  "audio_tokens_min_max": [768, 9112],
+  "frames_min_max": [58, 700],
+  "video_seconds_min_max": [59.01, 701.0],
+  "audio_seconds_min_max": [59.01, 700.93],
+  "context_fraction_max": 0.865
+ },
+ "questions": [
+  {
+   "qa_id": 34,
+   "video_id": "388",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 42190,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[66.0, 68.0]], "audio": [[65.0, 68.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[63, 65]], "audio": [[63, 65]]},
+    "permissive": {"answer": "H", "visual": [[63.0, 65.0]], "audio": [[63.0, 65.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[63.0, 65.0]], "audio": [[63.0, 65.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[63.0, 65.0]], "audio": [[63.0, 65.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 520.41,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.001,
+     "log2_len_ratio": 0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.004,
+     "frac_video_v": 0.004,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.236706,
+      "B": 0.032035,
+      "C": 0.017147,
+      "D": 0.1267,
+      "E": 0.007148,
+      "F": 0.0081,
+      "G": 0.004335,
+      "H": 0.567829
+     },
+     "argmax": "H",
+     "p_answer": 0.567829,
+     "p_gt": 0.236706,
+     "margin": 0.331123,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 59,
+   "video_id": "349",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 30290,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[117.0, 119.0]], "audio": [[114.0, 117.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[60, 62]], "audio": [[60, 62]]},
+    "permissive": {"answer": "B", "visual": [[60.0, 62.0]], "audio": [[60.0, 62.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[60.0, 62.0]], "audio": [[60.0, 62.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[60.0, 62.0]], "audio": [[60.0, 62.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 314.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.008,
+     "log2_len_ratio": 0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 0.155019,
+      "B": 0.541068,
+      "C": 0.006011,
+      "D": 0.002839,
+      "E": 0.136803,
+      "F": 0.001722,
+      "G": 0.155019,
+      "H": 0.00152
+     },
+     "argmax": "B",
+     "p_answer": 0.541068,
+     "p_gt": 0.155019,
+     "margin": 0.386049,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 72,
+   "video_id": "002",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 44985,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[236.0, 254.0]], "audio": [[247.0, 250.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[231, 234]], "audio": [[228, 234]]},
+    "permissive": {"answer": "E", "visual": [[231.0, 234.0]], "audio": [[228.0, 234.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[231.0, 234.0]], "audio": [[228.0, 234.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[231.0, 234.0]], "audio": [[228.0, 234.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 556.01,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 18.0,
+     "iou": 0.167,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.006,
+     "log2_len_ratio": -2.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 6.0,
+     "dur_v": 3.0,
+     "iou": 0.5,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.003,
+     "log2_len_ratio": 1.0,
+     "frac_video_a": 0.011,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.001696,
+      "B": 0.001497,
+      "C": 0.005224,
+      "D": 0.081711,
+      "E": 0.684161,
+      "F": 0.026528,
+      "G": 0.196015,
+      "H": 0.003168
+     },
+     "argmax": "E",
+     "p_answer": 0.684161,
+     "p_gt": 0.684161,
+     "margin": 0.488146,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 76,
+   "video_id": "210",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 21162,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[33.0, 36.0]], "audio": [[34.0, 35.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[33, 34]], "audio": [[33, 34]]},
+    "permissive": {"answer": "E", "visual": [[33.0, 34.0]], "audio": [[33.0, 34.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[33.0, 34.0]], "audio": [[33.0, 34.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[33.0, 34.0]], "audio": [[33.0, 34.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 260.47,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 1.0,
+     "dur_v": 3.0,
+     "iou": 0.333,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": -1.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.004,
+     "frac_video_v": 0.004,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.333, "v_gt_v": 0.333, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.333, "index": -0.333, "index_location": -1.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.00029,
+      "B": 0.000256,
+      "C": 0.132779,
+      "D": 0.000155,
+      "E": 0.865828,
+      "F": 0.000543,
+      "G": 0.000121,
+      "H": 2.7e-05
+     },
+     "argmax": "E",
+     "p_answer": 0.865828,
+     "p_gt": 0.865828,
+     "margin": 0.733049,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 81,
+   "video_id": "331",
+   "level": 2,
+   "capability": "Emotional Intelligence",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 34143,
+   "n_output_tokens": 64,
+   "gt": {"answer": "D", "visual": [[172.0, 175.0]], "audio": [[172.0, 174.0]]},
+   "pred": {
+    "strict": {"answer": "D", "visual": [[165, 167]], "audio": [[165, 167]]},
+    "permissive": {"answer": "D", "visual": [[165.0, 167.0]], "audio": [[165.0, 167.0]]},
+    "permissive_no_free_text": {"answer": "D", "visual": [[165.0, 167.0]], "audio": [[165.0, 167.0]]},
+    "diag_no_brackets": {"answer": "D", "visual": [[165.0, 167.0]], "audio": [[165.0, 167.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 421.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 3.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.001,
+     "log2_len_ratio": -0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "D",
+     "p": {
+      "A": 0.04848,
+      "B": 0.00511,
+      "C": 0.00114,
+      "D": 0.859326,
+      "E": 0.003979,
+      "F": 0.070538,
+      "G": 0.00061,
+      "H": 0.010817
+     },
+     "argmax": "D",
+     "p_answer": 0.859326,
+     "p_gt": 0.859326,
+     "margin": 0.788788,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 83,
+   "video_id": "365",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 15482,
+   "n_output_tokens": 64,
+   "gt": {"answer": "C", "visual": [[119.0, 121.0]], "audio": [[115.0, 118.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[111, 112]], "audio": [[111, 112]]},
+    "permissive": {"answer": "F", "visual": [[111.0, 112.0]], "audio": [[111.0, 112.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[111.0, 112.0]], "audio": [[111.0, 112.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[111.0, 112.0]], "audio": [[111.0, 112.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 188.43,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.005,
+     "centre_dist_norm": 0.019,
+     "log2_len_ratio": 0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.040221,
+      "B": 0.003741,
+      "C": 0.013058,
+      "D": 0.000239,
+      "E": 0.024395,
+      "F": 0.915426,
+      "G": 0.00065,
+      "H": 0.002269
+     },
+     "argmax": "F",
+     "p_answer": 0.915426,
+     "p_gt": 0.013058,
+     "margin": 0.875205,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 105,
+   "video_id": "141",
+   "level": 3,
+   "capability": "Multi-hop Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 26536,
+   "n_output_tokens": 64,
+   "gt": {
+    "answer": "A",
+    "visual": [[164.0, 185.0], [225.0, 232.0]],
+    "audio": [[27.0, 36.0], [164.0, 185.0], [216.0, 224.0]]
+   },
+   "pred": {
+    "strict": {"answer": "D", "visual": [[175, 178]], "audio": [[175, 178]]},
+    "permissive": {"answer": "D", "visual": [[175.0, 178.0]], "audio": [[175.0, 178.0]]},
+    "permissive_no_free_text": {"answer": "D", "visual": [[175.0, 178.0]], "audio": [[175.0, 178.0]]},
+    "diag_no_brackets": {"answer": "D", "visual": [[175.0, 178.0]], "audio": [[175.0, 178.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 324.13,
+    "gt": {
+     "n_a": 3,
+     "n_v": 2,
+     "dur_a": 38.0,
+     "dur_v": 28.0,
+     "iou": 0.467,
+     "overlap": 0.75,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.117,
+     "log2_len_ratio": 0.441
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.009,
+     "frac_video_v": 0.009,
+     "cross_iou": {"a_gt_a": 0.079, "a_gt_v": 0.107, "v_gt_v": 0.107, "v_gt_a": 0.079},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.079, "iou_gt_v": 0.107, "index": -0.028, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "D",
+     "p": {
+      "A": 0.347861,
+      "B": 9.1e-05,
+      "C": 0.00017,
+      "D": 0.64989,
+      "E": 0.001422,
+      "F": 0.00017,
+      "G": 8e-05,
+      "H": 0.000317
+     },
+     "argmax": "D",
+     "p_answer": 0.64989,
+     "p_gt": 0.347861,
+     "margin": 0.302029,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 106,
+   "video_id": "118",
+   "level": 3,
+   "capability": "Multi-Evidence Chain",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 56199,
+   "n_output_tokens": 64,
+   "gt": {
+    "answer": "A",
+    "visual": [[187.0, 216.0], [418.0, 438.0], [557.0, 579.0]],
+    "audio": [[125.0, 131.0], [185.0, 198.0], [418.0, 438.0], [556.0, 580.0]]
+   },
+   "pred": {
+    "strict": {"answer": "D", "visual": [[145, 147]], "audio": [[145, 147]]},
+    "permissive": {"answer": "D", "visual": [[145.0, 147.0]], "audio": [[145.0, 147.0]]},
+    "permissive_no_free_text": {"answer": "D", "visual": [[145.0, 147.0]], "audio": [[145.0, 147.0]]},
+    "diag_no_brackets": {"answer": "D", "visual": [[145.0, 147.0]], "audio": [[145.0, 147.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 695.05,
+    "gt": {
+     "n_a": 4,
+     "n_v": 3,
+     "dur_a": 63.0,
+     "dur_v": 71.0,
+     "iou": 0.654,
+     "overlap": 0.841,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.036,
+     "log2_len_ratio": -0.172
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.003,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "D",
+     "p": {
+      "A": 0.00149,
+      "B": 0.000157,
+      "C": 0.000229,
+      "D": 0.991171,
+      "E": 0.005894,
+      "F": 8.4e-05,
+      "G": 0.000178,
+      "H": 0.000798
+     },
+     "argmax": "D",
+     "p_answer": 0.991171,
+     "p_gt": 0.00149,
+     "margin": 0.985277,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 117,
+   "video_id": "354",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 49912,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[107.0, 109.0]], "audio": [[101.0, 112.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[207, 210]], "audio": [[207, 210]]},
+    "permissive": {"answer": "F", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 617.13,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 11.0,
+     "dur_v": 2.0,
+     "iou": 0.182,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.002,
+     "log2_len_ratio": 2.459
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.001334,
+      "B": 0.000809,
+      "C": 0.001942,
+      "D": 0.00411,
+      "E": 0.07286,
+      "F": 0.887611,
+      "G": 0.007679,
+      "H": 0.023654
+     },
+     "argmax": "F",
+     "p_answer": 0.887611,
+     "p_gt": 0.07286,
+     "margin": 0.814752,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 134,
+   "video_id": "172",
+   "level": 2,
+   "capability": "Temporal Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 48032,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[457.0, 461.0]], "audio": [[449.0, 451.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[480, 481]], "audio": [[480, 481]]},
+    "permissive": {"answer": "G", "visual": [[480.0, 481.0]], "audio": [[480.0, 481.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[480.0, 481.0]], "audio": [[480.0, 481.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[480.0, 481.0]], "audio": [[480.0, 481.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 593.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 4.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.01,
+     "centre_dist_norm": 0.015,
+     "log2_len_ratio": -1.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.002,
+     "frac_video_v": 0.002,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.094349,
+      "B": 0.094349,
+      "C": 0.083263,
+      "D": 0.073479,
+      "E": 0.106912,
+      "F": 0.003658,
+      "G": 0.422843,
+      "H": 0.121147
+     },
+     "argmax": "G",
+     "p_answer": 0.422843,
+     "p_gt": 0.094349,
+     "margin": 0.301697,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 146,
+   "video_id": "230",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 38101,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[46.0, 50.0]], "audio": [[46.0, 50.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[42, 45]], "audio": [[42, 45]]},
+    "permissive": {"answer": "C", "visual": [[42.0, 45.0]], "audio": [[42.0, 45.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[42.0, 45.0]], "audio": [[42.0, 45.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[42.0, 45.0]], "audio": [[42.0, 45.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 470.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.001371,
+      "B": 0.040067,
+      "C": 0.430757,
+      "D": 0.006963,
+      "E": 0.108913,
+      "F": 0.296055,
+      "G": 0.006963,
+      "H": 0.108913
+     },
+     "argmax": "C",
+     "p_answer": 0.430757,
+     "p_gt": 0.040067,
+     "margin": 0.134702,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 180,
+   "video_id": "344",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 42970,
+   "n_output_tokens": 64,
+   "gt": {"answer": "H", "visual": [[388.0, 395.0]], "audio": [[388.0, 395.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[435, 436]], "audio": [[435, 436]]},
+    "permissive": {"answer": "B", "visual": [[435.0, 436.0]], "audio": [[435.0, 436.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[435.0, 436.0]], "audio": [[435.0, 436.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[435.0, 436.0]], "audio": [[435.0, 436.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 530.05,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 7.0,
+     "dur_v": 7.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.002,
+     "frac_video_v": 0.002,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 0.003332,
+      "B": 0.719528,
+      "C": 0.003776,
+      "D": 0.002595,
+      "E": 0.003776,
+      "F": 0.001784,
+      "G": 0.233596,
+      "H": 0.031614
+     },
+     "argmax": "B",
+     "p_answer": 0.719528,
+     "p_gt": 0.031614,
+     "margin": 0.485931,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 187,
+   "video_id": "084",
+   "level": 3,
+   "capability": "Multi-Evidence Chain",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 34863,
+   "n_output_tokens": 172,
+   "gt": {
+    "answer": "H",
+    "visual": [[97.0, 111.0], [164.0, 167.0], [175.0, 176.0], [186.0, 198.0]],
+    "audio": [[101.0, 111.0]]
+   },
+   "pred": {
+    "strict": {
+     "answer": "H",
+     "visual": [[110, 112], [125, 127], [130, 132], [135, 137]],
+     "audio": [[110, 112], [125, 127], [130, 132], [135, 137]]
+    },
+    "permissive": {
+     "answer": "H",
+     "visual": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]],
+     "audio": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]]
+    },
+    "permissive_no_free_text": {
+     "answer": "H",
+     "visual": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]],
+     "audio": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]]
+    },
+    "diag_no_brackets": {
+     "answer": "H",
+     "visual": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]],
+     "audio": [[110.0, 112.0], [125.0, 127.0], [130.0, 132.0], [135.0, 137.0]]
+    }
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.625, "B.G.": 0.027},
+    "permissive": {"Acc.": 1, "C.G.": 0.625, "B.G.": 0.027},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.625, "B.G.": 0.027},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.625, "B.G.": 0.027}
+   },
+   "intervals": {
+    "video_seconds": 429.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 4,
+     "dur_a": 10.0,
+     "dur_v": 30.0,
+     "iou": 0.333,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.097,
+     "log2_len_ratio": -1.585
+    },
+    "pred": {
+     "n_a": 4,
+     "n_v": 4,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 8.0,
+     "dur_v": 8.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.019,
+     "frac_video_v": 0.019,
+     "cross_iou": {"a_gt_a": 0.059, "a_gt_v": 0.027, "v_gt_v": 0.027, "v_gt_a": 0.059},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.059, "iou_gt_v": 0.027, "index": 0.032, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.131514,
+      "B": 0.009527,
+      "C": 0.00742,
+      "D": 0.062123,
+      "E": 0.022854,
+      "F": 0.005778,
+      "G": 0.003971,
+      "H": 0.756813
+     },
+     "argmax": "H",
+     "p_answer": 0.756813,
+     "p_gt": 0.756813,
+     "margin": 0.625298,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 241,
+   "video_id": "295",
+   "level": 2,
+   "capability": "Atmosphere Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 49949,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[350.0, 359.0]], "audio": [[350.0, 359.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[420, 425]], "audio": [[420, 425]]},
+    "permissive": {"answer": "E", "visual": [[420.0, 425.0]], "audio": [[420.0, 425.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[420.0, 425.0]], "audio": [[420.0, 425.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[420.0, 425.0]], "audio": [[420.0, 425.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 616.19,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 9.0,
+     "dur_v": 9.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.008,
+     "frac_video_v": 0.008,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.003897,
+      "B": 0.000282,
+      "C": 0.146219,
+      "D": 0.000194,
+      "E": 0.841435,
+      "F": 0.000282,
+      "G": 0.00728,
+      "H": 0.000411
+     },
+     "argmax": "E",
+     "p_answer": 0.841435,
+     "p_gt": 0.003897,
+     "margin": 0.695215,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 242,
+   "video_id": "017",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 55370,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[240.0, 241.0]], "audio": [[240.0, 241.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[228, 230]], "audio": [[228, 230]]},
+    "permissive": {"answer": "H", "visual": [[228.0, 230.0]], "audio": [[228.0, 230.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[228.0, 230.0]], "audio": [[228.0, 230.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[228.0, 230.0]], "audio": [[228.0, 230.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 684.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.003,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.188835,
+      "B": 0.101076,
+      "C": 0.002377,
+      "D": 0.004441,
+      "E": 0.003459,
+      "F": 0.089199,
+      "G": 0.028959,
+      "H": 0.581654
+     },
+     "argmax": "H",
+     "p_answer": 0.581654,
+     "p_gt": 0.188835,
+     "margin": 0.392818,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 244,
+   "video_id": "261",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 41677,
+   "n_output_tokens": 64,
+   "gt": {"answer": "C", "visual": [[470.0, 475.0]], "audio": [[470.0, 475.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[132, 139]], "audio": [[132, 139]]},
+    "permissive": {"answer": "H", "visual": [[132.0, 139.0]], "audio": [[132.0, 139.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[132.0, 139.0]], "audio": [[132.0, 139.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[132.0, 139.0]], "audio": [[132.0, 139.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 515.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 7.0,
+     "dur_v": 7.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.014,
+     "frac_video_v": 0.014,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.005196,
+      "B": 0.000797,
+      "C": 0.000332,
+      "D": 0.001314,
+      "E": 0.026387,
+      "F": 0.364257,
+      "G": 0.001159,
+      "H": 0.600558
+     },
+     "argmax": "H",
+     "p_answer": 0.600558,
+     "p_gt": 0.000332,
+     "margin": 0.236301,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 257,
+   "video_id": "321",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 26802,
+   "n_output_tokens": 64,
+   "gt": {"answer": "H", "visual": [[79.0, 82.0]], "audio": [[79.0, 81.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[80, 82]], "audio": [[79, 81]]},
+    "permissive": {"answer": "C", "visual": [[80.0, 82.0]], "audio": [[79.0, 81.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[80.0, 82.0]], "audio": [[79.0, 81.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[80.0, 82.0]], "audio": [[79.0, 81.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 331.13,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 3.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.002,
+     "log2_len_ratio": -0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 0.333,
+     "overlap": 0.5,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.003,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 1.0, "a_gt_v": 0.667, "v_gt_v": 0.667, "v_gt_a": 0.333},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.667, "iou_gt_v": 1.0, "index": -0.333, "index_location": -0.333},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.065512,
+      "B": 0.074234,
+      "C": 0.20179,
+      "D": 0.095319,
+      "E": 0.157154,
+      "F": 0.138688,
+      "G": 0.20179,
+      "H": 0.065512
+     },
+     "argmax": "C",
+     "p_answer": 0.20179,
+     "p_gt": 0.065512,
+     "margin": 0.0,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 273,
+   "video_id": "089",
+   "level": 3,
+   "capability": "Multi-Evidence Chain",
+   "status": "ok",
+   "answer_source": "none",
+   "stop_cause": "max_tokens_reached",
+   "prompt_tokens": 25516,
+   "n_output_tokens": 2048,
+   "gt": {
+    "answer": "G",
+    "visual": [[97.0, 102.0], [170.0, 173.0], [217.0, 220.0]],
+    "audio": [[15.0, 21.0], [128.0, 136.0], [210.0, 225.0]]
+   },
+   "pred": {"strict": null, "permissive": null, "permissive_no_free_text": null, "diag_no_brackets": null},
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 312.0,
+    "gt": {
+     "n_a": 3,
+     "n_v": 3,
+     "dur_a": 29.0,
+     "dur_v": 11.0,
+     "iou": 0.081,
+     "overlap": 0.273,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.003,
+     "log2_len_ratio": 1.399
+    },
+    "pred": {
+     "n_a": null,
+     "n_v": null,
+     "loop": true,
+     "identical_lists": null,
+     "evaluable": false,
+     "dur_a": 0.0,
+     "dur_v": 0.0,
+     "iou": null,
+     "overlap": null,
+     "gap_norm": null,
+     "centre_dist_norm": null,
+     "log2_len_ratio": null,
+     "frac_video_a": 0.0,
+     "frac_video_v": 0.0,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": null},
+     "both_lists_nonempty": false
+    }
+   },
+   "probs": {"generation": {"found": false, "reason": "no '\"answer\": \"' field at a token boundary"}}
+  },
+  {
+   "qa_id": 278,
+   "video_id": "048",
+   "level": 3,
+   "capability": "Multi-Evidence Chain",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 24382,
+   "n_output_tokens": 172,
+   "gt": {
+    "answer": "C",
+    "visual": [[0.0, 13.0], [51.0, 55.0], [109.0, 118.0], [174.0, 182.0]],
+    "audio": [[0.0, 13.0], [51.0, 55.0], [109.0, 118.0], [174.0, 182.0]]
+   },
+   "pred": {
+    "strict": {
+     "answer": "H",
+     "visual": [[52, 54], [78, 80], [118, 120], [142, 144]],
+     "audio": [[52, 60], [78, 80], [118, 120], [142, 144]]
+    },
+    "permissive": {
+     "answer": "H",
+     "visual": [[52.0, 54.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]],
+     "audio": [[52.0, 60.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]]
+    },
+    "permissive_no_free_text": {
+     "answer": "H",
+     "visual": [[52.0, 54.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]],
+     "audio": [[52.0, 60.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]]
+    },
+    "diag_no_brackets": {
+     "answer": "H",
+     "visual": [[52.0, 54.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]],
+     "audio": [[52.0, 60.0], [78.0, 80.0], [118.0, 120.0], [142.0, 144.0]]
+    }
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 267.0,
+    "gt": {
+     "n_a": 4,
+     "n_v": 4,
+     "dur_a": 34.0,
+     "dur_v": 34.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 4,
+     "n_v": 4,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 14.0,
+     "dur_v": 8.0,
+     "iou": 0.571,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.067,
+     "log2_len_ratio": 0.807,
+     "frac_video_a": 0.052,
+     "frac_video_v": 0.03,
+     "cross_iou": {"a_gt_a": 0.067, "a_gt_v": 0.067, "v_gt_v": 0.05, "v_gt_a": 0.05},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.067, "iou_gt_v": 0.067, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.00178,
+      "B": 4.7e-05,
+      "C": 0.075701,
+      "D": 0.000146,
+      "E": 2.2e-05,
+      "F": 2.2e-05,
+      "G": 4.7e-05,
+      "H": 0.922232
+     },
+     "argmax": "H",
+     "p_answer": 0.922232,
+     "p_gt": 0.075701,
+     "margin": 0.846531,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 294,
+   "video_id": "380",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 4954,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[48.0, 50.0]], "audio": [[46.0, 49.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[46, 49]], "audio": [[46, 49]]},
+    "permissive": {"answer": "B", "visual": [[46.0, 49.0]], "audio": [[46.0, 49.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[46.0, 49.0]], "audio": [[46.0, 49.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[46.0, 49.0]], "audio": [[46.0, 49.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.25},
+    "permissive": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.25},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.25},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.25}
+   },
+   "intervals": {
+    "video_seconds": 59.01,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.25,
+     "overlap": 0.5,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.025,
+     "log2_len_ratio": 0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.051,
+     "frac_video_v": 0.051,
+     "cross_iou": {"a_gt_a": 1.0, "a_gt_v": 0.25, "v_gt_v": 0.25, "v_gt_a": 1.0},
+     "hit_a": true,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 1.0, "iou_gt_v": 0.25, "index": 0.75, "index_location": 0.667},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 2e-06,
+      "B": 0.999957,
+      "C": 6e-06,
+      "D": 2e-06,
+      "E": 8e-06,
+      "F": 5e-06,
+      "G": 5e-06,
+      "H": 1.5e-05
+     },
+     "argmax": "B",
+     "p_answer": 0.999957,
+     "p_gt": 0.999957,
+     "margin": 0.999943,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 305,
+   "video_id": "081",
+   "level": 3,
+   "capability": "Multi-hop Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 41941,
+   "n_output_tokens": 64,
+   "gt": {
+    "answer": "F",
+    "visual": [[336.0, 347.0], [364.0, 367.0]],
+    "audio": [[106.0, 116.0], [374.0, 375.0]]
+   },
+   "pred": {
+    "strict": {"answer": "E", "visual": [[135, 138]], "audio": [[135, 138]]},
+    "permissive": {"answer": "E", "visual": [[135.0, 138.0]], "audio": [[135.0, 138.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[135.0, 138.0]], "audio": [[135.0, 138.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[135.0, 138.0]], "audio": [[135.0, 138.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 515.39,
+    "gt": {
+     "n_a": 2,
+     "n_v": 2,
+     "dur_a": 11.0,
+     "dur_v": 14.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.014,
+     "centre_dist_norm": 0.411,
+     "log2_len_ratio": -0.348
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.005168,
+      "B": 0.002154,
+      "C": 0.133288,
+      "D": 0.029741,
+      "E": 0.410556,
+      "F": 0.410556,
+      "G": 0.001901,
+      "H": 0.006636
+     },
+     "argmax": "E",
+     "p_answer": 0.410556,
+     "p_gt": 0.410556,
+     "margin": 0.0,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 375,
+   "video_id": "326",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 34712,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[74.0, 78.0]], "audio": [[77.0, 81.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[78, 80]], "audio": [[78, 80]]},
+    "permissive": {"answer": "B", "visual": [[78.0, 80.0]], "audio": [[78.0, 80.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[78.0, 80.0]], "audio": [[78.0, 80.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[78.0, 80.0]], "audio": [[78.0, 80.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.5, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 360.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 0.143,
+     "overlap": 0.25,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.008,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.5, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.5},
+     "hit_a": true,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.5, "iou_gt_v": 0.0, "index": 0.5, "index_location": 1.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 0.000139,
+      "B": 0.530518,
+      "C": 0.000157,
+      "D": 0.468181,
+      "E": 0.000332,
+      "F": 0.000202,
+      "G": 0.000178,
+      "H": 0.000293
+     },
+     "argmax": "B",
+     "p_answer": 0.530518,
+     "p_gt": 0.530518,
+     "margin": 0.062338,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 426,
+   "video_id": "222",
+   "level": 2,
+   "capability": "Causal Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 23321,
+   "n_output_tokens": 64,
+   "gt": {"answer": "G", "visual": [[75.0, 83.0]], "audio": [[75.0, 83.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[74, 75]], "audio": [[74, 75]]},
+    "permissive": {"answer": "C", "visual": [[74.0, 75.0]], "audio": [[74.0, 75.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[74.0, 75.0]], "audio": [[74.0, 75.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[74.0, 75.0]], "audio": [[74.0, 75.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 287.17,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 8.0,
+     "dur_v": 8.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.003,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.006531,
+      "B": 0.002403,
+      "C": 0.666153,
+      "D": 0.037582,
+      "E": 0.008386,
+      "F": 0.000884,
+      "G": 0.277694,
+      "H": 0.000368
+     },
+     "argmax": "C",
+     "p_answer": 0.666153,
+     "p_gt": 0.277694,
+     "margin": 0.388459,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 488,
+   "video_id": "224",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 50250,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[150.0, 157.0]], "audio": [[129.0, 134.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[151, 153]], "audio": [[147, 153]]},
+    "permissive": {"answer": "G", "visual": [[151.0, 153.0]], "audio": [[147.0, 153.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[151.0, 153.0]], "audio": [[147.0, 153.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[151.0, 153.0]], "audio": [[147.0, 153.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 621.21,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 5.0,
+     "dur_v": 7.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.026,
+     "centre_dist_norm": 0.035,
+     "log2_len_ratio": -0.485
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 6.0,
+     "dur_v": 2.0,
+     "iou": 0.333,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.003,
+     "log2_len_ratio": 1.585,
+     "frac_video_a": 0.01,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.3, "v_gt_v": 0.286, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.3, "index": -0.3, "index_location": -0.5},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.000256,
+      "B": 0.000155,
+      "C": 0.000696,
+      "D": 0.000256,
+      "E": 0.218827,
+      "F": 0.015852,
+      "G": 0.763781,
+      "H": 0.000176
+     },
+     "argmax": "G",
+     "p_answer": 0.763781,
+     "p_gt": 0.000256,
+     "margin": 0.544954,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 493,
+   "video_id": "355",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 51075,
+   "n_output_tokens": 64,
+   "gt": {"answer": "C", "visual": [[207.0, 213.0]], "audio": [[206.0, 213.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[207, 210]], "audio": [[207, 210]]},
+    "permissive": {"answer": "H", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[207.0, 210.0]], "audio": [[207.0, 210.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 631.17,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 7.0,
+     "dur_v": 6.0,
+     "iou": 0.857,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.001,
+     "log2_len_ratio": 0.222
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.429, "a_gt_v": 0.5, "v_gt_v": 0.5, "v_gt_a": 0.429},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.429, "iou_gt_v": 0.5, "index": -0.071, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.154301,
+      "B": 0.00081,
+      "C": 0.106049,
+      "D": 0.007682,
+      "E": 0.004112,
+      "F": 0.008705,
+      "G": 0.026813,
+      "H": 0.691528
+     },
+     "argmax": "H",
+     "p_answer": 0.691528,
+     "p_gt": 0.106049,
+     "margin": 0.537227,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 495,
+   "video_id": "371",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 47520,
+   "n_output_tokens": 64,
+   "gt": {"answer": "H", "visual": [[272.0, 280.0]], "audio": [[272.0, 275.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[255, 257]], "audio": [[255, 257]]},
+    "permissive": {"answer": "F", "visual": [[255.0, 257.0]], "audio": [[255.0, 257.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[255.0, 257.0]], "audio": [[255.0, 257.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[255.0, 257.0]], "audio": [[255.0, 257.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 587.31,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 8.0,
+     "iou": 0.375,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.004,
+     "log2_len_ratio": -1.415
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.003,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.002766,
+      "B": 0.091581,
+      "C": 0.033691,
+      "D": 0.000177,
+      "E": 0.00148,
+      "F": 0.868896,
+      "G": 0.000792,
+      "H": 0.000617
+     },
+     "argmax": "F",
+     "p_answer": 0.868896,
+     "p_gt": 0.000617,
+     "margin": 0.777315,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 502,
+   "video_id": "317",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 22929,
+   "n_output_tokens": 70,
+   "gt": {"answer": "E", "visual": [[47.0, 50.0]], "audio": [[47.0, 49.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[47, 50]], "audio": [[47, 50]]},
+    "permissive": {"answer": "E", "visual": [[47.0, 50.0]], "audio": [[47.0, 50.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[47.0, 50.0]], "audio": [[47.0, 50.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[47.0, 50.0]], "audio": [[47.0, 50.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.667},
+    "permissive": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.667},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.667},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.667}
+   },
+   "intervals": {
+    "video_seconds": 282.29,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 3.0,
+     "iou": 0.667,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.002,
+     "log2_len_ratio": -0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.011,
+     "frac_video_v": 0.011,
+     "cross_iou": {"a_gt_a": 0.667, "a_gt_v": 1.0, "v_gt_v": 1.0, "v_gt_a": 0.667},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.667, "iou_gt_v": 1.0, "index": -0.333, "index_location": -0.333},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.000793,
+      "B": 0.001018,
+      "C": 0.002155,
+      "D": 0.193984,
+      "E": 0.767223,
+      "F": 0.008523,
+      "G": 0.023168,
+      "H": 0.003135
+     },
+     "argmax": "E",
+     "p_answer": 0.767223,
+     "p_gt": 0.767223,
+     "margin": 0.573239,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 517,
+   "video_id": "101",
+   "level": 3,
+   "capability": "Multi-hop Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 48859,
+   "n_output_tokens": 64,
+   "gt": {
+    "answer": "A",
+    "visual": [[367.0, 377.0]],
+    "audio": [[278.0, 291.0], [376.0, 400.0], [546.0, 553.0]]
+   },
+   "pred": {
+    "strict": {"answer": "C", "visual": [[257, 260]], "audio": [[257, 260]]},
+    "permissive": {"answer": "C", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 601.0,
+    "gt": {
+     "n_a": 3,
+     "n_v": 1,
+     "dur_a": 44.0,
+     "dur_v": 10.0,
+     "iou": 0.019,
+     "overlap": 0.1,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.018,
+     "log2_len_ratio": 2.138
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.000951,
+      "B": 0.000309,
+      "C": 0.920584,
+      "D": 0.000212,
+      "E": 0.066687,
+      "F": 0.000309,
+      "G": 0.005474,
+      "H": 0.005474
+     },
+     "argmax": "C",
+     "p_answer": 0.920584,
+     "p_gt": 0.000951,
+     "margin": 0.853897,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 525,
+   "video_id": "369",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 56661,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[166.0, 169.0]], "audio": [[166.0, 169.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[180, 182]], "audio": [[178, 182]]},
+    "permissive": {"answer": "E", "visual": [[180.0, 182.0]], "audio": [[178.0, 182.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[180.0, 182.0]], "audio": [[178.0, 182.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[180.0, 182.0]], "audio": [[178.0, 182.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 701.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 4.0,
+     "dur_v": 2.0,
+     "iou": 0.5,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.001,
+     "log2_len_ratio": 1.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.003,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.00282,
+      "B": 0.001176,
+      "C": 0.004104,
+      "D": 0.000713,
+      "E": 0.537453,
+      "F": 0.034358,
+      "G": 0.418569,
+      "H": 0.000808
+     },
+     "argmax": "E",
+     "p_answer": 0.537453,
+     "p_gt": 0.537453,
+     "margin": 0.118884,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 546,
+   "video_id": "279",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 40459,
+   "n_output_tokens": 64,
+   "gt": {"answer": "H", "visual": [[152.0, 156.0]], "audio": [[152.0, 156.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[107, 112]], "audio": [[107, 112]]},
+    "permissive": {"answer": "E", "visual": [[107.0, 112.0]], "audio": [[107.0, 112.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[107.0, 112.0]], "audio": [[107.0, 112.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[107.0, 112.0]], "audio": [[107.0, 112.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 498.01,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.01,
+     "frac_video_v": 0.01,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.373169,
+      "B": 0.000816,
+      "C": 0.001958,
+      "D": 0.000386,
+      "E": 0.422856,
+      "F": 0.000636,
+      "G": 0.199743,
+      "H": 0.000437
+     },
+     "argmax": "E",
+     "p_answer": 0.422856,
+     "p_gt": 0.000437,
+     "margin": 0.049687,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 556,
+   "video_id": "351",
+   "level": 2,
+   "capability": "Emotional Intelligence",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 38056,
+   "n_output_tokens": 64,
+   "gt": {"answer": "D", "visual": [[71.0, 75.0]], "audio": [[71.0, 75.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[55, 56]], "audio": [[55, 56]]},
+    "permissive": {"answer": "F", "visual": [[55.0, 56.0]], "audio": [[55.0, 56.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[55.0, 56.0]], "audio": [[55.0, 56.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[55.0, 56.0]], "audio": [[55.0, 56.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 470.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.002,
+     "frac_video_v": 0.002,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.003858,
+      "B": 0.238706,
+      "C": 0.025159,
+      "D": 0.004372,
+      "E": 0.210657,
+      "F": 0.50534,
+      "G": 0.009256,
+      "H": 0.002652
+     },
+     "argmax": "F",
+     "p_answer": 0.50534,
+     "p_gt": 0.004372,
+     "margin": 0.266634,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 583,
+   "video_id": "201",
+   "level": 2,
+   "capability": "Causal Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 20062,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[13.0, 28.0]], "audio": [[13.0, 28.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[75, 80]], "audio": [[75, 80]]},
+    "permissive": {"answer": "F", "visual": [[75.0, 80.0]], "audio": [[75.0, 80.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[75.0, 80.0]], "audio": [[75.0, 80.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[75.0, 80.0]], "audio": [[75.0, 80.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 246.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 15.0,
+     "dur_v": 15.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.02,
+     "frac_video_v": 0.02,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.000108,
+      "B": 8.4e-05,
+      "C": 0.000123,
+      "D": 4.5e-05,
+      "E": 9.6e-05,
+      "F": 0.994149,
+      "G": 0.005217,
+      "H": 0.000179
+     },
+     "argmax": "F",
+     "p_answer": 0.994149,
+     "p_gt": 8.4e-05,
+     "margin": 0.988932,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 621,
+   "video_id": "179",
+   "level": 2,
+   "capability": "Conditional Counting",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 23860,
+   "n_output_tokens": 136,
+   "gt": {"answer": "B", "visual": [[201.0, 232.0]], "audio": [[226.0, 230.0]]},
+   "pred": {
+    "strict": {
+     "answer": "F",
+     "visual": [[147, 148], [150, 151], [152, 153]],
+     "audio": [[147, 148], [150, 151], [152, 153]]
+    },
+    "permissive": {
+     "answer": "F",
+     "visual": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]],
+     "audio": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]]
+    },
+    "permissive_no_free_text": {
+     "answer": "F",
+     "visual": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]],
+     "audio": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]]
+    },
+    "diag_no_brackets": {
+     "answer": "F",
+     "visual": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]],
+     "audio": [[147.0, 148.0], [150.0, 151.0], [152.0, 153.0]]
+    }
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 293.19,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 31.0,
+     "iou": 0.129,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.039,
+     "log2_len_ratio": -2.954
+    },
+    "pred": {
+     "n_a": 3,
+     "n_v": 3,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.01,
+     "frac_video_v": 0.01,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.000474,
+      "B": 0.000419,
+      "C": 0.000474,
+      "D": 0.025894,
+      "E": 0.000198,
+      "F": 0.971677,
+      "G": 0.000326,
+      "H": 0.000537
+     },
+     "argmax": "F",
+     "p_answer": 0.971677,
+     "p_gt": 0.000419,
+     "margin": 0.945783,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 652,
+   "video_id": "309",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 7659,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[28.0, 32.0]], "audio": [[28.0, 32.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[30, 33]], "audio": [[28, 30]]},
+    "permissive": {"answer": "E", "visual": [[30.0, 33.0]], "audio": [[28.0, 30.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[30.0, 33.0]], "audio": [[28.0, 30.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[30.0, 33.0]], "audio": [[28.0, 30.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.4},
+    "permissive": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.4},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.4},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.4}
+   },
+   "intervals": {
+    "video_seconds": 92.44,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 3.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.027,
+     "log2_len_ratio": -0.585,
+     "frac_video_a": 0.022,
+     "frac_video_v": 0.032,
+     "cross_iou": {"a_gt_a": 0.5, "a_gt_v": 0.5, "v_gt_v": 0.4, "v_gt_a": 0.4},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.8, "iou_gt_v": 0.8, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 4e-05,
+      "B": 0.00023,
+      "C": 0.000179,
+      "D": 7.5e-05,
+      "E": 0.998425,
+      "F": 0.000123,
+      "G": 0.00091,
+      "H": 1.7e-05
+     },
+     "argmax": "E",
+     "p_answer": 0.998425,
+     "p_gt": 0.998425,
+     "margin": 0.997515,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 702,
+   "video_id": "299",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 8368,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[62.0, 71.0]], "audio": [[62.0, 71.0]]},
+   "pred": {
+    "strict": {"answer": "A", "visual": [[65, 70]], "audio": [[65, 70]]},
+    "permissive": {"answer": "A", "visual": [[65.0, 70.0]], "audio": [[65.0, 70.0]]},
+    "permissive_no_free_text": {"answer": "A", "visual": [[65.0, 70.0]], "audio": [[65.0, 70.0]]},
+    "diag_no_brackets": {"answer": "A", "visual": [[65.0, 70.0]], "audio": [[65.0, 70.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.556},
+    "permissive": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.556},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.556},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.556}
+   },
+   "intervals": {
+    "video_seconds": 101.19,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 9.0,
+     "dur_v": 9.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 5.0,
+     "dur_v": 5.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.049,
+     "frac_video_v": 0.049,
+     "cross_iou": {"a_gt_a": 0.556, "a_gt_v": 0.556, "v_gt_v": 0.556, "v_gt_a": 0.556},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.556, "iou_gt_v": 0.556, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "A",
+     "p": {
+      "A": 0.84982,
+      "B": 0.069757,
+      "C": 0.005726,
+      "D": 0.001641,
+      "E": 0.005726,
+      "F": 0.002705,
+      "G": 0.061561,
+      "H": 0.003065
+     },
+     "argmax": "A",
+     "p_answer": 0.84982,
+     "p_gt": 0.84982,
+     "margin": 0.780062,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 717,
+   "video_id": "196",
+   "level": 2,
+   "capability": "Conditional Counting",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 22162,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[82.0, 94.0]], "audio": [[82.0, 94.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[115, 116]], "audio": [[145, 146]]},
+    "permissive": {"answer": "B", "visual": [[115.0, 116.0]], "audio": [[145.0, 146.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[115.0, 116.0]], "audio": [[145.0, 146.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[115.0, 116.0]], "audio": [[145.0, 146.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 273.32,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 12.0,
+     "dur_v": 12.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.106,
+     "centre_dist_norm": 0.11,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.004,
+     "frac_video_v": 0.004,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 0.00583,
+      "B": 0.980516,
+      "C": 0.012343,
+      "D": 0.001013,
+      "E": 0.000256,
+      "F": 5e-06,
+      "G": 2.4e-05,
+      "H": 1.3e-05
+     },
+     "argmax": "B",
+     "p_answer": 0.980516,
+     "p_gt": 0.00583,
+     "margin": 0.968173,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 729,
+   "video_id": "347",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 29132,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[153.0, 160.0]], "audio": [[153.0, 160.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[155, 158]], "audio": [[155, 164]]},
+    "permissive": {"answer": "G", "visual": [[155.0, 158.0]], "audio": [[155.0, 164.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[155.0, 158.0]], "audio": [[155.0, 164.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[155.0, 158.0]], "audio": [[155.0, 164.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 302.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 7.0,
+     "dur_v": 7.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": false,
+     "evaluable": true,
+     "dur_a": 9.0,
+     "dur_v": 3.0,
+     "iou": 0.333,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.01,
+     "log2_len_ratio": 1.585,
+     "frac_video_a": 0.03,
+     "frac_video_v": 0.01,
+     "cross_iou": {"a_gt_a": 0.455, "a_gt_v": 0.455, "v_gt_v": 0.429, "v_gt_a": 0.429},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.455, "iou_gt_v": 0.455, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.085582,
+      "B": 0.003318,
+      "C": 0.004828,
+      "D": 0.021639,
+      "E": 0.004828,
+      "F": 0.383553,
+      "G": 0.492491,
+      "H": 0.00376
+     },
+     "argmax": "G",
+     "p_answer": 0.492491,
+     "p_gt": 0.004828,
+     "margin": 0.108939,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 745,
+   "video_id": "362",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 38975,
+   "n_output_tokens": 64,
+   "gt": {"answer": "E", "visual": [[74.0, 80.0]], "audio": [[74.0, 80.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[77, 79]], "audio": [[77, 79]]},
+    "permissive": {"answer": "E", "visual": [[77.0, 79.0]], "audio": [[77.0, 79.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[77.0, 79.0]], "audio": [[77.0, 79.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[77.0, 79.0]], "audio": [[77.0, 79.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.333},
+    "permissive": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.333},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.333},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 1.0, "B.G.": 0.333}
+   },
+   "intervals": {
+    "video_seconds": 481.49,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 6.0,
+     "dur_v": 6.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.004,
+     "frac_video_v": 0.004,
+     "cross_iou": {"a_gt_a": 0.333, "a_gt_v": 0.333, "v_gt_v": 0.333, "v_gt_a": 0.333},
+     "hit_a": true,
+     "hit_v": true,
+     "anchor": {"iou_gt_a": 0.333, "iou_gt_v": 0.333, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.000123,
+      "B": 0.00026,
+      "C": 0.000334,
+      "D": 0.00026,
+      "E": 0.996247,
+      "F": 0.002179,
+      "G": 0.000551,
+      "H": 4.5e-05
+     },
+     "argmax": "E",
+     "p_answer": 0.996247,
+     "p_gt": 0.996247,
+     "margin": 0.994067,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 775,
+   "video_id": "322",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 28640,
+   "n_output_tokens": 64,
+   "gt": {"answer": "C", "visual": [[232.0, 236.0]], "audio": [[233.0, 236.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[195, 197]], "audio": [[195, 197]]},
+    "permissive": {"answer": "G", "visual": [[195.0, 197.0]], "audio": [[195.0, 197.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[195.0, 197.0]], "audio": [[195.0, 197.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[195.0, 197.0]], "audio": [[195.0, 197.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 353.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 4.0,
+     "iou": 0.75,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.001,
+     "log2_len_ratio": -0.415
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.165021,
+      "B": 0.004983,
+      "C": 0.211892,
+      "D": 0.003881,
+      "E": 0.025307,
+      "F": 0.000981,
+      "G": 0.575981,
+      "H": 0.011954
+     },
+     "argmax": "G",
+     "p_answer": 0.575981,
+     "p_gt": 0.211892,
+     "margin": 0.364089,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 786,
+   "video_id": "147",
+   "level": 1,
+   "capability": "Entity Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 17211,
+   "n_output_tokens": 64,
+   "gt": {"answer": "C", "visual": [[128.0, 132.0]], "audio": [[128.0, 132.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[135, 137]], "audio": [[135, 137]]},
+    "permissive": {"answer": "C", "visual": [[135.0, 137.0]], "audio": [[135.0, 137.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[135.0, 137.0]], "audio": [[135.0, 137.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[135.0, 137.0]], "audio": [[135.0, 137.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 1, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 210.23,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 4.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.01,
+     "frac_video_v": 0.01,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 7.4e-05,
+      "B": 0.004035,
+      "C": 0.987341,
+      "D": 0.001156,
+      "E": 0.002447,
+      "F": 0.000122,
+      "G": 0.003142,
+      "H": 0.001682
+     },
+     "argmax": "C",
+     "p_answer": 0.987341,
+     "p_gt": 0.987341,
+     "margin": 0.983306,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 810,
+   "video_id": "241",
+   "level": 2,
+   "capability": "Intent Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 40050,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[161.0, 179.0]], "audio": [[161.0, 179.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[167, 170]], "audio": [[167, 170]]},
+    "permissive": {"answer": "C", "visual": [[167.0, 170.0]], "audio": [[167.0, 170.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[167.0, 170.0]], "audio": [[167.0, 170.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[167.0, 170.0]], "audio": [[167.0, 170.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 495.01,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 18.0,
+     "dur_v": 18.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.167, "a_gt_v": 0.167, "v_gt_v": 0.167, "v_gt_a": 0.167},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.167, "iou_gt_v": 0.167, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.053233,
+      "B": 0.011878,
+      "C": 0.832706,
+      "D": 0.053233,
+      "E": 0.011878,
+      "F": 0.003003,
+      "G": 0.011878,
+      "H": 0.022191
+     },
+     "argmax": "C",
+     "p_answer": 0.832706,
+     "p_gt": 0.011878,
+     "margin": 0.779473,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 855,
+   "video_id": "211",
+   "level": 2,
+   "capability": "Emotional Intelligence",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 13753,
+   "n_output_tokens": 64,
+   "gt": {"answer": "F", "visual": [[37.0, 39.0]], "audio": [[37.0, 39.0]]},
+   "pred": {
+    "strict": {"answer": "E", "visual": [[35, 36]], "audio": [[35, 36]]},
+    "permissive": {"answer": "E", "visual": [[35.0, 36.0]], "audio": [[35.0, 36.0]]},
+    "permissive_no_free_text": {"answer": "E", "visual": [[35.0, 36.0]], "audio": [[35.0, 36.0]]},
+    "diag_no_brackets": {"answer": "E", "visual": [[35.0, 36.0]], "audio": [[35.0, 36.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 168.17,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "E",
+     "p": {
+      "A": 0.021997,
+      "B": 0.000457,
+      "C": 0.004332,
+      "D": 0.000517,
+      "E": 0.825445,
+      "F": 0.028245,
+      "G": 0.032006,
+      "H": 0.087001
+     },
+     "argmax": "E",
+     "p_answer": 0.825445,
+     "p_gt": 0.028245,
+     "margin": 0.738444,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 882,
+   "video_id": "278",
+   "level": 1,
+   "capability": "Event Binding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 40592,
+   "n_output_tokens": 64,
+   "gt": {"answer": "D", "visual": [[194.0, 203.0]], "audio": [[194.0, 203.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[257, 260]], "audio": [[257, 260]]},
+    "permissive": {"answer": "G", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[257.0, 260.0]], "audio": [[257.0, 260.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 501.41,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 9.0,
+     "dur_v": 9.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.068863,
+      "B": 0.03686,
+      "C": 0.187189,
+      "D": 0.00932,
+      "E": 0.047329,
+      "F": 0.187189,
+      "G": 0.349715,
+      "H": 0.113536
+     },
+     "argmax": "G",
+     "p_answer": 0.349715,
+     "p_gt": 0.00932,
+     "margin": 0.162526,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 889,
+   "video_id": "250",
+   "level": 2,
+   "capability": "Causal Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 39921,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[70.0, 79.0]], "audio": [[70.0, 79.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[76, 78]], "audio": [[76, 78]]},
+    "permissive": {"answer": "H", "visual": [[76.0, 78.0]], "audio": [[76.0, 78.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[76.0, 78.0]], "audio": [[76.0, 78.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[76.0, 78.0]], "audio": [[76.0, 78.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 493.05,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 9.0,
+     "dur_v": 9.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.004,
+     "frac_video_v": 0.004,
+     "cross_iou": {"a_gt_a": 0.222, "a_gt_v": 0.222, "v_gt_v": 0.222, "v_gt_a": 0.222},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.222, "iou_gt_v": 0.222, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.003151,
+      "B": 0.003151,
+      "C": 0.000259,
+      "D": 0.001911,
+      "E": 0.000138,
+      "F": 0.000201,
+      "G": 0.001159,
+      "H": 0.990029
+     },
+     "argmax": "H",
+     "p_answer": 0.990029,
+     "p_gt": 0.003151,
+     "margin": 0.986878,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 923,
+   "video_id": "263",
+   "level": 2,
+   "capability": "Causal Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 34968,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[338.0, 340.0]], "audio": [[338.0, 340.0]]},
+   "pred": {
+    "strict": {"answer": "H", "visual": [[165, 166]], "audio": [[165, 166]]},
+    "permissive": {"answer": "H", "visual": [[165.0, 166.0]], "audio": [[165.0, 166.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[165.0, 166.0]], "audio": [[165.0, 166.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[165.0, 166.0]], "audio": [[165.0, 166.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 430.41,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 1.0,
+     "dur_v": 1.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.002,
+     "frac_video_v": 0.002,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.001775,
+      "B": 0.002279,
+      "C": 0.000509,
+      "D": 0.000272,
+      "E": 0.002279,
+      "F": 0.000308,
+      "G": 0.181071,
+      "H": 0.811505
+     },
+     "argmax": "H",
+     "p_answer": 0.811505,
+     "p_gt": 0.002279,
+     "margin": 0.630434,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 965,
+   "video_id": "216",
+   "level": 2,
+   "capability": "Emotional Intelligence",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 31155,
+   "n_output_tokens": 64,
+   "gt": {"answer": "B", "visual": [[131.0, 140.0]], "audio": [[132.0, 137.0]]},
+   "pred": {
+    "strict": {"answer": "C", "visual": [[107, 110]], "audio": [[107, 110]]},
+    "permissive": {"answer": "C", "visual": [[107.0, 110.0]], "audio": [[107.0, 110.0]]},
+    "permissive_no_free_text": {"answer": "C", "visual": [[107.0, 110.0]], "audio": [[107.0, 110.0]]},
+    "diag_no_brackets": {"answer": "C", "visual": [[107.0, 110.0]], "audio": [[107.0, 110.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 384.33,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 5.0,
+     "dur_v": 9.0,
+     "iou": 0.556,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.003,
+     "log2_len_ratio": -0.848
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.008,
+     "frac_video_v": 0.008,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "C",
+     "p": {
+      "A": 0.00031,
+      "B": 0.031643,
+      "C": 0.81608,
+      "D": 0.04604,
+      "E": 0.002943,
+      "F": 0.002023,
+      "G": 0.086014,
+      "H": 0.014947
+     },
+     "argmax": "C",
+     "p_answer": 0.81608,
+     "p_gt": 0.031643,
+     "margin": 0.730065,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 980,
+   "video_id": "190",
+   "level": 2,
+   "capability": "Spatial Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 31190,
+   "n_output_tokens": 66,
+   "gt": {"answer": "A", "visual": [[247.0, 254.0]], "audio": [[247.0, 251.0]]},
+   "pred": {
+    "strict": {"answer": "F", "visual": [[222, 224]], "audio": [[222, 224]]},
+    "permissive": {"answer": "F", "visual": [[222.0, 224.0]], "audio": [[222.0, 224.0]]},
+    "permissive_no_free_text": {"answer": "F", "visual": [[222.0, 224.0]], "audio": [[222.0, 224.0]]},
+    "diag_no_brackets": {"answer": "F", "visual": [[222.0, 224.0]], "audio": [[222.0, 224.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 384.45,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 4.0,
+     "dur_v": 7.0,
+     "iou": 0.571,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.004,
+     "log2_len_ratio": -0.807
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "F",
+     "p": {
+      "A": 0.000564,
+      "B": 0.000639,
+      "C": 0.00093,
+      "D": 8.6e-05,
+      "E": 0.200783,
+      "F": 0.794112,
+      "G": 0.001353,
+      "H": 0.001533
+     },
+     "argmax": "F",
+     "p_answer": 0.794112,
+     "p_gt": 0.000564,
+     "margin": 0.593329,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 983,
+   "video_id": "140",
+   "level": 3,
+   "capability": "Multi-hop Reasoning",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 26939,
+   "n_output_tokens": 64,
+   "gt": {
+    "answer": "D",
+    "visual": [[54.0, 66.0], [162.0, 166.0], [221.0, 225.0]],
+    "audio": [[162.0, 166.0]]
+   },
+   "pred": {
+    "strict": {"answer": "H", "visual": [[175, 177]], "audio": [[175, 177]]},
+    "permissive": {"answer": "H", "visual": [[175.0, 177.0]], "audio": [[175.0, 177.0]]},
+    "permissive_no_free_text": {"answer": "H", "visual": [[175.0, 177.0]], "audio": [[175.0, 177.0]]},
+    "diag_no_brackets": {"answer": "H", "visual": [[175.0, 177.0]], "audio": [[175.0, 177.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 330.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 3,
+     "dur_a": 4.0,
+     "dur_v": 20.0,
+     "iou": 0.2,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.153,
+     "log2_len_ratio": -2.322
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "H",
+     "p": {
+      "A": 0.096791,
+      "B": 0.051809,
+      "C": 0.007945,
+      "D": 0.263105,
+      "E": 0.005461,
+      "F": 0.031423,
+      "G": 0.109679,
+      "H": 0.433787
+     },
+     "argmax": "H",
+     "p_answer": 0.433787,
+     "p_gt": 0.263105,
+     "margin": 0.170682,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 1000,
+   "video_id": "195",
+   "level": 2,
+   "capability": "Temporal Understanding",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 26083,
+   "n_output_tokens": 64,
+   "gt": {"answer": "A", "visual": [[139.0, 141.0]], "audio": [[143.0, 146.0]]},
+   "pred": {
+    "strict": {"answer": "B", "visual": [[148, 150]], "audio": [[148, 150]]},
+    "permissive": {"answer": "B", "visual": [[148.0, 150.0]], "audio": [[148.0, 150.0]]},
+    "permissive_no_free_text": {"answer": "B", "visual": [[148.0, 150.0]], "audio": [[148.0, 150.0]]},
+    "diag_no_brackets": {"answer": "B", "visual": [[148.0, 150.0]], "audio": [[148.0, 150.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 321.0,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 3.0,
+     "dur_v": 2.0,
+     "iou": 0.0,
+     "overlap": 0.0,
+     "gap_norm": 0.006,
+     "centre_dist_norm": 0.014,
+     "log2_len_ratio": 0.585
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.006,
+     "frac_video_v": 0.006,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "B",
+     "p": {
+      "A": 0.007313,
+      "B": 0.745973,
+      "C": 0.001849,
+      "D": 0.00025,
+      "E": 0.000413,
+      "F": 0.000172,
+      "G": 0.129631,
+      "H": 0.114399
+     },
+     "argmax": "B",
+     "p_answer": 0.745973,
+     "p_gt": 0.007313,
+     "margin": 0.616343,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  },
+  {
+   "qa_id": 1006,
+   "video_id": "333",
+   "level": 1,
+   "capability": "Temporal Alignment",
+   "status": "ok",
+   "answer_source": "json_letter",
+   "stop_cause": "natural_stop",
+   "prompt_tokens": 52826,
+   "n_output_tokens": 64,
+   "gt": {"answer": "F", "visual": [[371.0, 373.0]], "audio": [[371.0, 373.0]]},
+   "pred": {
+    "strict": {"answer": "G", "visual": [[365, 368]], "audio": [[365, 368]]},
+    "permissive": {"answer": "G", "visual": [[365.0, 368.0]], "audio": [[365.0, 368.0]]},
+    "permissive_no_free_text": {"answer": "G", "visual": [[365.0, 368.0]], "audio": [[365.0, 368.0]]},
+    "diag_no_brackets": {"answer": "G", "visual": [[365.0, 368.0]], "audio": [[365.0, 368.0]]}
+   },
+   "scores": {
+    "strict": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "permissive_no_free_text": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0},
+    "diag_no_brackets": {"Acc.": 0, "C.G.": 0.0, "B.G.": 0.0}
+   },
+   "intervals": {
+    "video_seconds": 551.37,
+    "gt": {
+     "n_a": 1,
+     "n_v": 1,
+     "dur_a": 2.0,
+     "dur_v": 2.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0
+    },
+    "pred": {
+     "n_a": 1,
+     "n_v": 1,
+     "loop": false,
+     "identical_lists": true,
+     "evaluable": true,
+     "dur_a": 3.0,
+     "dur_v": 3.0,
+     "iou": 1.0,
+     "overlap": 1.0,
+     "gap_norm": 0.0,
+     "centre_dist_norm": 0.0,
+     "log2_len_ratio": 0.0,
+     "frac_video_a": 0.005,
+     "frac_video_v": 0.005,
+     "cross_iou": {"a_gt_a": 0.0, "a_gt_v": 0.0, "v_gt_v": 0.0, "v_gt_a": 0.0},
+     "hit_a": false,
+     "hit_v": false,
+     "anchor": {"iou_gt_a": 0.0, "iou_gt_v": 0.0, "index": 0.0, "index_location": 0.0},
+     "both_lists_nonempty": true
+    }
+   },
+   "probs": {
+    "generation": {
+     "found": true,
+     "answer": "G",
+     "p": {
+      "A": 0.000338,
+      "B": 0.000205,
+      "C": 0.000263,
+      "D": 0.106243,
+      "E": 0.001042,
+      "F": 0.106243,
+      "G": 0.785034,
+      "H": 0.000632
+     },
+     "argmax": "G",
+     "p_answer": 0.785034,
+     "p_gt": 0.106243,
+     "margin": 0.678792,
+     "letter_mass": 1.0,
+     "missing_letters": []
+    }
+   }
+  }
+ ]
+}

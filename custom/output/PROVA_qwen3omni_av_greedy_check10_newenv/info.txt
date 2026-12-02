@@ -52,3 +52,7 @@ max_num_seqs_reason       : "vLLM 0.17.1 bug: merge_interleaved_embeddings (use_
 long_video_policy         : "no truncation, no frame dropping: prompts longer than max_model_len are recorded as status=error (error_type=prompt_too_long) and score zero"
 stats_only                : false
 
+
+Scored       : 2026-12-01T15:28:20+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:00:32+01:00  -> evaluation/

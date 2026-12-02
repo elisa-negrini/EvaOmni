@@ -1,0 +1,69 @@
+EvaOmni evaluation: qwen3omni_av_greedy_check10_newenv
+Test of the new shared env (NFS) on coruscant, 10 questions
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : check10-l1 (n=10)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-01T16:00:40+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+WARNING: 10 questions, not the full benchmark; the paper's numbers are on all 1027 questions.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 0, unparsable 0, failed/missing 10)
+  Level 1      0.0 (-28.6)    0.0 (-5.1)    0.0 (-0.6)     10
+  Overall      0.0 (-25.2)    0.0 (-4.0)    0.0 (-0.4)     10
+
+PERMISSIVE   (parsed 0, unparsable 0, failed/missing 10)
+  Level 1      0.0 (-28.6)    0.0 (-5.1)    0.0 (-0.6)     10
+  Overall      0.0 (-25.2)    0.0 (-4.0)    0.0 (-0.4)     10
+
+PERMISSIVE, NO FREE TEXT   (parsed 0, unparsable 0, failed/missing 10)
+  Level 1      0.0 (-28.6)    0.0 (-5.1)    0.0 (-0.6)     10
+  Overall      0.0 (-25.2)    0.0 (-4.0)    0.0 (-0.4)     10
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 0, unparsable 0, failed/missing 10)
+  Level 1      0.0 (-28.6)    0.0 (-5.1)    0.0 (-0.6)     10
+  Overall      0.0 (-25.2)    0.0 (-4.0)    0.0 (-0.4)     10
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+  strict           Overall        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+  permissive       Level 1        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+  permissive       Overall        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+  diag_no_brackets Level 1        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+  diag_no_brackets Overall        0.0      0.0      0.0      0.0      0.0      0.0      0.0    100.0
+
+BASELINES (Acc.)
+  Level 1     always 'A'  10.0   chance  12.5
+  Overall     always 'A'  10.0   chance  12.5
+
+INTERVALS (descriptive; parser diag_no_brackets; custom/intervals.py). twins = IoU(pred audio, pred visual) >= 0.8; GT same = IoU(GT audio, GT visual) >= 0.8; GT separate = IoU <= 0.2; loop = >= 10 intervals or cut by max_tokens.
+  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.
+                   n loops  eval identical  twins GT same  excess GT sep twins|sep  IoU p IoU GT
+  Level 1         10     0     0         -      -       -       -      0         -      -      -
+  Overall         10     0     0         -      -       -       -      0         -      -      -
+  Overall, loops included when their lists are readable (n 0): twins -, GT same -, excess -
+  Overall, evaluable questions only, diag_no_brackets parser (NOT the IoU_a / IoU_v above, which are over all questions): mean IoU x 100 pred_a-GT_a -, pred_a-GT_v -, pred_v-GT_v -, pred_v-GT_a -
+    pred: overlap -, log2 len ratio a/v -, video claimed a/v - / -; GT: overlap -, log2 len ratio a/v -
+    twins with separate GT (n 0): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) - (also depends on the GT lengths), mean of share of P inside GT_a - inside GT_v - (location only); P = union of the audio and visual prediction; P overlaps only GT_a 0, only GT_v 0, both 0, neither 0 questions
+    n intervals per question, pred a / pred v / GT a / GT v: {} / {} / {"1": 10} / {"1": 10}
+
+DIAGNOSTICS
+  answer sources (permissive): {"no_output": {"n": 10, "correct": 0}}
+  stop causes: {"no_output": 10}
+  format, questions with: {"no_output_or_infer_error": 10}
+  format, timestamps: {}
+  letters, overall counts:
+    gt                       {"A": 1, "B": 1, "C": 1, "E": 1, "F": 2, "G": 3, "H": 1}
+    strict                   {"none": 10}
+    permissive               {"none": 10}
+    permissive_no_free_text  {"none": 10}
+    diag_no_brackets         {"none": 10}

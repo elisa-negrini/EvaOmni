@@ -121,7 +121,11 @@ def read_records(path: Path) -> list[dict]:
     next line that starts with '{' (only records start at column 0)."""
     if not path.exists():
         return []
-    text = path.read_text(encoding="utf-8")
+    return parse_records(path.read_text(encoding="utf-8"))
+
+
+def parse_records(text: str) -> list[dict]:
+    """read_records() on text already read (e.g. the frozen reference of a forced readout)."""
     dec, i, n, out = json.JSONDecoder(), 0, len(text), []
     while True:
         while i < n and text[i].isspace():
@@ -146,6 +150,11 @@ def flatten(rec: dict) -> dict:
     for part in ("input", "output"):
         flat.update(rec.get(part) or {})
     return flat
+
+
+def latest_by_qa(records: list[dict]) -> dict[str, dict]:
+    """Last record per qa_id, flattened (the rule of output.jsonl)."""
+    return {str(r["qa_id"]): flatten(r) for r in records if r.get("qa_id") is not None}
 
 
 def load_outputs(run_dir: Path) -> dict[str, dict]:

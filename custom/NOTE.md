@@ -33,7 +33,8 @@ Paper reference values:
   remaining intervals and the letter still count.
 - Missing questions and failed inference score zero and stay in the
   denominator (n = 1027), as in paper App. D.3.
-- Accuracy CI: Wilson 95% interval, binomial over the questions of each
+- Accuracy CI (REMOVED on 2026-12-01, with the authors' Mean / Thr@0.3/0.5/0.7:
+  see "E0" at the end): Wilson 95% interval, binomial over the questions of each
   group. No CI is computed for C.G. and B.G. **Caveat:** this interval measures
   variability due to *sampling the questions*. We evaluate on the *same*
   questions as the paper, so it is NOT the right yardstick for judging the
@@ -208,7 +209,8 @@ this run-to-run spread.
     questions (sampling params, max_model_len) are only in info.txt. Several
     workers write the same file under a lock;
   - `evaluation/` (written by score.py): `results.json` (summary per mode and
-    level with all metrics and 95% CI, by_capability, baselines, diagnostics,
+    level (Acc./C.G./B.G. and grounding detail; 95% CI until 2026-12-01), by_capability,
+    baselines, diagnostics, intervals_summary, probs_summary,
     input statistics, one entry per question with ground truth, prediction and
     scores in every mode) and `evaluation.txt` (see below).
   There is no logs/ folder: worker output goes to the terminal; the shard of
@@ -406,7 +408,7 @@ number of affected videos and questions is in the step-2b stats run.
 - `RUNS.md` is rebuilt from all run folders at every scoring, so it cannot
   drift from them.
 - `score.py --run-dir` writes `evaluation/evaluation.txt`: Table 2 of the paper, every
-  mode per level and overall with the difference ours − paper, 95% CI,
+  mode per level and overall with the difference ours − paper (95% CI until 2026-12-01),
   baselines, and the main diagnostics. (It replaces the former
   `tools/compare_paper.py` / `paper_comparison.md`; `evaluation/results.json`
   replaces scores.json and input_stats_summary.json.)
@@ -539,49 +541,27 @@ not for constrained runs (answers with 100 intervals reach ≈4,200 tokens).
 - Runs: `custom/run_audiomask.sh`, 4 conditions x 2 repeats; reference: the two
   greedy av runs.
 
-## Greedy run-to-run nondeterminism: investigation (2026-11-19)
+## Deterministic runs (2026-12-01)
 
-Pairs of runs with identical settings, % answers identical character by character:
-text-only t r1/r2 100%; av-maskev-noise r1/r2 100%; av-maskrand-noise r1/r2 100%;
-av-maskev-silence 28%; av-maskrand-silence 28%; audio-only a 27%; video-only v 35%.
-(Pairs on different subsets or max_tokens are not comparable: what ran before in the
-process also differs.)
+Until 2026-12-01, greedy runs with identical settings were NOT reproducible: two
+processes gave only 31-42% identical answers (base, no prefix caching,
+VLLM_ENABLE_V1_MULTIPROCESSING=0 and vLLM batch-invariant mode alone all failed).
+Runs made before this date therefore carry run-to-run noise.
 
-Ruled out, from the saved outputs and offline checks:
-- different inputs: audio sha256, prompt/audio/video token counts identical in r1/r2;
-- cache reuse between questions of a video: the FIRST question of each video differs
-  as often as the others (silence: 101/391 identical);
-- one process/GPU "unlucky": in the silence pairs both GPU shards differ (135/515,
-  154/508), in the noise pairs both are 100%;
-- CPU audio features (WhisperFeatureExtractor): bit-identical in 3 processes for
-  original, silence and noise audio.
-So the variation arises on the GPU inside vLLM and depends on the input; the
-noise runs show the stack CAN be bit-reproducible across processes. Mechanism not
-found in the vLLM 0.17.1 source.
+Fix, ported from Cut-To-The-Chase (coruscant:~/Cut-To-The-Chase, main_mcqa.py and
+models/qwen_proc.py), now ALWAYS applied by custom/run_qwen_omni.py (no flag):
+- VLLM_BATCH_INVARIANT=1 (set before importing vLLM) + attention_backend=FLASH_ATTN;
+- LLM(enforce_eager=True): no CUDA graphs, no torch.compile (the piece that was missing);
+- random / numpy / torch seeded with --seed, cudnn.deterministic=True,
+  cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, PYTHONHASHSEED=--seed.
 
-Test: `custom/run_determinism.sh` (subset det48: 12 videos <= 5 min x 4 questions),
-each configuration twice (-a/-b): base, noise, --no-prefix-caching,
-VLLM_ENABLE_V1_MULTIPROCESSING=0, --batch-invariant (VLLM_BATCH_INVARIANT=1 +
-FLASH_ATTN). Report: `custom/tools/determinism_report.py`. The new options add keys
-to [settings] only when used (av settings checked unchanged).
-
-### Determinism test results (det48, 2026-11-19)
-
-Each configuration was run twice in separate processes (custom/run_determinism.sh; report: custom/tools/determinism_report.py). In every pair, settings and inputs (prompt tokens, audio hash) were identical.
-
-| configuration | identical answers | same letter |
-|---|---|---|
-| base | 17/48 (35%) | 47/48 |
-| noise (evidence -> noise) | 18/48 (38%) | 47/48 |
-| noprefix | 15/48 (31%) | 46/48 |
-| nomp (VLLM_ENABLE_V1_MULTIPROCESSING=0) | 19/48 (40%) | 48/48 |
-| batchinv (VLLM_BATCH_INVARIANT=1, FLASH_ATTN) | 20/48 (42%) | 48/48 |
-
-- **No configuration is deterministic, and on det48 the noise runs are not deterministic either.** The bit-identical full noise runs (2026-11-18) are not reproduced here; why remains unexplained.
-- **Answers diverge early.** The median divergence point is about 68 characters, inside the first timestamp. For qa 1 (the first question of the run) they diverge at the first token (` ```json ` vs `{`), so even the prefill logits of the first request differ between processes.
-- **Batch-invariant mode does not help**, so the cause is not batch composition or kernel choice in the language model.
-
-Next step: custom/run_probe.sh with custom/tools/determinism_probe.py. It fingerprints every stage (CPU inputs, vision/audio encoder input and output, language-model input and output, first-token logprobs) in two processes, to find the first stage that differs. A second pair runs with enforce_eager.
+Verified on coruscant (RTX PRO 6000 Blackwell, vLLM 0.17.1, torch 2.10): 2 copies on
+48 questions 48/48 identical; 4 copies of sub200 in parallel on GPUs 0-3, 200/200
+identical in all 6 pairs, scores identical. No visible slowdown. Not verified on
+other nodes / GPU models. The test runs and scripts were then deleted (they are in
+commit 8de2cb7). Scores differ slightly from the earlier runs (different kernels):
+do not compare runs made before and after this change; --resume of an older run
+refuses to continue because [settings] differ.
 
 ### Exact recreation of av_env (2026-11-20)
 
@@ -644,3 +624,162 @@ Compared with the 13-11 recipe, the main versions are the same. The difference i
 - Runs: `custom/run_videomask.sh`, 2 tests on check10-l1, then 4 conditions
   (evidence/random x black/noise) x 2 repeats; reference: the two greedy av runs.
   No viewer support yet.
+
+## E0 — answer probabilities and descriptive measures (2026-12-01)
+
+First step of the reliance experiments (plan: masking on GT vs on the model's own
+intervals, ReGAP of Yan et al.). Nothing here changes what is generated or the
+Acc. / C.G. / B.G. of any run.
+
+### Answer probabilities (`custom/answer_probs.py`, `run_qwen_omni.py`)
+
+- `--answer-logprobs`: `SamplingParams(logprobs=20)` (20 = vLLM 0.17.1 maximum). The
+  answer letter is one token ('A'..'I' = ids 32..40) right after the token ' "'; the
+  position is the first generated token whose preceding text ends with
+  `"answer": "`. `output.answer_logprobs` keeps the log-probabilities of the
+  question's letters there (null = not in the top 20), their total mass, the top-5
+  tokens, the text and token ids before the letter (`answer_prefix`).
+  Checked on CPU (`custom/selftest_answer_probs.py`) on the 1023 outputs of the free
+  and the JSON full runs: the position is found in 1023/1023, the token there is a
+  letter in 1023/1023, and chat template + `answer_prefix` re-tokenises to exactly
+  the generated tokens in 1023/1023 (no merge at the boundary).
+- `--forced-answer-from RUN` (implies `--answer-logprobs`): a second, 1-token request
+  per question: this run's prompt and inputs (e.g. masked) + RUN's `answer_prefix`
+  (or its raw text up to `"answer": "` if RUN was made without logprobs).
+  `output.forced_answer` keeps the letters' log-probabilities, RUN's answer and RUN's
+  own letter log-probabilities, and `prefix_tokens_match` (the forced prompt ends
+  with exactly RUN's generated tokens). This is the teacher-forced readout of Yan et
+  al. (App. A): p(RUN's answer | this input). Details (after a code review):
+  - the forced requests go in a SECOND `llm.generate` call after each batch's
+    generations: within one call vLLM may reorder requests (it skips a request whose
+    JSON grammar is still compiling), so one call would not guarantee that every
+    generation runs exactly as in a run without the option;
+  - logprobs of the WHOLE vocabulary (`logprobs=-1`, `LLM(max_logprobs=-1)`: only a
+    validation cap; generation keeps top-20), so no letter is ever missing there;
+  - the parent reads RUN's output.jsonl once, refuses to start if RUN has no record
+    for some question of the subset (unfinished reference), and freezes it as
+    `forced_reference_output.jsonl` in the run folder; workers and `--resume` read
+    the frozen copy (its sha256 is in [settings]). RUN's prompt / schema / input mode
+    are recorded in [settings] (`reference_settings`), not enforced;
+  - a failure while reading logprobs is stored as `{"found": false, "reason": ...}`
+    and never costs the generation record.
+- vLLM detail: logprobs are "raw" (before temperature), but with `--constrained json`
+  the grammar mask is applied to the logits BEFORE they are computed
+  (gpu_model_runner applies the bitmask before the sampler): there only the allowed
+  letters have finite log-probability, so the letter mass is 1 by construction. The
+  probabilities renormalised over the letters are the same with or without the mask.
+- Renormalisation over the options, clipping at 1e-4 before the logit (Yan et al.),
+  and every aggregate are computed at scoring time.
+
+### GPU test (2026-12-01, `custom/slurm/lptest.sbatch`, jobs 100647 / 100648, coruscant)
+
+check50, greedy, max_tokens 2048, deterministic settings; per format three runs one
+after the other: `-nolp` (no logprobs), `-lp` (`--answer-logprobs`), `-forced`
+(`--forced-answer-from <the -lp run>`, same input). Runs
+`qwen3omni_av_greedy_check50_lptest-*` (free) and `qwen3omni_av_greedy-json_check50_lptest-*`.
+
+| | free | --constrained json |
+|---|---|---|
+| raw_response identical nolp = lp = forced | 50/50 | 50/50 |
+| generation logprobs identical, lp vs forced run | 50/50 | 50/50 |
+| answer position found / letter outside top-20 | 50/50 / 0 | 50/50 / 0 |
+| letter mass at the answer position | min 0.99933, mean 0.99981 | 1 (grammar mask) |
+| forced readout: prefix tokens match / argmax = reference | 50/50 / 50/50 | 50/50 / 50/50 |
+| \|p_forced - p_generation\| of the answer | exactly 0 in 50/50 | max 3.7e-8 (float rounding of the masked softmax) |
+
+So: the logprobs change nothing in what is generated, nor does the extra forced
+request; the forced readout reproduces the generation's probability exactly (free) or
+to 1e-7 (JSON). p(answer) on these 50 questions: median 0.76, min 0.20, max 0.9999;
+mean 0.73 (free). Time per run (incl. model load): ~10 min nolp / lp, ~12 min forced.
+
+### Removed from the reports
+
+Wilson 95% CI on Acc. and the authors' Mean / Thr@0.3/0.5/0.7 are no longer computed
+(results.json, evaluation.txt). Acc. / C.G. / B.G. are unchanged.
+
+### New measures in `evaluation/` (computed by score.py at the end of the run, or
+### again with `python custom/score.py --run-dir ...`, also on older runs)
+
+Per scoring mode and level (`summary`, `by_capability`; evaluation.txt "GROUNDING DETAIL"):
+- `IoU_a`, `IoU_v`: mean IoU of the prediction with the GT per modality, NOT
+  multiplied by correctness (paper Table 5, A/V). Failed answers count 0.
+- `R@0.3_a`, `R@0.3_v`: % of questions with IoU >= 0.3 (Hit / Miss of Yan et al.,
+  per modality).
+- `C,G` / `C,notG` / `notC,G` / `notC,notG`: correct answer x both IoUs >= 0.5,
+  % of all questions (paper Table 5).
+
+Descriptive interval measures (`questions[i].intervals`, `intervals_summary`;
+evaluation.txt "INTERVALS"; `custom/intervals.py`; video+audio runs only). The
+predictions are read with the most tolerant parser (diag_no_brackets: where the
+model points does not depend on the brackets). Every measure works on the union of
+each modality's intervals, as the authors' B.G.:
+- per question, for the GT and for the prediction: number of intervals, durations,
+  IoU(audio, visual), overlap coefficient |A n V| / min(|A|,|V|), gap between the
+  closest points / video length, distance of the centres / video length,
+  log2(dur_a / dur_v); for the prediction also: identical lists (same time strings),
+  loop (>= 10 intervals, or cut by max_tokens), fraction of the video claimed per
+  modality, cross IoUs (pred_a vs GT_a and GT_v, pred_v vs GT_v and GT_a; the
+  same-modality ones equal the authors' IoUs, checked in selftest_score.py), Hit per
+  modality, anchoring (IoU of the union of both predictions with GT_a minus with GT_v).
+- aggregates, over the "evaluable" questions (output, both predicted lists non-empty,
+  no loop), with the GT measured on the SAME questions: % identical lists, % twins
+  (IoU(pred_a, pred_v) >= 0.8), % GT "same" (IoU(GT_a, GT_v) >= 0.8), excess = twins -
+  GT same (percentage points), % twins among questions with separate GT (IoU <= 0.2),
+  a sensitivity grid (0.7/0.8/0.9 x 0.1/0.2/0.3), mean cross IoUs, anchoring of the
+  twins with separate GT (mean index; how many touch only GT_a / only GT_v / both /
+  none), histograms of the number of intervals (prediction incl. loops, and GT).
+- Sensitivity rows: twins / GT same / excess with the loops included when their
+  lists are readable (`including_readable_loops`; matters for --constrained json runs,
+  where loops end in complete 100-item lists), and a location-only anchoring index
+  (share of the predicted time inside GT_a minus inside GT_v; the IoU-based index
+  also depends on how long each GT is).
+- First numbers (free greedy run `qwen3omni_av_greedy_maxtok-2048`): twins 68.7% vs
+  GT same 41.7% on the same 913 questions (excess +26.9); Level 3: 89.8% vs 10.2%
+  (+79.5), BUT only 88 of 153 Level-3 questions are evaluable (64 loops) and loops are
+  less twin-like (JSON full run, Level 3: loops 52.5% twins, evaluable 87.2%), so the
+  Level-3 excess is inflated by the exclusion; twins among separate GT 72.6%;
+  identical lists 67.8%. Sampling (`qwen3omni-instr_av_sample-s1234_full`): twins
+  40.9% only, vs 69.2% for the greedy run of the same date.
+- All runs in custom/output were re-scored on 2026-12-01 with these measures:
+  Acc. / C.G. / B.G. identical for every previously scored run (checked on RUNS.md);
+  4 test runs with 0 successful answers, previously "(not scored)", now score 0.
+
+Answer probabilities (`questions[i].probs`, `probs_summary`; evaluation.txt "ANSWER
+PROBABILITIES"; runs made with the options above): per question the letters'
+probabilities renormalised over the options, p(answer), p(GT letter), margin
+(first - second), letter mass; aggregates: mean / median p(answer), mean p(GT),
+tau = mean |logit p(answer)| (Yan's normaliser), accuracy of the letter at the answer
+position, accuracy and n at p(answer) >= 0.3 / 0.5 / 0.7 / 0.9. Forced readout: mean
+p(reference answer), % argmax = reference answer, and against the reference's own p:
+delta logit = logit p_reference - logit p_this_run (> 0: this input supports the
+reference answer less; the per-question quantity inside Yan's c), mean |delta p|.
+
+`RUNS.md` has two new columns: twins % and mean p(answer).
+
+GT-only statistics (do not depend on runs): `custom/tools/gt_stats.py` ->
+`custom/dataset_stats/gt_stats.{json,txt}` (overall, per level, per capability).
+GT same (IoU >= 0.8) 39.0%, separate (<= 0.2) 28.5%; Level 1 54.4% / 11.0%, Level 3
+7.8% / 61.4%; Temporal Understanding 3.2% / 90.3%.
+
+### Field order (`--field-order`, 2026-12-01) — NOT part of the replication
+
+- Values (ans = answer, v = visual_evidence, a = audio_evidence): `ans-v-a` (default,
+  the paper's Fig. 10 order), `ans-a-v`, `v-a-ans`, `a-v-ans`. The JSON block of the
+  repository prompt is rewritten in that order (exact replacement of the block; every
+  other character unchanged; refuses if the block is not found verbatim); with
+  `--constrained json` the schema's properties and `required` follow the same order.
+  Default prompt sha256 unchanged (eb7a65b9...). Added to [settings] only when not the
+  default. Purpose: who copies whom between the two evidence lists (A vs A'), and
+  evidence-first (B, C) so that the answer is conditioned on the written intervals.
+- Test on check50 (`qwen3omni_av_greedy-json_check50_order-*_lp`, max_tokens 2048):
+  xgrammar respects the order in every output; the answer position is found wherever
+  the field is. BUT with max_tokens 2048 looping lists (100 + 100 intervals) are cut:
+  answer-first loses only intervals, evidence-first loses the ANSWER (a-v-ans: 4/50).
+  In json_full (max_tokens 16384) the outputs with a 100-item list needed up to 4228
+  tokens. Hence: **--constrained json runs use max_tokens 8192** (the grammar then
+  always closes both lists and writes the answer); free runs keep 2048.
+- E0 runs (`custom/slurm/e0.sbatch`, one GPU each): `qwen3omni_av_greedy_full_lp`
+  (free, 2048), `qwen3omni_av_greedy-json_full_lp` (JSON, 8192; = order A),
+  `qwen3omni_av_greedy-json_full_order-{ans-a-v,v-a-ans,a-v-ans}_lp` (JSON, 8192).
+  A first ref-json run launched with 2048 was cancelled at 136/1027 (11 cut) and its
+  folder deleted. Full runs take ~2.5-4.5 h each with the deterministic settings.

@@ -57,3 +57,7 @@ Finished     : 2026-11-16T17:05:19+01:00  (this session 15.5 min; since first st
 Questions    : 100  succeeded 100  failed 0 
 
 Scored       : 2026-11-16T17:05:19+01:00  -> evaluation/
+
+Scored       : 2026-12-01T15:28:38+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:01:00+01:00  -> evaluation/

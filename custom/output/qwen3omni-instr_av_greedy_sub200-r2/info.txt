@@ -55,3 +55,7 @@ Predicted letters (strict, overall): {"A": 13, "B": 13, "C": 12, "D": 13, "E": 1
 Stop causes: {"natural_stop": 175, "max_model_len_reached": 5, "max_tokens_reached": 20}
 Format, questions with: {"fully_well_formed": 114, "has_missing_brackets": 61, "json_truncated": 25, "generation_cut_max_tokens_reached": 20, "generation_cut_max_model_len_reached": 5, "empty_visual_evidence_list": 1}
 Format, timestamps: {"strict_ok": 236, "missing_brackets": 160}
+
+Scored       : 2026-12-01T15:29:43+01:00  -> evaluation/
+
+Scored       : 2026-12-01T16:02:07+01:00  -> evaluation/

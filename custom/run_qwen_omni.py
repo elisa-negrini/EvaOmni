@@ -12,6 +12,11 @@ Follows the model card (Qwen/Qwen3-Omni-30B-A3B-Instruct, "vLLM Usage" and
   * greedy decoding (evaluation setting) or the snippet's sampling
     (temperature=0.6, top_p=0.95, top_k=20), max_tokens=16384, LLM(seed=...).
 
+Deterministic (always on, since 2026-12-01; custom/NOTE.md "Deterministic runs"): vLLM
+batch-invariant mode + FLASH_ATTN, enforce_eager=True, global seeds / cudnn deterministic /
+CUBLAS_WORKSPACE_CONFIG. Identical settings give bit-identical answers across processes and
+GPUs. Recorded in [settings] as "determinism".
+
 Optional, NOT part of the replication: --constrained json forces the output format
 with vLLM structured outputs (see evidence_schema); the prompt stays the same.
 
@@ -32,6 +37,22 @@ each question, the frames of the visual evidence intervals (or, as a control, ra
 segments of the same lengths) are replaced by black or Gaussian noise on a copy of
 the frame tensor, widened to whole frame pairs. Audio, prompt, number of frames and
 the other frames are as in av. Not combinable with --audio-mask (for now).
+
+Field order (--field-order, NOT part of the replication): the JSON block of the prompt
+(and the schema with --constrained json) in another field order, e.g. v-a-ans = evidence
+first, answer last; every other character of the prompt unchanged. Default ans-v-a = paper.
+
+Answer probabilities (custom/answer_probs.py; not part of the replication, they do not
+change what is generated):
+  --answer-logprobs        vLLM returns the top-20 log-probabilities of every generated
+                           token; the record keeps, in output.answer_logprobs, those of
+                           the option letters at the position where the model writes the
+                           answer letter (after '"answer": "'), plus the text before it.
+  --forced-answer-from RUN a second, 1-token request per question: this run's prompt and
+                           inputs (e.g. masked) + RUN's own output up to '"answer": "';
+                           output.forced_answer keeps the letters' log-probabilities there,
+                           i.e. how much this input still supports RUN's answer (ReGAP-style
+                           readout, Yan et al.). Implies --answer-logprobs.
 
 Run layout (custom/output/<run_name>/):
   info.txt           [run] + [settings] (settings compared on --resume), then
@@ -65,9 +86,15 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import answer_probs
 import audio_mask
 import video_mask
-from runinfo import OUTPUT_FILE, append_record, format_section, load_outputs, read_run_meta
+from runinfo import (OUTPUT_FILE, append_record, format_section, latest_by_qa, load_outputs, parse_records,
+                     read_run_meta)
+
+# --forced-answer-from: the reference run's output.jsonl is read ONCE by the parent and
+# frozen in the run folder under this name; workers and --resume read the frozen copy.
+FORCED_REF_COPY = "forced_reference_output.jsonl"
 
 # qwen_omni_utils reads the video's audio through audioread, which calls the
 # `ffmpeg` binary: make the binaries of this interpreter's env (av_env) visible
@@ -154,16 +181,53 @@ def option_letters(options: str) -> list[str]:
     return _OPTION_LETTER_RE.findall(options)
 
 
-def evidence_schema(letters: list[str]) -> dict:
-    """JSON schema of the answer; property order = the prompt's order."""
+# --field-order: order of the three fields in the output JSON (prompt template AND, with
+# --constrained json, schema). The model writes them in this order, and every token is
+# conditioned on the fields already written. Default = the paper's order.
+FIELD_ORDERS = {
+    "ans-v-a": ("answer", "visual_evidence", "audio_evidence"),   # paper (Fig. 10)
+    "ans-a-v": ("answer", "audio_evidence", "visual_evidence"),
+    "v-a-ans": ("visual_evidence", "audio_evidence", "answer"),   # evidence first
+    "a-v-ans": ("audio_evidence", "visual_evidence", "answer"),
+}
+DEFAULT_FIELD_ORDER = "ans-v-a"
+# The JSON block of the repository's video_audio prompt, one entry per field (format()
+# escapes {{ }} included), exactly as in prompts.py.
+_PROMPT_FIELD_TEXT = {
+    "answer": '  "answer": "<single option letter>"',
+    "visual_evidence": '  "visual_evidence": [\n    {{"time": "[mm:ss,mm:ss]"}}\n  ]',
+    "audio_evidence": '  "audio_evidence": [\n    {{"time": "[mm:ss,mm:ss]"}}\n  ]',
+}
+
+
+def _prompt_json_block(order: tuple[str, ...]) -> str:
+    return "{{\n" + ",\n".join(_PROMPT_FIELD_TEXT[f] for f in order) + "\n}}\n"
+
+
+def reorder_prompt(template: str, field_order: str) -> str:
+    """The repository prompt with its JSON block in another field order; every other
+    character unchanged. Refuses if the block is not found verbatim."""
+    if field_order == DEFAULT_FIELD_ORDER:
+        return template
+    original = _prompt_json_block(FIELD_ORDERS[DEFAULT_FIELD_ORDER])
+    if template.count(original) != 1:
+        raise SystemExit("--field-order: the JSON block of the prompt template was not found verbatim; "
+                         "prompts.py changed?")
+    return template.replace(original, _prompt_json_block(FIELD_ORDERS[field_order]))
+
+
+def evidence_schema(letters: list[str], field_order: str = DEFAULT_FIELD_ORDER) -> dict:
+    """JSON schema of the answer; property order = the prompt's order (xgrammar generates
+    the properties in this order)."""
     items = {"type": "array", "maxItems": MAX_EVIDENCE_ITEMS,
              "items": {"type": "object",
                        "properties": {"time": {"type": "string", "pattern": TIME_PATTERN}},
                        "required": ["time"], "additionalProperties": False}}
+    props = {"answer": {"type": "string", "enum": letters}, "visual_evidence": items, "audio_evidence": items}
+    order = FIELD_ORDERS[field_order]
     return {"type": "object",
-            "properties": {"answer": {"type": "string", "enum": letters},
-                           "visual_evidence": items, "audio_evidence": items},
-            "required": ["answer", "visual_evidence", "audio_evidence"],
+            "properties": {f: props[f] for f in order},
+            "required": list(order),
             "additionalProperties": False}
 
 
@@ -180,6 +244,11 @@ def load_prompt_template(key: str = PROMPT_KEY) -> str:
     sys.path.insert(0, str(REPO))
     from prompts import PROMPTS  # original, unmodified repository file
     return PROMPTS[key]
+
+
+def run_prompt_template(args) -> str:
+    """The template this run uses: the repository's, reordered by --field-order."""
+    return reorder_prompt(load_prompt_template(mode_prompt_key(args.input_mode)), args.field_order)
 
 
 def pkg_version(name: str) -> str:
@@ -231,10 +300,20 @@ def sampling_settings(args) -> dict:
 
 
 # ------------------------------------------------------------------ run folder / settings
-def build_settings(args, records, qa_ids) -> dict:
+def forced_reference_bytes(args) -> bytes | None:
+    """The reference output for --forced-answer-from: the frozen copy when resuming a run
+    that has one, else the reference run's output.jsonl as it is now."""
+    if not args.forced_answer_from:
+        return None
+    if args.resume and (OUTPUT_ROOT / args.resume / FORCED_REF_COPY).is_file():
+        return (OUTPUT_ROOT / args.resume / FORCED_REF_COPY).read_bytes()
+    return (OUTPUT_ROOT / args.forced_answer_from / OUTPUT_FILE).read_bytes()
+
+
+def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None) -> dict:
     """Everything that defines the experiment. Must be identical to resume."""
     key = mode_prompt_key(args.input_mode)
-    template = load_prompt_template(key)
+    template = run_prompt_template(args)
     settings = {
         "model": MODEL_ID,
         "model_revision": MODEL_REVISION,
@@ -310,30 +389,20 @@ def build_settings(args, records, qa_ids) -> dict:
         settings["audio_mask"] = audio_mask.settings_entry(args.audio_mask, args.mask_fill, args.mask_pad)
     if args.video_mask != "none":
         settings["video_mask"] = video_mask.settings_entry(args.video_mask, args.video_fill, args.video_mask_pad)
-    # Determinism options (custom/run_determinism.sh); added only when used.
-    if args.no_prefix_caching:
-        settings["enable_prefix_caching"] = False
-    if args.batch_invariant:
-        settings["batch_invariant"] = {
-            "how": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN",
-            "vllm_doc": "vLLM batch-invariant mode: fixed kernel configs, sorted MoE top-k, no split-KV, no TF32",
-        }
-    # As in Cut-To-The-Chase (coruscant:~/Cut-To-The-Chase, main_mcqa.py + models/qwen_proc.py).
-    if args.enforce_eager:
-        settings["enforce_eager"] = {
-            "how": "LLM(enforce_eager=True)",
-            "effect": "no CUDA graphs and no torch.compile: every step runs the eager PyTorch kernels",
-        }
-    if args.global_seeds:
-        settings["global_seeds"] = {
-            "how": ("in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, "
-                    "cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, "
-                    "PYTHONHASHSEED=--seed (the env vars are inherited by vLLM's engine-core process)"),
-        }
+    # Always on since 2026-12-01 (custom/NOTE.md, "Deterministic runs"): identical settings
+    # give bit-identical answers across processes and GPUs. As in Cut-To-The-Chase.
+    settings["determinism"] = {
+        "batch_invariant": ("VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, "
+                            "attention_backend=FLASH_ATTN"),
+        "enforce_eager": "LLM(enforce_eager=True): no CUDA graphs, no torch.compile",
+        "global_seeds": ("in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, "
+                         "cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, "
+                         "PYTHONHASHSEED=--seed (env vars inherited by vLLM's engine-core process)"),
+    }
     if os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING") is not None:
         settings["VLLM_ENABLE_V1_MULTIPROCESSING"] = os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"]
     if args.constrained == "json":
-        template_schema = evidence_schema(["<option letters of the question>"])
+        template_schema = evidence_schema(["<option letters of the question>"], args.field_order)
         settings["structured_output"] = {
             "mode": "json",
             "how": ("SamplingParams(structured_outputs=StructuredOutputsParams(json=schema)), "
@@ -344,6 +413,51 @@ def build_settings(args, records, qa_ids) -> dict:
             "answer_enum": "letters parsed from rec['options'] (A-H; qa 209: A-I; qa 483: A-F)",
             "max_evidence_items": MAX_EVIDENCE_ITEMS,
             "not_enforced": "number of intervals (0..max), end > start, times within the video",
+        }
+    if args.field_order != DEFAULT_FIELD_ORDER:  # added only when used
+        settings["field_order"] = {
+            "order": list(FIELD_ORDERS[args.field_order]),
+            "paper_order": list(FIELD_ORDERS[DEFAULT_FIELD_ORDER]),
+            "how": ("the JSON block of the repository prompt rewritten in this field order (every other "
+                    "character unchanged; prompt_sha256 is of the rewritten template); with --constrained "
+                    "json the schema's properties and 'required' follow the same order"),
+            "not_part_of_the_replication": True,
+        }
+    # Answer probabilities: added only when used (older runs keep their [settings]).
+    if args.answer_logprobs:
+        settings["answer_logprobs"] = {
+            "how": (f"SamplingParams(logprobs={answer_probs.TOP_K}): top-{answer_probs.TOP_K} "
+                    "log-probabilities of every generated token (does not change what is generated); "
+                    "vLLM logprobs_mode 'raw_logprobs' (before temperature and penalties; with "
+                    "--constrained json after the grammar mask, see custom/answer_probs.py)"),
+            "position": ("first generated token whose preceding text ends with '\"answer\": \"' "
+                         "(the option letter: one token, 'A'..'I' = ids 32..40)"),
+            "stored": ("output.answer_logprobs: log-probabilities of the question's option letters "
+                       "(null = not in the top 20), letter mass, top-5 tokens, the text and token ids "
+                       "before the letter"),
+            "renormalisation": "at scoring time (custom/score.py), over the question's letters",
+        }
+    if args.forced_answer_from:
+        ref_meta = read_run_meta(OUTPUT_ROOT / args.forced_answer_from) or {"settings": {}}
+        rs = ref_meta["settings"]
+        settings["forced_answer"] = {
+            "reference_run": args.forced_answer_from,
+            "reference_output_sha256": sha256_bytes(ref_bytes),
+            "reference_frozen_copy": f"{FORCED_REF_COPY} in this run folder (read by the workers and on --resume)",
+            # recorded, not enforced: the prefix before the letter depends on the reference's format
+            "reference_settings": {"input_mode": rs.get("input_mode"), "prompt_sha256": rs.get("prompt_sha256"),
+                                   "structured_output_schema_sha256": (rs.get("structured_output") or {}).get(
+                                       "schema_sha256"),
+                                   "answer_logprobs": "answer_logprobs" in rs},
+            "how": ("a second llm.generate call after each batch's generations: this run's prompt and inputs "
+                    "+ the reference run's own output up to and including '\"answer\": \"' (its "
+                    "answer_logprobs.answer_prefix, or the raw text up to that point for references made "
+                    "without --answer-logprobs); max_tokens=1, temperature 0, no structured output, "
+                    "logprobs=-1 (whole vocabulary; LLM(max_logprobs=-1), a validation cap only)"),
+            "stored": ("output.forced_answer: log-probabilities of the option letters at that position, "
+                       "the reference answer and the reference's own letter log-probabilities, and whether "
+                       "the re-tokenised prompt ends with exactly the reference's generated tokens"),
+            "purpose": "p(reference answer | this run's input): ReGAP-style readout (Yan et al.)",
         }
     return settings
 
@@ -396,7 +510,18 @@ def parent(args) -> None:
     records = json.loads(ANNOTATION.read_text(encoding="utf-8"))
     by_id = {r["qa_id"]: r for r in records}
     qa_ids = load_subset(args.subset, records)
-    settings = build_settings(args, records, qa_ids)
+    ref_bytes = forced_reference_bytes(args)
+    if ref_bytes is not None:
+        ref = latest_by_qa(parse_records(ref_bytes.decode("utf-8")))
+        missing = [q for q in qa_ids if str(q) not in ref]
+        if missing:
+            raise SystemExit(f"--forced-answer-from {args.forced_answer_from}: the reference has no record for "
+                             f"{len(missing)} question(s) of this subset (e.g. {missing[:10]}): is it finished?")
+        not_ok = [q for q in qa_ids if ref[str(q)].get("status") != "ok"]
+        if not_ok:
+            print(f"Note: the reference failed {len(not_ok)} question(s) of this subset {not_ok[:10]}: "
+                  "no forced readout for them", flush=True)
+    settings = build_settings(args, records, qa_ids, ref_bytes)
     gpus = [int(x) for x in args.gpus.split(",") if x.strip()]
 
     if args.resume:
@@ -425,6 +550,8 @@ def parent(args) -> None:
                "git_commit": git["commit"], "originals_unmodified": git["originals_unmodified"],
                "git_status_outside_custom": git["status_outside_custom"]}
         write_info_header(run_dir, run, settings)
+    if ref_bytes is not None and not (run_dir / FORCED_REF_COPY).is_file():
+        (run_dir / FORCED_REF_COPY).write_bytes(ref_bytes)
     print(f"Run dir: {run_dir}", flush=True)
 
     done = load_outputs(run_dir)
@@ -487,19 +614,16 @@ def _forward_args(args) -> list[str]:
            "--max-model-len", str(args.max_model_len), "--gpu-memory-utilization",
            str(args.gpu_memory_utilization), "--max-num-seqs", str(args.max_num_seqs),
            "--batch-size", str(args.batch_size), "--constrained", args.constrained,
+           "--field-order", args.field_order,
            "--audio-mask", args.audio_mask, "--mask-fill", args.mask_fill, "--mask-pad", str(args.mask_pad),
            "--video-mask", args.video_mask, "--video-fill", args.video_fill,
            "--video-mask-pad", str(args.video_mask_pad)]
     if args.stats_only:
         out.append("--stats-only")
-    if args.no_prefix_caching:
-        out.append("--no-prefix-caching")
-    if args.batch_invariant:
-        out.append("--batch-invariant")
-    if args.enforce_eager:
-        out.append("--enforce-eager")
-    if args.global_seeds:
-        out.append("--global-seeds")
+    if args.answer_logprobs:
+        out.append("--answer-logprobs")
+    if args.forced_answer_from:
+        out += ["--forced-answer-from", args.forced_answer_from]
     return out
 
 
@@ -516,25 +640,23 @@ def worker(args) -> None:
     # CUDA gets initialised in this process before vLLM starts its engine-core
     # subprocess, so that subprocess must be spawned, not forked.
     os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
-    if args.batch_invariant:
-        # read by vLLM at import time: must be set before the first vllm import
-        os.environ["VLLM_BATCH_INVARIANT"] = "1"
-    if args.global_seeds:
-        # inherited by vLLM's engine-core subprocess (spawned after this point)
-        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":16:8"
-        os.environ["PYTHONHASHSEED"] = str(args.seed)
+    # Determinism (settings["determinism"]). VLLM_BATCH_INVARIANT is read by vLLM at
+    # import time: set before the first vllm import. The env vars are inherited by
+    # vLLM's engine-core subprocess (spawned later).
+    os.environ["VLLM_BATCH_INVARIANT"] = "1"
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":16:8"
+    os.environ["PYTHONHASHSEED"] = str(args.seed)
     # Long videos: large ViT activations; reduce fragmentation.
     os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+    import random
+    import numpy as np
     import torch
-    if args.global_seeds:
-        import random
-        import numpy as np
-        random.seed(args.seed)
-        np.random.seed(args.seed)
-        torch.manual_seed(args.seed)
-        torch.cuda.manual_seed_all(args.seed)
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     from qwen_omni_utils import process_mm_info
     from qwen_omni_utils.v2_5.audio_process import process_audio_info
     from qwen_omni_utils.v2_5.vision_process import get_video_reader_backend
@@ -550,7 +672,7 @@ def worker(args) -> None:
     records = {r["qa_id"]: r for r in json.loads(ANNOTATION.read_text(encoding="utf-8"))}
     shard = [records[int(q)] for q in args._shard.split(",") if q]
     shard.sort(key=lambda r: (r["video_id"], r["qa_id"]))
-    template = load_prompt_template(mode_prompt_key(args.input_mode))
+    template = run_prompt_template(args)
     want_video, want_audio = mode_inputs(args.input_mode)
     av_mode = args.input_mode not in UNIMODAL
     video_dir = Path(args.video_dir)
@@ -560,9 +682,10 @@ def worker(args) -> None:
               gpu_memory_utilization=args.gpu_memory_utilization, tensor_parallel_size=1,
               limit_mm_per_prompt={"image": 0, "video": 1, "audio": 1},
               max_num_seqs=args.max_num_seqs, max_model_len=args.max_model_len, seed=args.seed,
-              mm_processor_cache_gb=0, enable_prefix_caching=not args.no_prefix_caching,
-              enforce_eager=args.enforce_eager,
-              **({"attention_backend": "FLASH_ATTN"} if args.batch_invariant else {}))
+              mm_processor_cache_gb=0, enable_prefix_caching=True,
+              enforce_eager=True, attention_backend="FLASH_ATTN",
+              # forced readout: whole-vocabulary logprobs (only lifts a validation cap)
+              **({"max_logprobs": -1} if args.forced_answer_from else {}))
     processor = Qwen3OmniMoeProcessor.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
     tok = processor.tokenizer
     video_pad = tok.convert_tokens_to_ids("<|video_pad|>")
@@ -570,6 +693,25 @@ def worker(args) -> None:
     base_sp = sampling_settings(args)
     if args.stats_only:
         base_sp = {**base_sp, "max_tokens": 1}
+    if args.answer_logprobs:
+        base_sp = {**base_sp, "logprobs": answer_probs.TOP_K}
+    # Answer probabilities (custom/answer_probs.py): decoding helpers and letter token ids.
+    decode = lambda ids: tok.decode(list(ids), skip_special_tokens=False)  # noqa: E731
+    decode_one = lambda t: tok.decode([t], skip_special_tokens=False)  # noqa: E731
+    _letter_ids: dict[tuple, dict[str, int]] = {}
+
+    def letter_ids(rec) -> dict[str, int]:
+        letters = tuple(option_letters(rec["options"]))
+        if letters not in _letter_ids:
+            _letter_ids[letters] = answer_probs.letter_token_ids(tok, list(letters))
+        return _letter_ids[letters]
+
+    ref_outputs = (latest_by_qa(parse_records((run_dir / FORCED_REF_COPY).read_text(encoding="utf-8")))
+                   if args.forced_answer_from else None)
+
+    def lp_floats(position) -> dict[int, float]:
+        """One position of vLLM's logprobs ({token_id: Logprob}) as {token_id: float}."""
+        return {int(t): float(lp.logprob) for t, lp in position.items()}
 
     def preprocess(video_id: str):
         """Read frames + the video's audio exactly as in the model card. Cached per video."""
@@ -627,11 +769,37 @@ def worker(args) -> None:
             sp["seed"] = request_seed(args.seed, rec["qa_id"])
         if args.constrained == "json":
             from vllm.sampling_params import StructuredOutputsParams
-            schema = evidence_schema(option_letters(rec["options"]))
+            schema = evidence_schema(option_letters(rec["options"]), args.field_order)
             return inputs, SamplingParams(**sp, structured_outputs=StructuredOutputsParams(json=schema)), sp
         return inputs, SamplingParams(**sp), sp
 
-    def record(rec, meta, out=None, error=None):
+    def build_forced(rec, inputs):
+        """--forced-answer-from: (request or None, reference info). The request is this
+        question's prompt and inputs + the reference's text before its answer letter;
+        1 token, temperature 0, no structured output: only its logprobs are used."""
+        info = answer_probs.reference_prefix(ref_outputs.get(str(rec["qa_id"])), option_letters(rec["options"]))
+        if not info["ok"]:
+            return None, info
+        f_inputs = {**inputs, "prompt": inputs["prompt"] + info["prefix"]}
+        f_sp = SamplingParams(temperature=0.0, max_tokens=1, logprobs=answer_probs.FORCED_LOGPROBS)
+        return (f_inputs, f_sp), info
+
+    def forced_record(rec, forced, f_out=None, f_error=None) -> dict:
+        """output.forced_answer of one question."""
+        _, info = forced
+        if not info["ok"]:
+            return {"found": False, "reason": info["reason"]}
+        if f_error is not None:
+            return {"reference_answer": info["reference_answer"], "found": False,
+                    "reason": "forced request failed: " + f_error[-500:]}
+        fo = f_out.outputs[0]
+        lp = lp_floats(fo.logprobs[0]) if fo.logprobs else None
+        block = answer_probs.forced_block(info, list(f_out.prompt_token_ids or []), lp, letter_ids(rec),
+                                          decode_one)
+        block["forced_prompt_tokens"] = len(f_out.prompt_token_ids or [])
+        return block
+
+    def record(rec, meta, out=None, error=None, forced=None, f_out=None, f_error=None):
         """One record per attempt in output.jsonl: identity and status, then what went
         into the model (input) and what came out (output). Settings shared by all
         questions (sampling params, max_model_len, fps, ...) are in info.txt."""
@@ -667,6 +835,21 @@ def worker(args) -> None:
                            f"(expected video {want_video}, audio {want_audio})")
         r["input"] = inp
         r["output"] = {"stop_cause": stop_cause, "n_output_tokens": n_out, "raw_response": o.text}
+        # The readouts must never cost the generation: a failure there is stored as a reason.
+        if args.answer_logprobs:
+            try:
+                lps = [lp_floats(p) for p in o.logprobs] if o.logprobs else None
+                r["output"]["answer_logprobs"] = answer_probs.generation_block(
+                    list(o.token_ids), lps, decode, decode_one, letter_ids(rec))
+            except Exception:  # noqa: BLE001
+                r["output"]["answer_logprobs"] = {"found": False,
+                                                  "reason": "readout failed: " + traceback.format_exc()[-800:]}
+        if forced is not None:
+            try:
+                r["output"]["forced_answer"] = forced_record(rec, forced, f_out, f_error)
+            except Exception:  # noqa: BLE001
+                r["output"]["forced_answer"] = {"found": False,
+                                                "reason": "readout failed: " + traceback.format_exc()[-800:]}
         append_record(out_path, r)
 
     # Group questions by video; preprocess the next videos in the background.
@@ -691,25 +874,43 @@ def worker(args) -> None:
             os._exit(3)
 
     def flush(batch):
+        """batch items: (rec, inputs, sampling params, meta, forced). forced is None, or
+        (request or None, reference info) with --forced-answer-from. The forced requests
+        go in a SECOND llm.generate call, after the batch's generations: the scheduler
+        may reorder requests within one call (e.g. it skips a request whose JSON grammar
+        is still compiling), so a single call would not guarantee that each generation
+        runs as in a run without the option."""
         if not batch:
             return
         t = time.time()
         try:
             outs = llm.generate([b[1] for b in batch], [b[2] for b in batch], use_tqdm=False)
-            for (rec, _, _, meta, _), out in zip(batch, outs):
-                record(rec, meta, out=out)
+            f_idx = [j for j, b in enumerate(batch) if b[4] is not None and b[4][0] is not None]
+            f_outs = (llm.generate([batch[j][4][0][0] for j in f_idx], [batch[j][4][0][1] for j in f_idx],
+                                   use_tqdm=False) if f_idx else [])
+            f_by_j = dict(zip(f_idx, f_outs))
+            for j, ((rec, _, _, meta, forced), out) in enumerate(zip(batch, outs)):
+                record(rec, meta, out=out, forced=forced, f_out=f_by_j.get(j))
         except Exception:  # noqa: BLE001 - retry one by one to isolate the failing request
             tb = traceback.format_exc()
             abort_if_engine_dead(tb)
             print(f"[w{k}] batch failed, retrying one by one:\n{tb[-1500:]}", flush=True)
-            for rec, inputs, sparams, meta, _ in batch:
+            for rec, inputs, sparams, meta, forced in batch:
                 try:
                     out = llm.generate([inputs], [sparams], use_tqdm=False)[0]
-                    record(rec, meta, out=out)
                 except Exception:  # noqa: BLE001
                     tb = traceback.format_exc()
                     abort_if_engine_dead(tb)
                     record(rec, meta, error=tb)
+                    continue
+                f_out = f_err = None
+                if forced is not None and forced[0] is not None:
+                    try:
+                        f_out = llm.generate([forced[0][0]], [forced[0][1]], use_tqdm=False)[0]
+                    except Exception:  # noqa: BLE001
+                        f_err = traceback.format_exc()
+                        abort_if_engine_dead(f_err)
+                record(rec, meta, out=out, forced=forced, f_out=f_out, f_error=f_err)
         print(f"[w{k}] {now()} wrote {len(batch)} ({round(time.time() - t, 1)} s)", flush=True)
 
     for vid in videos_order:
@@ -736,8 +937,9 @@ def worker(args) -> None:
                 masked, info = video_mask.mask_for_question(rec, videos[0], times, args.video_mask,
                                                             args.video_fill, args.video_mask_pad)
                 q_videos, q_meta = [masked], {**meta, "video_mask": info}
-            inputs, sparams, sp = build_request(rec, q_audios, q_videos)
-            batch.append((rec, inputs, sparams, q_meta, sp))
+            inputs, sparams, _ = build_request(rec, q_audios, q_videos)
+            forced = build_forced(rec, inputs) if args.forced_answer_from else None
+            batch.append((rec, inputs, sparams, q_meta, forced))
             if len(batch) >= args.batch_size:
                 flush(batch)
                 batch = []
@@ -758,6 +960,11 @@ def main():
     ap.add_argument("--video-dir", default=None, help="default depends on --input-mode")
     ap.add_argument("--decoding", default="greedy", choices=["greedy", "sample"])
     ap.add_argument("--seed", type=int, default=1234)
+    ap.add_argument("--field-order", default=DEFAULT_FIELD_ORDER, choices=list(FIELD_ORDERS),
+                    help="order of the output JSON fields (prompt and, with --constrained json, schema): "
+                         "ans = answer, v = visual_evidence, a = audio_evidence; default = the paper's order. "
+                         "Evidence-first orders: use --constrained json (a free run looping on the intervals "
+                         "never writes the answer)")
     ap.add_argument("--constrained", default="none", choices=["none", "json"],
                     help="json = vLLM structured outputs: answer JSON with '[mm:ss,mm:ss]' timestamps "
                          f"(max {MAX_EVIDENCE_ITEMS} intervals per list); prompt unchanged")
@@ -772,6 +979,14 @@ def main():
     ap.add_argument("--video-fill", default="black", choices=list(video_mask.FILLS))
     ap.add_argument("--video-mask-pad", type=float, default=1.0,
                     help="seconds added on each side of the visual evidence")
+    ap.add_argument("--answer-logprobs", action="store_true",
+                    help="store the log-probabilities of the option letters where the model writes its "
+                         "answer letter (top-20 logprobs; does not change what is generated); "
+                         "see custom/answer_probs.py")
+    ap.add_argument("--forced-answer-from", metavar="RUN", default=None,
+                    help="name of a run folder in custom/output/: also read, with a second 1-token request, "
+                         "the letters' log-probabilities after RUN's own text before its answer letter, on "
+                         "this run's input (e.g. masked). Implies --answer-logprobs")
     ap.add_argument("--max-tokens", type=int, default=16384)
     ap.add_argument("--max-model-len", type=int, default=65536)
     ap.add_argument("--stats-only", action="store_true",
@@ -785,15 +1000,6 @@ def main():
                     help="keep 1: see max_num_seqs_reason in info.txt (model card uses 8)")
     ap.add_argument("--batch-size", type=int, default=4, help="requests per llm.generate call")
     ap.add_argument("--no-score", action="store_true")
-    ap.add_argument("--no-prefix-caching", action="store_true",
-                    help="determinism test: disable vLLM prefix caching (slower)")
-    ap.add_argument("--batch-invariant", action="store_true",
-                    help="determinism test: vLLM batch-invariant mode (VLLM_BATCH_INVARIANT=1, FLASH_ATTN)")
-    ap.add_argument("--enforce-eager", action="store_true",
-                    help="determinism test: LLM(enforce_eager=True), no CUDA graphs / torch.compile (slower)")
-    ap.add_argument("--global-seeds", action="store_true",
-                    help="determinism test: seed random/numpy/torch, cudnn deterministic, "
-                         "CUBLAS_WORKSPACE_CONFIG=:16:8 (as in Cut-To-The-Chase)")
     ap.add_argument("--_worker", type=int, help=argparse.SUPPRESS)
     ap.add_argument("--_run-dir", help=argparse.SUPPRESS)
     ap.add_argument("--_shard", help=argparse.SUPPRESS)
@@ -814,12 +1020,23 @@ def main():
             ap.error(f"GPUs must be physical indices like 2 or 0,1 (got {args.gpus!r})")
     if args.constrained == "json" and args.input_mode in UNIMODAL:
         ap.error("--constrained json has a video+audio schema; not available with --input-mode v/a/t")
+    if args.field_order != DEFAULT_FIELD_ORDER and args.input_mode in UNIMODAL:
+        ap.error("--field-order rewrites the video+audio prompt: not available with --input-mode v/a/t")
     if args.audio_mask != "none" and args.input_mode != "av":
         ap.error("--audio-mask is only available with --input-mode av")
     if args.video_mask != "none" and args.input_mode != "av":
         ap.error("--video-mask is only available with --input-mode av")
     if args.video_mask != "none" and args.audio_mask != "none":
         ap.error("--video-mask and --audio-mask together are not supported (yet)")
+    if args.forced_answer_from:
+        args.answer_logprobs = True
+        ref = OUTPUT_ROOT / args.forced_answer_from
+        if not (ref / OUTPUT_FILE).is_file():
+            ap.error(f"--forced-answer-from: no {OUTPUT_FILE} in {ref}")
+        if args.forced_answer_from in (args.run_name, args.resume):
+            ap.error("--forced-answer-from must name another run, not this one")
+    if args.answer_logprobs and args.stats_only:
+        ap.error("--answer-logprobs / --forced-answer-from need generated answers: not with --stats-only")
     if args._worker is not None:
         worker(args)
     else:

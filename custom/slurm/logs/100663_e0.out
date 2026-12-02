@@ -1,0 +1,307 @@
+job 100663 on coruscant, CUDA_VISIBLE_DEVICES=0, WHICH=ref-json, Wed Dec  2 09:03:29 CET 2026
+name, driver_version, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.91.07, 97887 MiB
+Run dir: /nfs/data_lambda/enegrini/EvaOmni/custom/output/qwen3omni_av_greedy-json_full_lp
+Questions: 1027  already done: 944  pending: 83
+  worker 0 on GPU 0: 83 questions
+qwen-vl-utils using decord to read video.
+[w0] 83 questions, video reader backend: decord
+INFO 12-02 09:03:48 [arg_utils.py:640] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen3-Omni-30B-A3B-Instruct] to model_path [/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695]
+INFO 12-02 09:03:48 [utils.py:238] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 1234, 'max_model_len': 65536, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.8, 'max_num_seqs': 1, 'disable_log_stats': True, 'revision': '26291f793822fb6be9555850f06dfe95f2d7e695', 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 0, 'video': 1, 'audio': 1}, 'mm_processor_cache_gb': 0, 'attention_backend': 'FLASH_ATTN', 'model': '/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695'}
+WARNING 12-02 09:03:48 [envs.py:1710] Unknown vLLM environment variable detected: VLLM_BATCH_INVARIANT
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'mrope_interleaved', 'interleaved'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+INFO 12-02 09:03:48 [model.py:531] Resolved architecture: Qwen3OmniMoeForConditionalGeneration
+INFO 12-02 09:03:48 [model.py:1554] Using max model len 65536
+INFO 12-02 09:03:49 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-02 09:03:49 [vllm.py:747] Asynchronous scheduling is enabled.
+WARNING 12-02 09:03:49 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-02 09:03:49 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-02 09:03:50 [vllm.py:957] Cudagraph is disabled under eager mode
+WARNING 12-02 09:03:50 [vllm.py:1120] Disabling cascade attention when VLLM_BATCH_INVARIANT is enabled.
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:02 [core.py:101] Initializing a V1 LLM engine (v0.17.1) with config: model='/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', speculative_config=None, tokenizer='/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', skip_tokenizer_init=False, tokenizer_mode=auto, revision=26291f793822fb6be9555850f06dfe95f2d7e695, tokenizer_revision=26291f793822fb6be9555850f06dfe95f2d7e695, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=1234, served_model_name=/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+[W1202 09:04:04.430546651 Context.cpp:534] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:04 [parallel_state.py:1393] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://192.168.160.24:59185 backend=nccl
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:04 [parallel_state.py:1715] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore_DP0 pid=1256225) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+  [2026-12-02T09:04:05+01:00] recorded 944/1027 (ok 940)
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:07 [base.py:106] Offloader set to NoopOffloader
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:07 [gpu_model_runner.py:4281] Starting to load model /home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695...
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [cuda.py:453] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [mm_encoder_attention.py:215] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [vllm.py:747] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=1256225) WARNING 12-02 09:04:08 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore_DP0 pid=1256225) WARNING 12-02 09:04:08 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [vllm.py:957] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [cuda.py:368] Using AttentionBackendEnum.FLASH_ATTN backend.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [flash_attn.py:587] Using FlashAttention version 2
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:08 [unquantized.py:186] Using TRITON backend for Unquantized MoE
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:   0% Completed | 0/15 [00:00<?, ?it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:   7% Completed | 1/15 [00:00<00:10,  1.33it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  13% Completed | 2/15 [00:01<00:10,  1.25it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  20% Completed | 3/15 [00:02<00:09,  1.27it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  27% Completed | 4/15 [00:03<00:09,  1.14it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  33% Completed | 5/15 [00:04<00:09,  1.10it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  40% Completed | 6/15 [00:05<00:07,  1.19it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  47% Completed | 7/15 [00:05<00:06,  1.27it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  53% Completed | 8/15 [00:06<00:05,  1.33it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  60% Completed | 9/15 [00:07<00:04,  1.32it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  67% Completed | 10/15 [00:08<00:03,  1.28it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  73% Completed | 11/15 [00:08<00:03,  1.29it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  80% Completed | 12/15 [00:09<00:02,  1.31it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards:  87% Completed | 13/15 [00:10<00:01,  1.41it/s]
+(EngineCore_DP0 pid=1256225) Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:10<00:00,  1.48it/s]
+(EngineCore_DP0 pid=1256225) 
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:19 [default_loader.py:293] Loading weights took 10.26 seconds
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:19 [gpu_model_runner.py:4364] Model loading took 59.34 GiB memory and 11.099001 seconds
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:19 [gpu_model_runner.py:5280] Encoder cache will be initialized with a budget of 62720 tokens, and profiled with 1 video items of the maximum feature size.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:26 [gpu_worker.py:424] Available KV cache memory: 14.73 GiB
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:26 [kv_cache_utils.py:1314] GPU KV cache size: 160,864 tokens
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:26 [kv_cache_utils.py:1319] Maximum concurrency for 65,536 tokens per request: 2.45x
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:26 [core.py:282] init engine (profile, create kv cache, warmup model) took 6.78 seconds
+(EngineCore_DP0 pid=1256225) WARNING 12-02 09:04:26 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore_DP0 pid=1256225) WARNING 12-02 09:04:26 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=1256225) INFO 12-02 09:04:26 [vllm.py:957] Cudagraph is disabled under eager mode
+INFO 12-02 09:04:26 [llm.py:388] Supported tasks: ['generate', 'transcription']
+[2026-12-02 09:04:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/364.mp4', total_frames=434, video_fps=1.0, time=0.692s
+[2026-12-02 09:04:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/363.mp4', total_frames=487, video_fps=1.0, time=0.695s
+[2026-12-02 09:04:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/362.mp4', total_frames=481, video_fps=1.0, time=0.705s
+[2026-12-02 09:04:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/365.mp4', total_frames=188, video_fps=1.0, time=0.230s
+  [2026-12-02T09:04:35+01:00] recorded 944/1027 (ok 940)
+[2026-12-02 09:04:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/366.mp4', total_frames=278, video_fps=1.0, time=0.390s
+[2026-12-02 09:04:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/367.mp4', total_frames=443, video_fps=1.0, time=0.626s
+[w0] 2026-12-02T09:05:05+01:00 wrote 4 (30.6 s)
+  [2026-12-02T09:05:05+01:00] recorded 948/1027 (ok 944)
+[2026-12-02 09:05:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/368.mp4', total_frames=204, video_fps=1.0, time=0.217s
+[2026-12-02 09:05:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/369.mp4', total_frames=701, video_fps=1.0, time=0.448s
+[w0] 2026-12-02T09:05:24+01:00 wrote 4 (19.5 s)
+[2026-12-02 09:05:25] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/370.mp4', total_frames=413, video_fps=1.0, time=0.154s
+  [2026-12-02T09:05:36+01:00] recorded 952/1027 (ok 948)
+[w0] 2026-12-02T09:05:37+01:00 wrote 4 (12.8 s)
+[2026-12-02 09:05:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/371.mp4', total_frames=587, video_fps=1.0, time=0.386s
+[w0] 2026-12-02T09:05:58+01:00 wrote 4 (21.0 s)
+[2026-12-02 09:05:59] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/372.mp4', total_frames=125, video_fps=1.0, time=0.092s
+  [2026-12-02T09:06:06+01:00] recorded 960/1027 (ok 956)
+[w0] 2026-12-02T09:06:10+01:00 wrote 4 (11.7 s)
+[2026-12-02 09:06:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/373.mp4', total_frames=433, video_fps=1.0, time=0.194s
+[w0] 2026-12-02T09:06:34+01:00 wrote 4 (24.3 s)
+  [2026-12-02T09:06:36+01:00] recorded 968/1027 (ok 964)
+[w0] 2026-12-02T09:06:59+01:00 wrote 4 (25.0 s)
+  [2026-12-02T09:07:06+01:00] recorded 972/1027 (ok 968)
+[w0] 2026-12-02T09:07:24+01:00 wrote 4 (25.0 s)
+[2026-12-02 09:07:25] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/374.mp4', total_frames=208, video_fps=1.0, time=0.121s
+  [2026-12-02T09:07:36+01:00] recorded 976/1027 (ok 972)
+[w0] 2026-12-02T09:07:51+01:00 wrote 4 (26.6 s)
+[2026-12-02 09:07:52] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/376.mp4', total_frames=217, video_fps=1.0, time=0.120s
+[2026-12-02 09:07:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/375.mp4', total_frames=653, video_fps=1.0, time=0.251s
+  [2026-12-02T09:08:06+01:00] recorded 980/1027 (ok 976)
+[w0] 2026-12-02T09:08:15+01:00 wrote 4 (23.8 s)
+[2026-12-02 09:08:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/377.mp4', total_frames=214, video_fps=1.0, time=0.128s
+  [2026-12-02T09:08:36+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:09:06+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:09:36+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:10:06+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:10:36+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:11:06+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:11:36+01:00] recorded 984/1027 (ok 980)
+[w0] 2026-12-02T09:12:06+01:00 wrote 4 (231.0 s)
+  [2026-12-02T09:12:06+01:00] recorded 988/1027 (ok 984)
+[2026-12-02 09:12:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/380.mp4', total_frames=59, video_fps=1.0, time=0.039s
+[2026-12-02 09:12:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/379.mp4', total_frames=93, video_fps=1.0, time=0.089s
+[2026-12-02 09:12:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/378.mp4', total_frames=216, video_fps=1.0, time=0.122s
+  [2026-12-02T09:12:36+01:00] recorded 988/1027 (ok 984)
+[w0] 2026-12-02T09:12:47+01:00 wrote 4 (41.6 s)
+[2026-12-02 09:12:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/381.mp4', total_frames=246, video_fps=1.0, time=0.176s
+[2026-12-02 09:12:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/383.mp4', total_frames=247, video_fps=1.0, time=0.256s
+[2026-12-02 09:12:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/382.mp4', total_frames=255, video_fps=1.0, time=0.269s
+[w0] 2026-12-02T09:13:00+01:00 wrote 4 (12.5 s)
+[2026-12-02 09:13:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/385.mp4', total_frames=360, video_fps=1.0, time=0.330s
+[2026-12-02 09:13:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/384.mp4', total_frames=464, video_fps=1.0, time=0.402s
+  [2026-12-02T09:13:06+01:00] recorded 996/1027 (ok 992)
+[w0] 2026-12-02T09:13:10+01:00 wrote 4 (10.0 s)
+[2026-12-02 09:13:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/387.mp4', total_frames=307, video_fps=1.0, time=0.163s
+[2026-12-02 09:13:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/386.mp4', total_frames=693, video_fps=1.0, time=0.398s
+[w0] 2026-12-02T09:13:26+01:00 wrote 4 (15.4 s)
+[2026-12-02 09:13:27] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/388.mp4', total_frames=520, video_fps=1.0, time=0.308s
+  [2026-12-02T09:13:36+01:00] recorded 1004/1027 (ok 1000)
+[w0] 2026-12-02T09:13:44+01:00 wrote 4 (18.0 s)
+[2026-12-02 09:13:45] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/389.mp4', total_frames=695, video_fps=1.0, time=0.318s
+[w0] 2026-12-02T09:14:04+01:00 wrote 4 (20.0 s)
+[2026-12-02 09:14:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/390.mp4', total_frames=410, video_fps=1.0, time=0.363s
+[2026-12-02 09:14:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/392.mp4', total_frames=395, video_fps=1.0, time=0.438s
+[2026-12-02 09:14:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/391.mp4', total_frames=499, video_fps=1.0, time=0.536s
+  [2026-12-02T09:14:06+01:00] recorded 1012/1027 (ok 1008)
+  [2026-12-02T09:14:36+01:00] recorded 1012/1027 (ok 1008)
+[w0] 2026-12-02T09:14:36+01:00 wrote 4 (32.8 s)
+[w0] 2026-12-02T09:15:05+01:00 wrote 4 (28.4 s)
+  [2026-12-02T09:15:06+01:00] recorded 1020/1027 (ok 1016)
+[w0] 2026-12-02T09:15:33+01:00 wrote 4 (27.9 s)
+  [2026-12-02T09:15:36+01:00] recorded 1024/1027 (ok 1020)
+[w0] 2026-12-02T09:15:48+01:00 wrote 3 (15.5 s)
+[w0] done
+[rank0]:[W1202 09:15:48.528051634 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+nanobind: leaked 2 instances!
+ - leaked instance 0x74c1af35d8d8 of type "xgrammar.xgrammar_bindings.CompiledGrammar"
+ - leaked instance 0x74c1af35fe88 of type "xgrammar.xgrammar_bindings.GrammarMatcher"
+nanobind: leaked 6 types!
+ - leaked type "xgrammar.xgrammar_bindings.CompiledGrammar"
+ - leaked type "xgrammar.xgrammar_bindings.TokenizerInfo"
+ - leaked type "xgrammar.xgrammar_bindings.Grammar"
+ - leaked type "xgrammar.xgrammar_bindings.GrammarMatcher"
+ - leaked type "xgrammar.xgrammar_bindings.BatchGrammarMatcher"
+ - leaked type "xgrammar.xgrammar_bindings.GrammarCompiler"
+nanobind: leaked 51 functions!
+ - leaked function "_debug_print_internal_state"
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "dump_metadata"
+ - leaked function "compile_json_schema"
+ - leaked function ""
+ - leaked function ""
+ - leaked function "accept_string"
+ - leaked function ""
+ - leaked function "deserialize_json"
+ - leaked function "accept_token"
+ - leaked function ""
+ - leaked function "is_terminated"
+ - leaked function "to_string"
+ - leaked function "compile_regex"
+ - leaked function "_detect_metadata_from_hf"
+ - leaked function "rollback"
+ - leaked function "reset"
+ - leaked function "get_cache_size_bytes"
+ - leaked function "batch_accept_token"
+ - leaked function "compile_builtin_json_grammar"
+ - leaked function "compile_structural_tag"
+ - leaked function "find_jump_forward_string"
+ - leaked function "__init__"
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "union"
+ - leaked function ""
+ - leaked function "deserialize_json"
+ - leaked function "__init__"
+ - leaked function "batch_fill_next_token_bitmask"
+ - leaked function ""
+ - leaked function "from_json_schema"
+ - leaked function "deserialize_json"
+ - leaked function ""
+ - leaked function "from_regex"
+ - leaked function ""
+ - leaked function "from_ebnf"
+ - leaked function "from_structural_tag"
+ - leaked function ""
+ - leaked function "batch_accept_string"
+ - leaked function "concat"
+ - leaked function ""
+ - leaked function "from_vocab_and_metadata"
+ - leaked function "compile_grammar"
+ - leaked function "serialize_json"
+ - leaked function "builtin_json_grammar"
+ - leaked function "fill_next_token_bitmask"
+ - leaked function "serialize_json"
+ - leaked function "clear_cache"
+ - leaked function "serialize_json"
+nanobind: this is likely caused by a reference counting issue in the binding code.
+  [2026-12-02T09:16:06+01:00] recorded 1027/1027 (ok 1023)
+EvaOmni evaluation: qwen3omni_av_greedy-json_full_lp
+E0 reference: greedy, all 1027, --constrained json, max_tokens 8192, --answer-logprobs; also field order A (paper)
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-02T09:16:07+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 1022, unparsable 1, failed/missing 4)
+  Level 1      36.2 (+7.6)   10.6 (+5.5)    3.1 (+2.5)    436
+  Level 2      23.7 (+1.3)    5.8 (+2.4)    1.0 (+0.6)    438
+  Level 3      24.8 (+2.6)    9.2 (+6.8)    0.6 (+0.5)    153
+  Overall      29.2 (+4.0)    8.3 (+4.3)    1.8 (+1.4)   1027
+
+PERMISSIVE   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      36.2 (+7.6)   10.6 (+5.5)    3.1 (+2.5)    436
+  Level 2      23.7 (+1.3)    5.8 (+2.4)    1.0 (+0.6)    438
+  Level 3      24.8 (+2.6)    9.2 (+6.8)    0.6 (+0.5)    153
+  Overall      29.2 (+4.0)    8.3 (+4.3)    1.8 (+1.4)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      36.2 (+7.6)   10.6 (+5.5)    3.1 (+2.5)    436
+  Level 2      23.7 (+1.3)    5.8 (+2.4)    1.0 (+0.6)    438
+  Level 3      24.8 (+2.6)    9.2 (+6.8)    0.6 (+0.5)    153
+  Overall      29.2 (+4.0)    8.3 (+4.3)    1.8 (+1.4)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      36.2 (+7.6)   10.6 (+5.5)    3.1 (+2.5)    436
+  Level 2      23.7 (+1.3)    5.8 (+2.4)    1.0 (+0.6)    438
+  Level 3      24.8 (+2.6)    9.2 (+6.8)    0.6 (+0.5)    153
+  Overall      29.2 (+4.0)    8.3 (+4.3)    1.8 (+1.4)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1       14.0      9.3     21.1     12.4      2.8     33.5      2.8     61.0
+  strict           Level 2        6.1      5.3      8.0      5.7      0.2     23.5      1.1     75.1
+  strict           Level 3        4.9      4.3      2.0      1.3      0.0     24.8      0.0     75.2
+  strict           Overall        9.3      6.8     12.7      7.9      1.3     27.9      1.7     69.1
+  permissive       Level 1       14.0      9.3     21.1     12.4      2.8     33.5      2.8     61.0
+  permissive       Level 2        6.1      5.3      8.0      5.7      0.2     23.5      1.1     75.1
+  permissive       Level 3        4.9      4.3      2.0      1.3      0.0     24.8      0.0     75.2
+  permissive       Overall        9.3      6.8     12.7      7.9      1.3     27.9      1.7     69.1
+  diag_no_brackets Level 1       14.0      9.3     21.1     12.4      2.8     33.5      2.8     61.0
+  diag_no_brackets Level 2        6.1      5.3      8.0      5.7      0.2     23.5      1.1     75.1
+  diag_no_brackets Level 3        4.9      4.3      2.0      1.3      0.0     24.8      0.0     75.2
+  diag_no_brackets Overall        9.3      6.8     12.7      7.9      1.3     27.9      1.7     69.1
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)
+  generation       n  p(ans)  median   p(GT)  margin    tau   mass  acc@pos   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9
+  Level 1        435   0.748   0.804   0.345   0.599   2.15  1.000     36.3   37.0 (422) / 39.1 (353) / 43.1 (262) / 47.8 (159)
+  Level 2        435   0.730   0.773   0.245   0.568   1.82  1.000     23.9   24.1 (427) / 25.9 (355) / 29.2 (257) / 39.8 (128)
+  Level 3        153   0.818   0.892   0.255   0.693   2.55  1.000     24.8   25.0 (152) / 26.4 (140) / 25.7 (113) / 32.4 (74)
+  Overall       1023   0.751   0.807   0.289   0.600   2.07  1.000     29.3   29.7 (1001) / 31.5 (848) / 34.3 (632) / 41.8 (361)
+  answer position not found: 0; questions with a letter outside the top-20: 0
+
+INTERVALS (descriptive; parser diag_no_brackets; custom/intervals.py). twins = IoU(pred audio, pred visual) >= 0.8; GT same = IoU(GT audio, GT visual) >= 0.8; GT separate = IoU <= 0.2; loop = >= 10 intervals or cut by max_tokens.
+  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.
+                   n loops  eval identical  twins GT same  excess GT sep twins|sep  IoU p IoU GT
+  Level 1        436     2   433      56.6   56.8    54.5    +2.3     48      54.2   0.64   0.72
+  Level 2        438    18   413      78.7   78.7    33.4   +45.3    146      78.1   0.84   0.49
+  Level 3        153    62    90      83.3   83.3    11.1   +72.2     56      87.5   0.89   0.24
+  Overall       1027    82   936      68.9   69.0    41.0   +28.0    250      75.6   0.75   0.57
+  Overall, loops included when their lists are readable (n 1018): twins 68.3, GT same 39.1, excess +29.2
+  Overall, evaluable questions only, diag_no_brackets parser (NOT the IoU_a / IoU_v above, which are over all questions): mean IoU x 100 pred_a-GT_a 9.2, pred_a-GT_v 8.9, pred_v-GT_v 6.9, pred_v-GT_a 6.3
+    pred: overlap 0.83, log2 len ratio a/v +0.07, video claimed a/v 0.009 / 0.008; GT: overlap 0.82, log2 len ratio a/v -0.45
+    twins with separate GT (n 189): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) -0.006 (also depends on the GT lengths), mean of share of P inside GT_a - inside GT_v -0.062 (location only); P = union of the audio and visual prediction; P overlaps only GT_a 15, only GT_v 27, both 5, neither 142 questions
+    n intervals per question, pred a / pred v / GT a / GT v: {"0": 2, "1": 904, "2": 10, "3": 9, "4-9": 18, "10+": 80} / {"0": 2, "1": 886, "2": 21, "3": 11, "4-9": 21, "10+": 82} / {"1": 901, "2": 57, "3": 48, "4-9": 21} / {"1": 930, "2": 58, "3": 27, "4-9": 12}
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 1023, "correct": 300}, "no_output": {"n": 4, "correct": 0}}
+  stop causes: {"natural_stop": 1023, "no_output": 4}
+  format, questions with: {"fully_well_formed": 975, "has_beyond_video_end": 43, "no_output_or_infer_error": 4, "empty_visual_evidence_list": 2, "empty_audio_evidence_list": 2, "has_zero_length": 1}
+  format, timestamps: {"strict_ok": 18051, "beyond_video_end": 2996, "zero_length": 2}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 99, "B": 77, "C": 126, "D": 131, "E": 144, "F": 133, "G": 162, "H": 150, "none": 5}
+    permissive               {"A": 99, "B": 77, "C": 126, "D": 131, "E": 144, "F": 133, "G": 163, "H": 150, "none": 4}
+    permissive_no_free_text  {"A": 99, "B": 77, "C": 126, "D": 131, "E": 144, "F": 133, "G": 163, "H": 150, "none": 4}
+    diag_no_brackets         {"A": 99, "B": 77, "C": 126, "D": 131, "E": 144, "F": 133, "G": 163, "H": 150, "none": 4}
+
+Wrote /nfs/data_lambda/enegrini/EvaOmni/custom/output/qwen3omni_av_greedy-json_full_lp/evaluation/ and updated /nfs/data_lambda/enegrini/EvaOmni/custom/output/RUNS.md
+RUN OK: 1023/1027 answered, {'prompt_too_long': 4}
+run qwen3omni_av_greedy-json_full_lp done (exit 0) Wed Dec  2 09:16:10 CET 2026
+done Wed Dec  2 09:16:10 CET 2026

@@ -3,7 +3,7 @@ Test of the modality ablation input 'v' (missing inputs omitted, repository prom
 
 Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
 Subset   : check10-l1 (n=10)   decoding: greedy   input: v   seed: 1234
-Scored   : 2026-11-17T16:49:17+01:00
+Scored   : 2026-12-01T16:02:22+01:00
 Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
 INPUT    : v only (video frames, no audio). The PAPER rows are Table 2 (video+audio input),
            shown for reference only, no differences printed.
@@ -13,7 +13,7 @@ Values in %. Failed or missing answers count 0.
 
 WARNING: 10 questions, not the full benchmark; the paper's numbers are on all 1027 questions.
 
-                      Acc.          C.G.          B.G.      n   Acc. 95% CI
+                      Acc.          C.G.          B.G.      n
 PAPER
   Level 1             28.6           5.1           0.6
   Level 2             22.4           3.4           0.4
@@ -21,20 +21,29 @@ PAPER
   Overall             25.2           4.0           0.4
 
 STRICT   (parsed 2, unparsable 8, failed/missing 0)
-  Level 1             10.0           0.0           0.0     10   [1.8, 40.4]
-  Overall             10.0           0.0           0.0     10   [1.8, 40.4]
+  Level 1             10.0           0.0           0.0     10
+  Overall             10.0           0.0           0.0     10
 
 PERMISSIVE   (parsed 10, unparsable 0, failed/missing 0)
-  Level 1             30.0           0.0           0.0     10   [10.8, 60.3]
-  Overall             30.0           0.0           0.0     10   [10.8, 60.3]
+  Level 1             30.0           0.0           0.0     10
+  Overall             30.0           0.0           0.0     10
 
 PERMISSIVE, NO FREE TEXT   (parsed 10, unparsable 0, failed/missing 0)
-  Level 1             30.0           0.0           0.0     10   [10.8, 60.3]
-  Overall             30.0           0.0           0.0     10   [10.8, 60.3]
+  Level 1             30.0           0.0           0.0     10
+  Overall             30.0           0.0           0.0     10
 
 DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 10, unparsable 0, failed/missing 0)
-  Level 1             30.0           5.0           0.0     10   [10.8, 60.3]
-  Overall             30.0           5.0           0.0     10   [10.8, 60.3]
+  Level 1             30.0           5.0           0.0     10
+  Overall             30.0           5.0           0.0     10
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1        0.0      0.0      0.0      0.0      0.0     10.0      0.0     90.0
+  strict           Overall        0.0      0.0      0.0      0.0      0.0     10.0      0.0     90.0
+  permissive       Level 1        0.0      0.0      0.0      0.0      0.0     30.0      0.0     70.0
+  permissive       Overall        0.0      0.0      0.0      0.0      0.0     30.0      0.0     70.0
+  diag_no_brackets Level 1        0.0      1.2      0.0      0.0      0.0     30.0      0.0     70.0
+  diag_no_brackets Overall        0.0      1.2      0.0      0.0      0.0     30.0      0.0     70.0
 
 GROUNDING OF THE GIVEN MODALITY (visual) ALONE
   cov-grounded = mean(correct x coverage), IoU-grounded = mean(correct x IoU) on this modality;
