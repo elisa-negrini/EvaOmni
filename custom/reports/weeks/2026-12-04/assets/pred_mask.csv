@@ -1,0 +1,6 @@
+condition,Acc. (%),p(answer),answer changed (%),B.G. (%)
+No mask (reference),30.4,0.74,–,1.32
+"Predicted intervals masked, silence + black frames",27.6,0.66,15.9,1.01
+"Placebo, silence + black frames (mean of 2 draws)",29.6,0.73,5.9,1.41
+"Predicted intervals masked, noise + noise frames",27.6,0.66,15.9,0.68
+"Placebo, noise + noise frames (mean of 2 draws)",29.8,0.73,5.9,1.48

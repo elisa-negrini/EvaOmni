@@ -38,6 +38,14 @@ segments of the same lengths) are replaced by black or Gaussian noise on a copy 
 the frame tensor, widened to whole frame pairs. Audio, prompt, number of frames and
 the other frames are as in av. Not combinable with --audio-mask (for now).
 
+Predicted-evidence masking (--pred-mask evidence / random, av only; custom/pred_mask.py):
+for each question, the audio on the audio intervals and the frames on the visual
+intervals that a REFERENCE run predicted (--pred-mask-from, default the
+--forced-answer-from run) are replaced in the same request (silence + black or noise +
+noise), each stream only on its own intervals; random = placebo, the same segments moved
+by one random shift common to both streams (--pred-mask-seed). Not combinable with
+--audio-mask / --video-mask.
+
 Field order (--field-order, NOT part of the replication): the JSON block of the prompt
 (and the schema with --constrained json) in another field order, e.g. v-a-ans = evidence
 first, answer last; every other character of the prompt unchanged. Default ans-v-a = paper.
@@ -88,6 +96,7 @@ from pathlib import Path
 
 import answer_probs
 import audio_mask
+import pred_mask
 import video_mask
 from runinfo import (OUTPUT_FILE, append_record, format_section, latest_by_qa, load_outputs, parse_records,
                      read_run_meta)
@@ -319,7 +328,18 @@ def forced_reference_bytes(args) -> bytes | None:
     return (OUTPUT_ROOT / args.forced_answer_from / OUTPUT_FILE).read_bytes()
 
 
-def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None) -> dict:
+def pred_reference_bytes(args) -> bytes | None:
+    """The predicted intervals for --pred-mask: the frozen copy when resuming a run that
+    has one, else extracted now from the reference run's evaluation/results.json."""
+    if args.pred_mask == "none":
+        return None
+    if args.resume and (OUTPUT_ROOT / args.resume / pred_mask.REF_COPY).is_file():
+        return (OUTPUT_ROOT / args.resume / pred_mask.REF_COPY).read_bytes()
+    return pred_mask.reference_bytes(OUTPUT_ROOT / args.pred_mask_from)
+
+
+def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
+                   pred_bytes: bytes | None = None) -> dict:
     """Everything that defines the experiment. Must be identical to resume."""
     key = mode_prompt_key(args.input_mode)
     template = run_prompt_template(args)
@@ -398,6 +418,9 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None) -> dic
         settings["audio_mask"] = audio_mask.settings_entry(args.audio_mask, args.mask_fill, args.mask_pad)
     if args.video_mask != "none":
         settings["video_mask"] = video_mask.settings_entry(args.video_mask, args.video_fill, args.video_mask_pad)
+    if args.pred_mask != "none":
+        settings["pred_mask"] = pred_mask.settings_entry(args.pred_mask, args.pred_mask_fill, args.pred_mask_pad,
+                                                         args.pred_mask_seed, args.pred_mask_from, pred_bytes)
     # Always on since 2026-12-01 (custom/NOTE.md, "Deterministic runs"): identical settings
     # give bit-identical answers across processes and GPUs. As in Cut-To-The-Chase.
     settings["determinism"] = {
@@ -532,7 +555,17 @@ def parent(args) -> None:
         if not_ok:
             print(f"Note: the reference failed {len(not_ok)} question(s) of this subset {not_ok[:10]}: "
                   "no forced readout for them", flush=True)
-    settings = build_settings(args, records, qa_ids, ref_bytes)
+    pred_bytes = pred_reference_bytes(args)
+    if pred_bytes is not None:
+        pref = json.loads(pred_bytes)
+        missing = [q for q in qa_ids if str(q) not in pref]
+        if missing:
+            raise SystemExit(f"--pred-mask-from {args.pred_mask_from}: results.json has no question "
+                             f"{missing[:10]} ({len(missing)} of this subset): is it scored?")
+        none = [q for q in qa_ids if not pref[str(q)]["audio"] and not pref[str(q)]["visual"]]
+        print(f"Note: {len(none)} question(s) of this subset have no predicted interval in "
+              f"{args.pred_mask_from}: left unmasked (no_pred_intervals)", flush=True)
+    settings = build_settings(args, records, qa_ids, ref_bytes, pred_bytes)
     gpus = [int(x) for x in args.gpus.split(",") if x.strip()]
 
     if args.resume:
@@ -563,6 +596,8 @@ def parent(args) -> None:
         write_info_header(run_dir, run, settings)
     if ref_bytes is not None and not (run_dir / FORCED_REF_COPY).is_file():
         (run_dir / FORCED_REF_COPY).write_bytes(ref_bytes)
+    if pred_bytes is not None and not (run_dir / pred_mask.REF_COPY).is_file():
+        (run_dir / pred_mask.REF_COPY).write_bytes(pred_bytes)
     print(f"Run dir: {run_dir}", flush=True)
 
     done = load_outputs(run_dir)
@@ -629,6 +664,10 @@ def _forward_args(args) -> list[str]:
            "--audio-mask", args.audio_mask, "--mask-fill", args.mask_fill, "--mask-pad", str(args.mask_pad),
            "--video-mask", args.video_mask, "--video-fill", args.video_fill,
            "--video-mask-pad", str(args.video_mask_pad)]
+    if args.pred_mask != "none":
+        out += ["--pred-mask", args.pred_mask, "--pred-mask-from", args.pred_mask_from,
+                "--pred-mask-fill", args.pred_mask_fill, "--pred-mask-pad", str(args.pred_mask_pad),
+                "--pred-mask-seed", str(args.pred_mask_seed)]
     if args.stats_only:
         out.append("--stats-only")
     if args.answer_logprobs:
@@ -726,6 +765,8 @@ def worker(args) -> None:
 
     ref_outputs = (latest_by_qa(parse_records((run_dir / FORCED_REF_COPY).read_text(encoding="utf-8")))
                    if args.forced_answer_from else None)
+    pred_ref = (json.loads((run_dir / pred_mask.REF_COPY).read_bytes())
+                if args.pred_mask != "none" else None)
 
     def lp_floats(position) -> dict[int, float]:
         """One position of vLLM's logprobs ({token_id: Logprob}) as {token_id: float}."""
@@ -754,8 +795,8 @@ def worker(args) -> None:
             meta.update({"audio_seconds": round(len(audios[0]) / 16000, 2) if audios else 0.0,
                          "audio_peak": float(abs(audios[0]).max()) if audios and len(audios[0]) else 0.0})
         times = None
-        if args.video_mask != "none":
-            # real timestamp of each frame, for video_mask (not stored: one per frame)
+        if args.video_mask != "none" or args.pred_mask != "none":
+            # real timestamp of each frame, for video_mask / pred_mask (not stored: one per frame)
             times = video_mask.frame_times(path, FPS)
         meta["preprocess_s"] = round(time.time() - t, 2)
         return audios, videos, meta, times
@@ -955,6 +996,12 @@ def worker(args) -> None:
                 masked, info = video_mask.mask_for_question(rec, videos[0], times, args.video_mask,
                                                             args.video_fill, args.video_mask_pad)
                 q_videos, q_meta = [masked], {**meta, "video_mask": info}
+            if args.pred_mask != "none":
+                # per-question copies; `audios` / `videos` are shared by all questions of this video
+                m_wav, m_frames, info = pred_mask.mask_for_question(
+                    rec, pred_ref.get(str(rec["qa_id"])), audios[0], videos[0], times, args.pred_mask,
+                    args.pred_mask_fill, args.pred_mask_pad, args.pred_mask_seed)
+                q_audios, q_videos, q_meta = [m_wav], [m_frames], {**meta, "pred_mask": info}
             inputs, sparams, _ = build_request(rec, q_audios, q_videos)
             forced = build_forced(rec, inputs) if args.forced_answer_from else None
             batch.append((rec, inputs, sparams, q_meta, forced))
@@ -997,6 +1044,18 @@ def main():
     ap.add_argument("--video-fill", default="black", choices=list(video_mask.FILLS))
     ap.add_argument("--video-mask-pad", type=float, default=1.0,
                     help="seconds added on each side of the visual evidence")
+    ap.add_argument("--pred-mask", default="none", choices=["none", *pred_mask.TARGETS],
+                    help="av only: mask the audio on the audio intervals and the frames on the visual "
+                         "intervals predicted by --pred-mask-from (evidence), or the same segments moved by "
+                         "one random shift common to both streams (random, placebo); see custom/pred_mask.py")
+    ap.add_argument("--pred-mask-from", metavar="RUN", default=None,
+                    help="run whose predicted intervals are masked (its evaluation/results.json); "
+                         "default: the --forced-answer-from run")
+    ap.add_argument("--pred-mask-fill", default="silence-black", choices=list(pred_mask.FILLS))
+    ap.add_argument("--pred-mask-pad", type=float, default=1.0,
+                    help="seconds added on each side of the predicted intervals")
+    ap.add_argument("--pred-mask-seed", type=int, default=1,
+                    help="placebo draw k (random only): positions seeded by (qa_id, k)")
     ap.add_argument("--answer-logprobs", action="store_true",
                     help="store the log-probabilities of the option letters where the model writes its "
                          "answer letter (top-20 logprobs; does not change what is generated); "
@@ -1048,6 +1107,17 @@ def main():
         ap.error("--video-mask is only available with --input-mode av")
     if args.video_mask != "none" and args.audio_mask != "none":
         ap.error("--video-mask and --audio-mask together are not supported (yet)")
+    if args.pred_mask != "none":
+        if args.input_mode != "av":
+            ap.error("--pred-mask is only available with --input-mode av")
+        if args.audio_mask != "none" or args.video_mask != "none":
+            ap.error("--pred-mask is not combinable with --audio-mask / --video-mask")
+        args.pred_mask_from = args.pred_mask_from or args.forced_answer_from
+        if not args.pred_mask_from:
+            ap.error("--pred-mask needs --pred-mask-from RUN (or --forced-answer-from RUN)")
+        if args._worker is None and not (args.resume and (OUTPUT_ROOT / args.resume / pred_mask.REF_COPY).is_file()) \
+                and not (OUTPUT_ROOT / args.pred_mask_from / "evaluation" / "results.json").is_file():
+            ap.error(f"--pred-mask-from: no evaluation/results.json in {OUTPUT_ROOT / args.pred_mask_from}")
     if args.forced_answer_from:
         args.answer_logprobs = True
         ref = OUTPUT_ROOT / args.forced_answer_from

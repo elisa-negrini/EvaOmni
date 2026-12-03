@@ -1,0 +1,96 @@
+EvaOmni evaluation: qwen3omni_av-pmaskrand-noise-noise_greedy_full_k1
+Placebo for predicted-interval masking (draw k=1): qwen3omni_av_greedy_full_lp's predicted audio/visual segments moved by one common random shift, outside predictions and GT, fill noise-noise, full; forced readout of qwen3omni_av_greedy_full_lp's answer
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-03T03:20:32+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 634, unparsable 389, failed/missing 4)
+  Level 1      25.2 (-3.4)    7.6 (+2.5)    2.1 (+1.5)    436
+  Level 2      17.1 (-5.3)    4.0 (+0.6)    0.7 (+0.3)    438
+  Level 3      4.6 (-17.6)    0.1 (-2.3)    0.0 (-0.1)    153
+  Overall      18.7 (-6.5)    4.9 (+0.9)    1.2 (+0.8)   1027
+
+PERMISSIVE   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      34.9 (+6.3)    7.6 (+2.5)    2.1 (+1.5)    436
+  Level 2      23.7 (+1.3)    4.0 (+0.6)    0.7 (+0.3)    438
+  Level 3      23.5 (+1.3)    0.1 (-2.3)    0.0 (-0.1)    153
+  Overall      28.4 (+3.2)    4.9 (+0.9)    1.2 (+0.8)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      34.9 (+6.3)    7.6 (+2.5)    2.1 (+1.5)    436
+  Level 2      23.7 (+1.3)    4.0 (+0.6)    0.7 (+0.3)    438
+  Level 3      23.5 (+1.3)    0.1 (-2.3)    0.0 (-0.1)    153
+  Overall      28.4 (+3.2)    4.9 (+0.9)    1.2 (+0.8)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      34.9 (+6.3)    9.1 (+4.0)    2.6 (+2.0)    436
+  Level 2      23.7 (+1.3)    5.0 (+1.6)    1.0 (+0.6)    438
+  Level 3      23.5 (+1.3)    1.6 (-0.8)    0.2 (+0.1)    153
+  Overall      28.4 (+3.2)    6.2 (+2.2)    1.5 (+1.1)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1       10.5      6.9     16.3     10.6      1.8     23.4      2.1     72.7
+  strict           Level 2        5.2      4.4      7.1      4.8      0.5     16.7      1.4     81.5
+  strict           Level 3        0.7      0.3      0.7      0.0      0.0      4.6      0.0     95.4
+  strict           Overall        6.8      4.8     10.0      6.5      1.0     17.7      1.5     79.8
+  permissive       Level 1       10.5      6.9     16.3     10.6      1.8     33.0      2.1     63.1
+  permissive       Level 2        5.2      4.4      7.1      4.8      0.5     23.3      1.4     74.9
+  permissive       Level 3        0.7      0.3      0.7      0.0      0.0     23.5      0.0     76.5
+  permissive       Overall        6.8      4.8     10.0      6.5      1.0     27.5      1.5     70.1
+  diag_no_brackets Level 1       12.7      8.6     19.3     12.8      2.1     32.8      2.8     62.4
+  diag_no_brackets Level 2        6.8      5.1      9.6      5.9      0.5     23.3      1.4     74.9
+  diag_no_brackets Level 3        1.2      1.1      0.7      0.0      0.0     23.5      0.0     76.5
+  diag_no_brackets Overall        8.5      6.0     12.4      8.0      1.1     27.4      1.8     69.8
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)
+  generation       n  p(ans)  median   p(GT)  margin    tau   mass  acc@pos   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9
+  Level 1        435   0.753   0.814   0.347   0.608   2.17  1.000     34.9   36.1 (418) / 38.6 (360) / 42.8 (271) / 49.7 (163)
+  Level 2        435   0.730   0.782   0.248   0.568   1.83  1.000     23.9   23.9 (426) / 26.3 (346) / 30.5 (256) / 41.8 (134)
+  Level 3        153   0.819   0.892   0.251   0.692   2.58  1.000     23.5   23.7 (152) / 25.7 (136) / 25.9 (116) / 32.0 (75)
+  Overall       1023   0.753   0.815   0.291   0.604   2.09  1.000     28.5   29.0 (996) / 31.5 (842) / 34.8 (643) / 43.3 (372)
+  answer position not found: 0; questions with a letter outside the top-20: 0
+  forced readout (reference run's text before its answer letter, on this run's input):
+    n 1023, found 1023, prefix tokens mismatching 0, mean p(reference answer) 0.747, argmax = reference answer 94.8%
+    vs the reference's own p (n 1023, prefix tokens matching): mean delta logit +0.0209, mean |delta logit| 0.2578, mean |delta p| 0.0364, max |delta p| 0.5307   (delta logit = logit p_reference - logit p_this_run; > 0 = less support here)
+
+INTERVALS (descriptive; parser diag_no_brackets; custom/intervals.py). twins = IoU(pred audio, pred visual) >= 0.8; GT same = IoU(GT audio, GT visual) >= 0.8; GT separate = IoU <= 0.2; loop = >= 10 intervals or cut by max_tokens.
+  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.
+                   n loops  eval identical  twins GT same  excess GT sep twins|sep  IoU p IoU GT
+  Level 1        436     3   431      56.1   56.4    54.3    +2.1     48      56.2   0.64   0.72
+  Level 2        438    36   390      78.2   79.2    34.1   +45.1    131      76.3   0.84   0.50
+  Level 3        153    78    73      78.1   80.8    13.7   +67.1     42      78.6   0.88   0.27
+  Overall       1027   117   894      67.6   68.3    42.2   +26.2    221      72.4   0.75   0.59
+  Overall, loops included when their lists are readable (n 894): twins 68.3, GT same 42.2, excess +26.2
+  Overall, evaluable questions only, diag_no_brackets parser (NOT the IoU_a / IoU_v above, which are over all questions): mean IoU x 100 pred_a-GT_a 9.6, pred_a-GT_v 9.0, pred_v-GT_v 6.9, pred_v-GT_a 6.4
+    pred: overlap 0.82, log2 len ratio a/v +0.09, video claimed a/v 0.008 / 0.008; GT: overlap 0.83, log2 len ratio a/v -0.45
+    twins with separate GT (n 160): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) +0.003 (also depends on the GT lengths), mean of share of P inside GT_a - inside GT_v -0.074 (location only); P = union of the audio and visual prediction; P overlaps only GT_a 10, only GT_v 24, both 8, neither 118 questions
+    n intervals per question, pred a / pred v / GT a / GT v: {"0": 2, "1": 868, "2": 9, "3": 10, "4-9": 18, "unknown": 116} / {"0": 3, "1": 844, "2": 28, "3": 10, "4-9": 21, "10+": 1, "unknown": 116} / {"1": 901, "2": 57, "3": 48, "4-9": 21} / {"1": 930, "2": 58, "3": 27, "4-9": 12}
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 907, "correct": 261}, "no_output": {"n": 4, "correct": 0}, "truncated_json": {"n": 116, "correct": 31}}
+  stop causes: {"natural_stop": 907, "max_tokens_reached": 116, "no_output": 4}
+  format, questions with: {"fully_well_formed": 631, "has_missing_brackets": 271, "generation_cut_max_tokens_reached": 116, "json_truncated": 116, "has_zero_length": 7, "no_output_or_infer_error": 4, "empty_visual_evidence_list": 3, "has_beyond_video_end": 2, "empty_audio_evidence_list": 2, "has_single_point": 1}
+  format, timestamps: {"strict_ok": 1367, "missing_brackets": 681, "zero_length": 15, "single_point": 11, "beyond_video_end": 4}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 62, "B": 50, "C": 75, "D": 80, "E": 107, "F": 80, "G": 102, "H": 78, "none": 393}
+    permissive               {"A": 110, "B": 74, "C": 128, "D": 125, "E": 149, "F": 128, "G": 163, "H": 146, "none": 4}
+    permissive_no_free_text  {"A": 110, "B": 74, "C": 128, "D": 125, "E": 149, "F": 128, "G": 163, "H": 146, "none": 4}
+    diag_no_brackets         {"A": 110, "B": 74, "C": 128, "D": 125, "E": 149, "F": 128, "G": 163, "H": 146, "none": 4}

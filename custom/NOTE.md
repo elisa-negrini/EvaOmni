@@ -835,3 +835,41 @@ GT same (IoU >= 0.8) 39.0%, separate (<= 0.2) 28.5%; Level 1 54.4% / 11.0%, Leve
   `qwen3omni_av_greedy-json_full_order-{ans-a-v,v-a-ans,a-v-ans}_lp` (JSON, 8192).
   A first ref-json run launched with 2048 was cancelled at 136/1027 (11 cut) and its
   folder deleted. Full runs take ~2.5-4.5 h each with the deterministic settings.
+
+## Masking the predicted intervals, audio + video together (2026-12-02)
+
+E2 of the reliance plan (first cell: joint masking). `--pred-mask evidence / random`,
+`custom/pred_mask.py`, `custom/slurm/pmask.sbatch`. Not combinable with `--audio-mask` /
+`--video-mask`.
+
+- Reference: `qwen3omni_av_greedy_full_lp`. Its predicted intervals are read from its
+  `evaluation/results.json`, parser `diag_no_brackets` (733 timestamps of that run have
+  no brackets: strict/permissive would see empty lists), and frozen in the run folder as
+  `pred_mask_reference.json` (sha256 in [settings]). Coverage: 912 questions with both
+  lists, 7 with one, 108 with none (100 loops cut by max_tokens, 4 failed, 4 empty).
+  Questions with no interval: no mask, `no_pred_intervals: true` (exclude them, like
+  `control_infeasible`). The readout is `--forced-answer-from` the same run:
+  p(reference answer | masked input).
+- evidence: in ONE request, audio replaced on pred_a +/- 1 s, frames on pred_v +/- 1 s
+  (widened to whole pairs, as the GT video masking). Each stream only on its own
+  intervals: under a masked visual interval the audio plays, unless pred_a covers it.
+- random (placebo): per stream the same segments (number, lengths), moved by ONE shift of
+  whole frame pairs common to audio and video, so the audio-video layout of the
+  prediction is kept (twins stay twins, a 30 s gap stays 30 s). Valid shift = everything
+  inside the video and outside pred_a U pred_v U GT_a U GT_v (+/- pad); uniform among the
+  valid ones, seed (qa_id, k) with `--pred-mask-seed k`. None valid: independent
+  placement per stream (`placebo_fallback`); nothing fits: no mask (`control_infeasible`).
+  On the reference: 919 questions masked; placebo fallback 2, infeasible 1.
+- Fills: `silence-black` (zeros + black frames) or `noise-noise` (Gaussian noise with the
+  track's RMS + Gaussian frames with the video's per-channel mean/std); the generators of
+  audio_mask / video_mask, noise seeded by qa_id (same noise for evidence and placebo).
+- Recorded per question in `input.pred_mask`: reference intervals, segments (audio s,
+  frames + s), masked seconds / frames, placebo shift, fallback flags, sha256 of the
+  masked waveform and frames.
+- Self-test `custom/selftest_pred_mask.py` (CPU, ~3 min): all pass, incl. evidence and
+  placebo on all 1027 questions of the reference (placebo lengths = evidence lengths).
+- Planned runs (max_num_seqs 8): check50 test (ev + rand k=1, silence-black); then per
+  fill `pmaskev` + `pmaskrand_k1` + `pmaskrand_k2` on full (silence-black first, then
+  noise-noise): 6 full runs. K = 2 for now, to see how much the placebo draw matters
+  before adding more. No unmasked run (p on the intact input is in the reference, and
+  the forced readout reproduces it exactly: E0 GPU test).
