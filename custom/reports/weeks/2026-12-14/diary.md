@@ -71,3 +71,26 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
   - Random masks (placebo) are almost never hit, so the effect is not an artefact of the measure.
 - Takeaway: the predicted intervals do not take the mask into account. The model does not choose only among the intact segments.
 - Highlights: section 3 "Does the model avoid the masked part when it predicts the intervals?" (`assets/pred_in_mask.csv`, written by the script).
+
+### 2026-12-07 · 🐛 Fix — E4 runs requeued after the coruscant reboot
+- E4 = the runs queued on 2026-12-04 (previous diary, `2026-12-04/diary.md`, E4 entries). Friday 2026-12-04 16:28 coruscant was rebooted (driver fixed: kernel module and libraries both 595.112.07, 4 GPUs free). The reboot killed both gate jobs (signal 15, state FAILED, not requeued), so Slurm cancelled all 22 dependent runs.
+- Since then Slurm keeps the node **down** ("Node unexpectedly rebooted"): an admin has to resume it (`scontrol update NodeName=coruscant State=RESUME`). No job can start until then.
+- Requeued, same two lanes and runs (still at most 2 GPUs):
+  - Lane A: gate 101041, then 101042-101051 (v / a / t free and json, then askv).
+  - Lane B: gate 101052, then 101053-101064 (whole masking, then aska).
+- The gate's determinism check now really matters: the user-space driver changed from 595.91.07 (all runs until 2026-12-03) to 595.112.07. If the reruns are not bit-identical, the gate fails and the full runs are cancelled.
+- The no-root workaround (595.91.07 libraries for our jobs only) was not used: the downloaded installer and `nvidia_compat.sh` are deleted.
+
+### 2026-12-07 · 📊 Result — E4 gates passed, full runs started
+- Node resumed; gates started 12:25. Both PASS:
+  - Determinism with the new driver 595.112.07: the reruns of `qwen3omni_av_greedy_check50_mns4` and `qwen3omni_av-maskall_greedy_check50_lp` are bit-identical to the originals (595.91.07). So E4 runs are comparable with all earlier deterministic runs.
+  - check50 tests answer 50/50 with readable output: json for a / v / t, free a / v, whole audio / video masked with noise and the dropped field (free and json).
+  - a / v free with max_num_seqs 1 = 8 (bit-identical).
+- Full runs started 12:57 (lane A, `v-json`) and 13:17 (lane B, `amaskall-silence-free`).
+- Test runs to delete after the full runs (never committed): `*_check50_mns4_repro`, `*_maskall_greedy_check50_lp_repro`, the E4 `*_check50_lp` and `*_check50_lp_mns1` runs.
+
+### 2026-12-07 · 💡 Decision — Test runs are never committed; removed those already done
+- Rule: test runs (check10 / check50, repro, audits, environment tests) never go into a commit; they are deleted once their tests and the full runs are done.
+- Removed: 33 test runs (30 already committed, 3 not) and 5 slurm logs (pmask / E3 tests, the two failed E3 video-necessity jobs, the NVML test). RUNS.md rebuilt.
+- Kept: measurements cited in reports (sub200_mns1/4/8, full_mns8-audit, instr sub200-r2, instr sample-s4321_sub200, instr av-mute check10) and the check50 references used by `e4_gate.sbatch`, until E4 is done.
+- Still to redo: E3 `vmaskev-black` / `vmaskrand-black` full runs (failed 2026-12-04, NVML error).
