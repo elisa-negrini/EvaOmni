@@ -1,0 +1,7 @@
+Mask,Audio: with mask %,Audio: without mask %,Audio: chance %,Video: with mask %,Video: without mask %,Video: chance %
+GT audio evidence silenced,22.3,28.0,2.8,-,-,-
+GT visual evidence black (older run),-,-,-,14.2,25.7,3.5
+Own predicted intervals masked,39.3,100.0,1.4,41.1,100.0,1.6
+Placebo: own intervals shifted at random,0.2,0.0,1.5,0.2,0.0,1.7
+Only GT evidence kept,65.3,67.4,96.8,55.0,69.3,96.1
+Only random segments kept,91.5,98.3,96.9,74.2,98.4,96.2
