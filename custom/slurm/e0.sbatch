@@ -9,6 +9,9 @@
 #   WHICH=order-check50 the three non-paper field orders on check50, one after the other:
 #                       qwen3omni_av_greedy-json_check50_order-{ans-a-v,v-a-ans,a-v-ans}_lp
 #   WHICH=order-ORDER   (ORDER = ans-a-v / v-a-ans / a-v-ans) qwen3omni_av_greedy-json_full_order-ORDER_lp
+#   WHICH=free-order-ORDER  same three orders with FREE output (no grammar), max_tokens 2048 as
+#                       ref-free, 8 requests per step: qwen3omni_av_greedy_full_order-ORDER_lp
+#                       (evidence-first orders lose the answer when a loop is cut at 2048)
 # Launch from the login node, in the repo:
 #     sbatch --export=ALL,WHICH=ref-free custom/slurm/e0.sbatch
 #     sbatch --export=ALL,WHICH=ref-json,RESUME=1 custom/slurm/e0.sbatch   (continue a stopped run)
@@ -60,6 +63,11 @@ case "${WHICH:-}" in
         run "qwen3omni_av_greedy-json_full_order-${o}_lp" \
             "E0 field order $o: greedy, all 1027, --constrained json, max_tokens 8192, --answer-logprobs" \
             --subset full $JSON --field-order "$o" ;;
+    free-order-ans-a-v|free-order-v-a-ans|free-order-a-v-ans)
+        o=${WHICH#free-order-}
+        run "qwen3omni_av_greedy_full_order-${o}_lp" \
+            "E0 field order $o, FREE output: greedy, all 1027, max_tokens 2048 (as qwen3omni_av_greedy_full_lp), --answer-logprobs, max_num_seqs 8" \
+            --subset full --max-tokens 2048 --field-order "$o" --max-num-seqs 8 --batch-size 8 ;;
     *) echo "unknown WHICH=${WHICH:-}"; exit 2 ;;
 esac
 echo "done $(date)"

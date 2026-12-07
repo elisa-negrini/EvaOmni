@@ -347,3 +347,262 @@ ValueError: The decoder prompt (length 66386) is longer than the maximum model l
   [2026-12-02T09:49:09+01:00] recorded 916/1027 (ok 912)
 [w0] 2026-12-02T09:49:36+01:00 wrote 4 (303.7 s)
   [2026-12-02T09:49:39+01:00] recorded 920/1027 (ok 916)
+[w0] 2026-12-02T09:49:59+01:00 wrote 4 (23.3 s)
+[2026-12-02 09:50:00] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/361.mp4', total_frames=266, video_fps=1.0, time=0.173s
+[2026-12-02 09:50:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/360.mp4', total_frames=439, video_fps=1.0, time=0.450s
+  [2026-12-02T09:50:09+01:00] recorded 924/1027 (ok 920)
+[w0] 2026-12-02T09:50:30+01:00 wrote 4 (30.0 s)
+  [2026-12-02T09:50:39+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:51:09+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:51:39+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:52:09+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:52:39+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:53:09+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:53:39+01:00] recorded 928/1027 (ok 924)
+  [2026-12-02T09:54:09+01:00] recorded 928/1027 (ok 924)
+[w0] 2026-12-02T09:54:15+01:00 wrote 4 (225.2 s)
+[2026-12-02 09:54:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/363.mp4', total_frames=487, video_fps=1.0, time=0.404s
+[2026-12-02 09:54:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/362.mp4', total_frames=481, video_fps=1.0, time=0.397s
+  [2026-12-02T09:54:39+01:00] recorded 932/1027 (ok 928)
+[w0] 2026-12-02T09:54:44+01:00 wrote 4 (29.6 s)
+[2026-12-02 09:54:45] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/364.mp4', total_frames=434, video_fps=1.0, time=0.261s
+[w0] 2026-12-02T09:55:05+01:00 wrote 4 (20.6 s)
+[2026-12-02 09:55:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/365.mp4', total_frames=188, video_fps=1.0, time=0.127s
+[2026-12-02 09:55:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/366.mp4', total_frames=278, video_fps=1.0, time=0.245s
+  [2026-12-02T09:55:09+01:00] recorded 940/1027 (ok 936)
+[w0] 2026-12-02T09:55:27+01:00 wrote 4 (21.4 s)
+[2026-12-02 09:55:27] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/367.mp4', total_frames=443, video_fps=1.0, time=0.252s
+  [2026-12-02T09:55:39+01:00] recorded 944/1027 (ok 940)
+[w0] 2026-12-02T09:55:49+01:00 wrote 4 (22.6 s)
+[2026-12-02 09:55:50] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/368.mp4', total_frames=204, video_fps=1.0, time=0.156s
+[2026-12-02 09:55:51] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/369.mp4', total_frames=701, video_fps=1.0, time=0.373s
+[w0] 2026-12-02T09:56:08+01:00 wrote 4 (19.0 s)
+[2026-12-02 09:56:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/370.mp4', total_frames=413, video_fps=1.0, time=0.152s
+  [2026-12-02T09:56:09+01:00] recorded 952/1027 (ok 948)
+[w0] 2026-12-02T09:56:21+01:00 wrote 4 (13.1 s)
+[2026-12-02 09:56:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/371.mp4', total_frames=587, video_fps=1.0, time=0.379s
+  [2026-12-02T09:56:39+01:00] recorded 956/1027 (ok 952)
+[w0] 2026-12-02T09:56:43+01:00 wrote 4 (21.9 s)
+[2026-12-02 09:56:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/372.mp4', total_frames=125, video_fps=1.0, time=0.087s
+[w0] 2026-12-02T09:56:55+01:00 wrote 4 (12.0 s)
+[2026-12-02 09:56:56] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/373.mp4', total_frames=433, video_fps=1.0, time=0.198s
+  [2026-12-02T09:57:09+01:00] recorded 964/1027 (ok 960)
+[w0] 2026-12-02T09:57:20+01:00 wrote 4 (24.3 s)
+  [2026-12-02T09:57:39+01:00] recorded 968/1027 (ok 964)
+[w0] 2026-12-02T09:57:45+01:00 wrote 4 (25.2 s)
+  [2026-12-02T09:58:09+01:00] recorded 972/1027 (ok 968)
+[w0] 2026-12-02T09:58:10+01:00 wrote 4 (24.8 s)
+[2026-12-02 09:58:10] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/374.mp4', total_frames=208, video_fps=1.0, time=0.124s
+[w0] 2026-12-02T09:58:37+01:00 wrote 4 (27.2 s)
+[2026-12-02 09:58:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/376.mp4', total_frames=217, video_fps=1.0, time=0.115s
+[2026-12-02 09:58:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/375.mp4', total_frames=653, video_fps=1.0, time=0.253s
+  [2026-12-02T09:58:39+01:00] recorded 980/1027 (ok 976)
+[w0] 2026-12-02T09:59:00+01:00 wrote 4 (23.5 s)
+[2026-12-02 09:59:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/377.mp4', total_frames=214, video_fps=1.0, time=0.113s
+  [2026-12-02T09:59:09+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T09:59:39+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:00:09+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:00:40+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:01:10+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:01:40+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:02:10+01:00] recorded 984/1027 (ok 980)
+  [2026-12-02T10:02:40+01:00] recorded 984/1027 (ok 980)
+[w0] 2026-12-02T10:02:48+01:00 wrote 4 (228.1 s)
+[2026-12-02 10:02:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/380.mp4', total_frames=59, video_fps=1.0, time=0.041s
+[2026-12-02 10:02:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/379.mp4', total_frames=93, video_fps=1.0, time=0.082s
+[2026-12-02 10:02:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/378.mp4', total_frames=216, video_fps=1.0, time=0.169s
+  [2026-12-02T10:03:10+01:00] recorded 988/1027 (ok 984)
+[w0] 2026-12-02T10:03:13+01:00 wrote 4 (24.9 s)
+[2026-12-02 10:03:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/383.mp4', total_frames=247, video_fps=1.0, time=0.171s
+[2026-12-02 10:03:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/382.mp4', total_frames=255, video_fps=1.0, time=0.209s
+[2026-12-02 10:03:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/381.mp4', total_frames=246, video_fps=1.0, time=0.265s
+[w0] 2026-12-02T10:03:26+01:00 wrote 4 (12.8 s)
+[2026-12-02 10:03:27] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/385.mp4', total_frames=360, video_fps=1.0, time=0.305s
+[2026-12-02 10:03:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/384.mp4', total_frames=464, video_fps=1.0, time=0.592s
+[w0] 2026-12-02T10:03:37+01:00 wrote 4 (10.3 s)
+[2026-12-02 10:03:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/387.mp4', total_frames=307, video_fps=1.0, time=0.152s
+[2026-12-02 10:03:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/386.mp4', total_frames=693, video_fps=1.0, time=0.339s
+  [2026-12-02T10:03:40+01:00] recorded 1000/1027 (ok 996)
+[w0] 2026-12-02T10:03:52+01:00 wrote 4 (15.4 s)
+[2026-12-02 10:03:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/388.mp4', total_frames=520, video_fps=1.0, time=0.309s
+  [2026-12-02T10:04:10+01:00] recorded 1004/1027 (ok 1000)
+[w0] 2026-12-02T10:04:10+01:00 wrote 4 (17.8 s)
+[2026-12-02 10:04:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/389.mp4', total_frames=695, video_fps=1.0, time=0.305s
+[w0] 2026-12-02T10:04:29+01:00 wrote 4 (19.1 s)
+[2026-12-02 10:04:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/390.mp4', total_frames=410, video_fps=1.0, time=0.362s
+[2026-12-02 10:04:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/392.mp4', total_frames=395, video_fps=1.0, time=0.465s
+[2026-12-02 10:04:31] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/391.mp4', total_frames=499, video_fps=1.0, time=0.581s
+  [2026-12-02T10:04:40+01:00] recorded 1012/1027 (ok 1008)
+  [2026-12-02T10:05:10+01:00] recorded 1012/1027 (ok 1008)
+  [2026-12-02T10:05:40+01:00] recorded 1012/1027 (ok 1008)
+  [2026-12-02T10:06:10+01:00] recorded 1012/1027 (ok 1008)
+[w0] 2026-12-02T10:06:19+01:00 wrote 4 (109.8 s)
+  [2026-12-02T10:06:40+01:00] recorded 1016/1027 (ok 1012)
+[w0] 2026-12-02T10:06:47+01:00 wrote 4 (28.3 s)
+  [2026-12-02T10:07:10+01:00] recorded 1020/1027 (ok 1016)
+[w0] 2026-12-02T10:07:15+01:00 wrote 4 (27.7 s)
+[w0] 2026-12-02T10:07:30+01:00 wrote 3 (15.2 s)
+[w0] done
+[rank0]:[W1202 10:07:30.450276565 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+nanobind: leaked 2 instances!
+ - leaked instance 0x777f87834888 of type "xgrammar.xgrammar_bindings.CompiledGrammar"
+ - leaked instance 0x777f87835158 of type "xgrammar.xgrammar_bindings.GrammarMatcher"
+nanobind: leaked 6 types!
+ - leaked type "xgrammar.xgrammar_bindings.CompiledGrammar"
+ - leaked type "xgrammar.xgrammar_bindings.TokenizerInfo"
+ - leaked type "xgrammar.xgrammar_bindings.Grammar"
+ - leaked type "xgrammar.xgrammar_bindings.GrammarMatcher"
+ - leaked type "xgrammar.xgrammar_bindings.BatchGrammarMatcher"
+ - leaked type "xgrammar.xgrammar_bindings.GrammarCompiler"
+nanobind: leaked 51 functions!
+ - leaked function "rollback"
+ - leaked function ""
+ - leaked function "get_cache_size_bytes"
+ - leaked function ""
+ - leaked function "_debug_print_internal_state"
+ - leaked function ""
+ - leaked function "accept_string"
+ - leaked function ""
+ - leaked function "deserialize_json"
+ - leaked function "reset"
+ - leaked function "concat"
+ - leaked function ""
+ - leaked function "_detect_metadata_from_hf"
+ - leaked function "batch_accept_token"
+ - leaked function "to_string"
+ - leaked function "dump_metadata"
+ - leaked function ""
+ - leaked function "from_json_schema"
+ - leaked function ""
+ - leaked function "from_vocab_and_metadata"
+ - leaked function "compile_json_schema"
+ - leaked function "compile_regex"
+ - leaked function "from_ebnf"
+ - leaked function ""
+ - leaked function "compile_builtin_json_grammar"
+ - leaked function "builtin_json_grammar"
+ - leaked function "accept_token"
+ - leaked function ""
+ - leaked function "deserialize_json"
+ - leaked function "deserialize_json"
+ - leaked function "from_structural_tag"
+ - leaked function "is_terminated"
+ - leaked function "compile_grammar"
+ - leaked function "__init__"
+ - leaked function "serialize_json"
+ - leaked function "fill_next_token_bitmask"
+ - leaked function ""
+ - leaked function "__init__"
+ - leaked function "serialize_json"
+ - leaked function "batch_fill_next_token_bitmask"
+ - leaked function "find_jump_forward_string"
+ - leaked function "from_regex"
+ - leaked function "serialize_json"
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "compile_structural_tag"
+ - leaked function "clear_cache"
+ - leaked function "batch_accept_string"
+ - leaked function "union"
+ - leaked function "__init__"
+ - leaked function ""
+nanobind: this is likely caused by a reference counting issue in the binding code.
+  [2026-12-02T10:07:40+01:00] recorded 1027/1027 (ok 1023)
+EvaOmni evaluation: qwen3omni_av_greedy-json_full_order-ans-a-v_lp
+E0 field order ans-a-v: greedy, all 1027, --constrained json, max_tokens 8192, --answer-logprobs
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-02T10:07:40+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 1022, unparsable 1, failed/missing 4)
+  Level 1      35.8 (+7.2)   12.4 (+7.3)    5.0 (+4.4)    436
+  Level 2      24.2 (+1.8)    6.4 (+3.0)    1.4 (+1.0)    438
+  Level 3      24.8 (+2.6)    9.1 (+6.7)    0.5 (+0.4)    153
+  Overall      29.2 (+4.0)    9.3 (+5.3)    2.8 (+2.4)   1027
+
+PERMISSIVE   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      35.8 (+7.2)   12.4 (+7.3)    5.0 (+4.4)    436
+  Level 2      24.2 (+1.8)    6.4 (+3.0)    1.4 (+1.0)    438
+  Level 3      24.8 (+2.6)    9.1 (+6.7)    0.5 (+0.4)    153
+  Overall      29.2 (+4.0)    9.3 (+5.3)    2.8 (+2.4)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      35.8 (+7.2)   12.4 (+7.3)    5.0 (+4.4)    436
+  Level 2      24.2 (+1.8)    6.4 (+3.0)    1.4 (+1.0)    438
+  Level 3      24.8 (+2.6)    9.1 (+6.7)    0.5 (+0.4)    153
+  Overall      29.2 (+4.0)    9.3 (+5.3)    2.8 (+2.4)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      35.8 (+7.2)   12.4 (+7.3)    5.0 (+4.4)    436
+  Level 2      24.2 (+1.8)    6.4 (+3.0)    1.4 (+1.0)    438
+  Level 3      24.8 (+2.6)    9.1 (+6.7)    0.5 (+0.4)    153
+  Overall      29.2 (+4.0)    9.3 (+5.3)    2.8 (+2.4)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1       14.8     14.0     22.7     20.4      5.5     30.3      6.2     58.0
+  strict           Level 2        7.6      7.0     10.0      8.7      1.4     22.8      2.3     73.5
+  strict           Level 3        5.8      3.5      2.6      0.0      0.0     24.8      0.0     75.2
+  strict           Overall       10.4      9.5     14.3     12.4      2.9     26.3      3.6     67.2
+  permissive       Level 1       14.8     14.0     22.7     20.4      5.5     30.3      6.2     58.0
+  permissive       Level 2        7.6      7.0     10.0      8.7      1.4     22.8      2.3     73.5
+  permissive       Level 3        5.8      3.5      2.6      0.0      0.0     24.8      0.0     75.2
+  permissive       Overall       10.4      9.5     14.3     12.4      2.9     26.3      3.6     67.2
+  diag_no_brackets Level 1       14.8     14.0     22.7     20.4      5.5     30.3      6.2     58.0
+  diag_no_brackets Level 2        7.6      7.0     10.0      8.7      1.4     22.8      2.3     73.5
+  diag_no_brackets Level 3        5.8      3.5      2.6      0.0      0.0     24.8      0.0     75.2
+  diag_no_brackets Overall       10.4      9.5     14.3     12.4      2.9     26.3      3.6     67.2
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)
+  generation       n  p(ans)  median   p(GT)  margin    tau   mass  acc@pos   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9
+  Level 1        435   0.741   0.799   0.345   0.589   2.09  1.000     35.9   36.3 (422) / 39.1 (353) / 43.3 (261) / 47.7 (155)
+  Level 2        435   0.729   0.768   0.247   0.567   1.80  1.000     24.4   24.5 (428) / 27.0 (352) / 30.9 (249) / 40.3 (129)
+  Level 3        153   0.823   0.895   0.255   0.701   2.60  1.000     24.8   25.0 (152) / 26.1 (138) / 26.1 (115) / 32.9 (76)
+  Overall       1023   0.748   0.804   0.290   0.596   2.04  1.000     29.3   29.5 (1002) / 31.9 (843) / 35.2 (625) / 41.9 (360)
+  answer position not found: 0; questions with a letter outside the top-20: 0
+
+INTERVALS (descriptive; parser diag_no_brackets; custom/intervals.py). twins = IoU(pred audio, pred visual) >= 0.8; GT same = IoU(GT audio, GT visual) >= 0.8; GT separate = IoU <= 0.2; loop = >= 10 intervals or cut by max_tokens.
+  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.
+                   n loops  eval identical  twins GT same  excess GT sep twins|sep  IoU p IoU GT
+  Level 1        436     1   432      82.9   83.3    54.6   +28.7     48      81.2   0.86   0.72
+  Level 2        438    19   414      78.3   79.7    34.1   +45.7    147      76.2   0.84   0.49
+  Level 3        153    73    80      63.8   70.0    10.0   +60.0     46      67.4   0.79   0.26
+  Overall       1027    93   926      79.2   80.6    41.6   +39.0    241      75.5   0.84   0.58
+  Overall, loops included when their lists are readable (n 1019): twins 77.7, GT same 39.2, excess +38.6
+  Overall, evaluable questions only, diag_no_brackets parser (NOT the IoU_a / IoU_v above, which are over all questions): mean IoU x 100 pred_a-GT_a 10.6, pred_a-GT_v 10.0, pred_v-GT_v 9.9, pred_v-GT_a 9.5
+    pred: overlap 0.89, log2 len ratio a/v -0.05, video claimed a/v 0.010 / 0.010; GT: overlap 0.83, log2 len ratio a/v -0.48
+    twins with separate GT (n 182): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) +0.012 (also depends on the GT lengths), mean of share of P inside GT_a - inside GT_v -0.044 (location only); P = union of the audio and visual prediction; P overlaps only GT_a 23, only GT_v 31, both 3, neither 125 questions
+    n intervals per question, pred a / pred v / GT a / GT v: {"0": 2, "1": 853, "2": 35, "3": 18, "4-9": 24, "10+": 91} / {"0": 1, "1": 896, "2": 7, "3": 9, "4-9": 19, "10+": 91} / {"1": 901, "2": 57, "3": 48, "4-9": 21} / {"1": 930, "2": 58, "3": 27, "4-9": 12}
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 1023, "correct": 300}, "no_output": {"n": 4, "correct": 0}}
+  stop causes: {"natural_stop": 1023, "no_output": 4}
+  format, questions with: {"fully_well_formed": 969, "has_beyond_video_end": 50, "no_output_or_infer_error": 4, "empty_audio_evidence_list": 2, "has_zero_length": 1, "empty_visual_evidence_list": 1}
+  format, timestamps: {"strict_ok": 19936, "beyond_video_end": 3531, "zero_length": 2}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 101, "B": 78, "C": 122, "D": 131, "E": 146, "F": 135, "G": 161, "H": 148, "none": 5}
+    permissive               {"A": 101, "B": 78, "C": 123, "D": 131, "E": 146, "F": 135, "G": 161, "H": 148, "none": 4}
+    permissive_no_free_text  {"A": 101, "B": 78, "C": 123, "D": 131, "E": 146, "F": 135, "G": 161, "H": 148, "none": 4}
+    diag_no_brackets         {"A": 101, "B": 78, "C": 123, "D": 131, "E": 146, "F": 135, "G": 161, "H": 148, "none": 4}
+
+Wrote /nfs/data_lambda/enegrini/EvaOmni/custom/output/qwen3omni_av_greedy-json_full_order-ans-a-v_lp/evaluation/ and updated /nfs/data_lambda/enegrini/EvaOmni/custom/output/RUNS.md
+RUN OK: 1023/1027 answered, {'prompt_too_long': 4}
+run qwen3omni_av_greedy-json_full_order-ans-a-v_lp done (exit 0) Wed Dec  2 10:07:43 CET 2026
+done Wed Dec  2 10:07:43 CET 2026

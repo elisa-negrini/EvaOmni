@@ -58,3 +58,7 @@ answer_logprobs           : {"how": "SamplingParams(logprobs=20): top-20 log-pro
 
 
 Resumed      : 2026-12-02T09:03:34+01:00  GPUs ['0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB']  command: custom/run_qwen_omni.py --resume qwen3omni_av_greedy-json_full_order-ans-a-v_lp --input-mode av --decoding greedy --answer-logprobs --subset full --constrained json --max-tokens 8192 --field-order ans-a-v
+Finished     : 2026-12-02T10:07:40+01:00  (this session 64.1 min; since first start 1028.5 min)
+Questions    : 1027  succeeded 1023  failed 4 {'prompt_too_long': 4}
+
+Scored       : 2026-12-02T10:07:40+01:00  -> evaluation/
