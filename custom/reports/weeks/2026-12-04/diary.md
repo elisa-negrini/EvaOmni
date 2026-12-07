@@ -238,12 +238,3 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 
 - Queued at the end of lane A (askv) and lane B (aska): same gates, still at most 2 GPUs.
 - Risk: with free output and the answer last, a loop cut at 2048 tokens loses the answer (seen in the field-order runs).
-
-### 2026-12-07 · 🛠️ Fix — E4 runs requeued after the coruscant reboot
-- Friday 2026-12-04 16:28 coruscant was rebooted (driver fixed: kernel module and libraries both 595.112.07, 4 GPUs free). The reboot killed both gate jobs (signal 15, state FAILED, not requeued), so Slurm cancelled all 22 dependent runs.
-- Since then Slurm keeps the node **down** ("Node unexpectedly rebooted"): an admin has to resume it (`scontrol update NodeName=coruscant State=RESUME`). No job can start until then.
-- Requeued, same two lanes and runs (still at most 2 GPUs):
-  - Lane A: gate 101041, then 101042-101051 (v / a / t free and json, then askv).
-  - Lane B: gate 101052, then 101053-101064 (whole masking, then aska).
-- The gate's determinism check now really matters: the user-space driver changed from 595.91.07 (all runs until 2026-12-03) to 595.112.07. If the reruns are not bit-identical, the gate fails and the full runs are cancelled.
-- The no-root workaround (595.91.07 libraries for our jobs only) was not used: the downloaded installer and `nvidia_compat.sh` are deleted.
