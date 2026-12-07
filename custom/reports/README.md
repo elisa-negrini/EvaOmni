@@ -51,9 +51,9 @@ lists in `[a, b]`; values with spaces in quotes). `<!-- comments -->` are not sh
 
 | widget | what it shows |
 |---|---|
-| `::: html assets/chart.html height=500` | a custom HTML page in a frame (Plotly / Chart.js / D3 from a CDN, data inline). The main way to add charts |
+| `::: html assets/chart.html height=500` | a custom HTML page in a frame (Plotly / Chart.js / D3 from a CDN, data inline). The main way to add charts. `height=auto`: the frame fits its content (no empty space under short tables) |
 | `::: image assets/fig.png caption="..."` | an image |
-| `::: table assets/table.csv height=300` | a CSV as a table |
+| `::: table assets/table.csv height=300` | a CSV as a table. `highlight=text`: light yellow background on the rows whose first column contains `text` |
 | `::: runs_table runs=[run_a, run_b] parser=permissive` | runs with Acc. / C.G. / B.G.; click a row to open the run (no `parser` = all three) |
 | `::: effects baseline=run_a runs=[run_b, run_c] parser=permissive` | Δ vs baseline with paired McNemar, and Acc. by level (no `parser` = a selector) |
 | `::: video run=run_name qa_id=123 audio=model zoom=intervals` | one question: video, question box, timeline. `audio=original` plays the unmasked track; `zoom=whole` the whole video |

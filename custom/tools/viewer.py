@@ -675,17 +675,41 @@ def _asset(week: reports.Week, path: str) -> Path:
     return p
 
 
+# height=auto: the page resizes its own frame to its content (Streamlit's frames are same-origin:
+# sandbox allow-same-origin + allow-scripts), so there is no empty space under a short table.
+_FIT_SCRIPT = """<script>(function(){function fit(){var f=window.frameElement,b=document.body;if(!f||!b)return;
+var s=getComputedStyle(b),h=Math.ceil(b.scrollHeight+parseFloat(s.marginTop)+parseFloat(s.marginBottom))+2;
+if(Math.abs(f.offsetHeight-h)>1){f.style.height=h+'px';f.setAttribute('height',h);}
+var c=f.parentElement;if(c&&c.getAttribute('data-testid')==='stElementContainer'&&c.style.height!==h+'px'){
+c.style.height=h+'px';c.style.flex='0 0 '+h+'px';}}
+addEventListener('load',fit);addEventListener('resize',fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);fit();})();</script>"""
+
+
 def w_html(week, path, key, height=500, scrolling=True):
-    components.html(_asset(week, path).read_text(encoding="utf-8"), height=int(height), scrolling=bool(scrolling))
+    html = _asset(week, path).read_text(encoding="utf-8")
+    if height == "auto":
+        html = html.replace("</body>", _FIT_SCRIPT + "</body>") if "</body>" in html else html + _FIT_SCRIPT
+        components.html(html, height=400, scrolling=True)  # 400 + scrollbar only if the script cannot run
+        return
+    components.html(html, height=int(height), scrolling=bool(scrolling))
 
 
 def w_image(week, path, key, caption=None):
     st.image(str(_asset(week, path)), caption=caption)
 
 
-def w_table(week, path, key, height=None):
+def w_table(week, path, key, height=None, highlight=None):
+    """highlight=<text>: rows whose first column contains <text> get a light yellow background."""
     df = pd.read_csv(_asset(week, path))
-    st.dataframe(df, hide_index=True, width="stretch", **({"height": int(height)} if height else {}))
+    shown = df
+    if highlight:
+        # values exactly as written in the CSV (no "None" for empty cells, 0.80 stays 0.80)
+        raw = pd.read_csv(_asset(week, path), dtype=str, keep_default_na=False)
+        hl = raw.iloc[:, 0].str.contains(str(highlight), regex=False)
+        bg = "background-color: rgba(250, 204, 21, 0.22)"
+        shown = raw.style.apply(lambda r: [bg if hl[r.name] else ""] * len(r), axis=1)
+    st.dataframe(shown, hide_index=True, width="stretch", **({"height": int(height)} if height else {}))
 
 
 def w_runs_table(week, *names, key, runs=None, parser=None):
