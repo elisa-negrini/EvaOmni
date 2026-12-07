@@ -1,0 +1,8 @@
+model,dataset,options,Acc. (%),tau,median p(answer)
+Qwen2.5-VL-7B (Yan's backbone),ReliaNeedle,4,57.2,1.92,
+Yan's TGR models (8),ReliaNeedle,4,52.6-67.3,4.6-8.8,
+"Qwen3-Omni, Free output",EvaOmni,8,29.7,2.08,0.81
+"Qwen3-Omni, JSON A (ans-v-a)",EvaOmni,8,29.3,2.07,0.81
+"Qwen3-Omni, JSON A' (ans-a-v)",EvaOmni,8,29.3,2.04,0.80
+"Qwen3-Omni, JSON B (v-a-ans)",EvaOmni,8,31.1,2.11,0.80
+Random guess,,8,12.5,1.95,0.125

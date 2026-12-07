@@ -2,7 +2,8 @@
 
 Reads the scored runs (output/<run>/evaluation/results.json) of custom/slurm/pmask.sbatch and
 the reference qwen3omni_av_greedy_full_lp, and writes next to this folder:
-  assets/pred_mask.csv        one row per condition (highlights table)
+  assets/pred_mask.csv        one row per condition
+  assets/pred_mask.html       the same table for highlights.md (masked rows pink, placebo rows green)
 and prints the checks that stay out of the page (two placebo draws, CI of the effect).
 
 Questions: those with an answer in the reference, at least one predicted interval (so a mask)
@@ -118,3 +119,24 @@ with (ASSETS / "pred_mask.csv").open("w", newline="", encoding="utf-8") as fh:
     w.writerow(["condition", "Acc. (%)", "p(answer)", "answer changed (%)", "B.G. (%)"])
     w.writerows(rows)
 print((ASSETS / "pred_mask.csv").read_text())
+
+# HTML: same style as the other tables of this week; reference grey, masked pink, placebo green
+CSS = """<!doctype html><html><head><meta charset='utf-8'><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--base:#f3f4f6;--mask:#fce7f3;--plac:#dcfce7}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1117;--fg:#e6e6e6;--muted:#9ca3af;--line:#30363d;--base:#161b22;--mask:#4a1d34;--plac:#14321f}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;font-size:15px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--muted)}
+td.l,th.l{text-align:left}
+tr.base td{background:var(--base)} tr.mask td{background:var(--mask)} tr.plac td{background:var(--plac)}
+</style></head><body><table>"""
+head = ["condition", "Acc. (%)", "p(answer)", "answer changed", "B.G. (%)"]
+html = [CSS, "<tr>" + "".join(f"<th class='{'l' if i == 0 else ''}'>{h}</th>" for i, h in enumerate(head)) + "</tr>"]
+for r in rows:
+    cls = "base" if r[0].startswith("No mask") else "mask" if r[0].startswith("Predicted") else "plac"
+    cells = [r[0], r[1], r[2], r[3] if r[3] == "–" else r[3] + "%", r[4]]
+    html.append(f"<tr class='{cls}'>" + "".join(
+        f"<td class='{'l' if i == 0 else ''}'>{c}</td>" for i, c in enumerate(cells)) + "</tr>")
+html.append("</table></body></html>")
+(ASSETS / "pred_mask.html").write_text("\n".join(html), encoding="utf-8")

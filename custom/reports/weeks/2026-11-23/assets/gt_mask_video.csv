@@ -1,0 +1,6 @@
+condition,Acc. (%),Acc. vs random,C.G. (%),B.G. (%)
+No mask (baseline),28.5,–,5.0,1.12
+"GT frames masked, black frames",22.5,-6.2 ***,2.7,0.48
+"Random segments, black frames",28.7,–,4.8,1.15
+"GT frames masked, noise frames",21.9,-7.4 ***,2.9,0.46
+"Random segments, noise frames",29.3,–,5.6,1.49

@@ -1,0 +1,3 @@
+output,readable by strict parser (%),cut at the token limit (%),strict Acc. (%),permissive Acc. (%),C.G. (%),B.G. (%)
+Free output,62.7,9.9,20.0,29.2,5.2,1.19
+Constrained JSON,99.3,0.0,28.5,28.5,8.1,1.57

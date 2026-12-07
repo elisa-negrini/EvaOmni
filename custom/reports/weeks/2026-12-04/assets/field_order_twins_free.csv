@@ -1,0 +1,5 @@
+order,identical lists %,twin pairs (GT differ),closer to video GT,closer to audio GT,on neither GT,ties,p (video vs audio)
+A · ans-v-a (paper),68.20,368,52,35,281,0,0.086
+A' · ans-a-v,76.31,382,51,62,267,2,0.347
+B · v-a-ans,72.69,405,51,55,297,2,0.771
+C · a-v-ans,80.97,391,50,63,276,2,0.259

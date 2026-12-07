@@ -1,0 +1,7 @@
+,parser,Acc. (%),C.G. (%),B.G. (%)
+Paper (Table 2),–,25.2,4.0,0.40
+"Ours, greedy",strict,20.0,5.2,1.19
+"Ours, greedy",permissive,29.2,5.2,1.19
+"Ours, sampling (T 0.6)",strict,20.8,6.1,1.23
+"Ours, sampling (T 0.6)",permissive,30.4,6.2,1.23
+Always answer A,–,19.2,0.0,0.00

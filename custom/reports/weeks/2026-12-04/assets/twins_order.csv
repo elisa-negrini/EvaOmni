@@ -1,0 +1,5 @@
+JSON field order,List written first,Pred. twins (% of evaluable),"Hit audio, IoU >= 0.3 (% of twins)","Hit video, IoU >= 0.3 (% of twins)"
+A (ans-v-a),video,69.0,7.7,7.9
+B (v-a-ans),video,74.6,7.9,7.7
+A' (ans-a-v),audio,80.6,13.9,13.1
+C (a-v-ans),audio,84.7,15.2,14.3

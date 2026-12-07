@@ -1,0 +1,6 @@
+condition,Acc. (%),Acc. vs random,C.G. (%),B.G. (%)
+No mask (baseline),28.5,–,5.0,1.12
+"GT audio masked, silence",25.4,-3.2 ***,4.3,1.05
+"Random segments, silence",28.6,–,5.5,1.43
+"GT audio masked, noise",24.5,-4.7 ***,4.2,1.05
+"Random segments, noise",29.2,–,5.6,1.36

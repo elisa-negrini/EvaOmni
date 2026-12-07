@@ -1,0 +1,9 @@
+Run,,P(pred. twin | GT twin) %,P(pred. twin | GT separate) %
+Constrained JSON,All,69.5 (n=384),75.6 (n=250)
+Constrained JSON,Level 1,60.2 (n=236),54.2 (n=48)
+Constrained JSON,Level 2,86.2 (n=138),78.1 (n=146)
+Constrained JSON,Level 3,60.0 (n=10),87.5 (n=56)
+Free output,All,67.7 (n=381),75.4 (n=232)
+Free output,Level 1,58.1 (n=234),58.3 (n=48)
+Free output,Level 2,83.9 (n=137),77.4 (n=133)
+Free output,Level 3,70.0 (n=10),86.3 (n=51)

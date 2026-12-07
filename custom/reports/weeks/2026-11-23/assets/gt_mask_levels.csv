@@ -1,0 +1,10 @@
+condition,Level 1 (n=436),Level 2 (n=438),Level 3 (n=153),Overall (n=1027)
+No mask (baseline),35.1,23.7,23.5,28.5
+"GT audio masked, silence",31.5 (-3.6),21.8 (-1.9),18.3 (-5.2),25.4 (-3.1)
+"Random audio segments, silence",35.1 (+0.0),24.0 (+0.2),23.2 (-0.3),28.6 (+0.0)
+"GT audio masked, noise",30.3 (-4.8),20.8 (-3.0),19.0 (-4.6),24.5 (-4.0)
+"Random audio segments, noise",35.6 (+0.5),24.7 (+0.9),24.2 (+0.7),29.2 (+0.7)
+"GT frames masked, black frames",24.3 (-10.8),20.9 (-2.9),21.9 (-1.6),22.5 (-6.0)
+"Random video segments, black frames",35.7 (+0.6),23.4 (-0.3),23.9 (+0.3),28.7 (+0.1)
+"GT frames masked, noise frames",23.4 (-11.7),20.4 (-3.3),21.6 (-2.0),21.9 (-6.7)
+"Random video segments, noise frames",36.7 (+1.6),23.6 (-0.1),24.2 (+0.7),29.3 (+0.7)

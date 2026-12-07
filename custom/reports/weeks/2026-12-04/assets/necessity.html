@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--base:#f3f4f6;--mask:#fce7f3;--plac:#dcfce7;--up:#15803d;--down:#b91c1c;--star:#db2777}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1117;--fg:#e6e6e6;--muted:#9ca3af;--line:#30363d;--base:#161b22;--mask:#4a1d34;--plac:#14321f;--up:#4ade80;--down:#f87171;--star:#f472b6}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;font-size:15px}
+.n{color:var(--muted);font-size:12px;margin:0 0 4px 2px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--muted)}
+td.l,th.l{text-align:left}
+tr.base td{background:var(--base)} tr.mask td{background:var(--mask)} tr.plac td{background:var(--plac)}
+tr.pend td{color:var(--muted);font-style:italic}
+.d{font-size:12px;color:var(--muted);margin-left:4px}
+.sig.up{color:var(--up);font-weight:700} .sig.down{color:var(--down);font-weight:700}
+tr.star td{font-weight:700;font-size:16px} tr.star td:first-child{box-shadow:inset 5px 0 0 var(--star)}
+</style></head><body>
+<div class='n'>1014 questions; parser permissive; in brackets the difference from the whole video, <b>*</b> = 95% CI (bootstrap over videos) excludes 0</div><table><tr><th class='l'>condition</th><th class=''>Acc.</th><th class=''>p(GT)</th><th class=''>IoU a</th><th class=''>IoU v</th><th class=''>Hit a</th><th class=''>Hit v</th><th class=''>B.G.</th></tr>
+<tr class='base'><td class='l'>Whole video (reference)</td><td class=''>29.7</td><td class=''>0.290</td><td class=''>6.6</td><td class=''>4.9</td><td class=''>10.4</td><td class=''>6.3</td><td class=''>1.20</td></tr>
+<tr class='mask'><td class='l'>GT audio silenced</td><td class=''>25.3<span class='d sig down'>(-4.3*)</span></td><td class=''>0.251<span class='d sig down'>(-0.039*)</span></td><td class=''>5.5<span class='d sig down'>(-1.1*)</span></td><td class=''>4.1<span class='d sig down'>(-0.8*)</span></td><td class=''>8.6<span class='d '>(-1.8)</span></td><td class=''>5.5<span class='d '>(-0.8)</span></td><td class=''>0.94<span class='d '>(-0.25)</span></td></tr>
+<tr class='plac'><td class='l'>Placebo: random audio, same lengths</td><td class=''>28.9<span class='d '>(-0.8)</span></td><td class=''>0.289<span class='d '>(-0.002)</span></td><td class=''>6.2<span class='d '>(-0.4)</span></td><td class=''>4.6<span class='d '>(-0.3)</span></td><td class=''>9.2<span class='d '>(-1.2)</span></td><td class=''>5.8<span class='d '>(-0.5)</span></td><td class=''>1.26<span class='d '>(+0.06)</span></td></tr>
+<tr class='mask pend'><td class='l'>GT video frames black</td><td class=''>pending</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+<tr class='plac pend'><td class='l'>Placebo: random frames, same lengths</td><td class=''>pending</td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td><td class=''></td></tr>
+</table></body></html>

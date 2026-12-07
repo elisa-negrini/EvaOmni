@@ -1,0 +1,4 @@
+from,to,what changes,written first (to),separate -> twins,twin = old audio,twin = old video,twin = new interval,p
+A,A',answer first: audio moved before video,audio,213,35,10,168,0.00025
+B,C,intervals first: audio moved before video,audio,184,45,8,131,2.4e-07
+A,B,"control: video still before audio, answer moved last",video,120,5,17,98,0.017
