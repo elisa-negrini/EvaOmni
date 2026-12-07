@@ -12,6 +12,8 @@
 #     sbatch --export=ALL,WHICH=ev,FILL=silence-black custom/slurm/pmask.sbatch
 #     sbatch --export=ALL,WHICH=rand,FILL=silence-black,K=1 custom/slurm/pmask.sbatch
 #     RESUME=1: continue the existing run folder of the same name
+#     MNS=4 BS=4: requests per engine step / per llm.generate call (default 8 / MNS);
+#     TAG=x: appended to the run name (_x)
 # Compare:  python custom/tools/compare_runs.py <ev run> <rand run>
 #SBATCH --job-name=pmask
 #SBATCH --partition=coruscant
@@ -29,9 +31,11 @@ conda activate av_env
 REF=qwen3omni_av_greedy_full_lp
 FILL=${FILL:-silence-black}
 SUBSET=${SUBSET:-full}
-echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-} FILL=$FILL K=${K:-} SUBSET=$SUBSET, $(date)"
+echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-} FILL=$FILL K=${K:-} SUBSET=$SUBSET MNS=${MNS:-8} BS=${BS:-} TAG=${TAG:-}, $(date)"
 
-COMMON="--input-mode av --decoding greedy --max-tokens 2048 --max-num-seqs 8 --batch-size 8
+MNS=${MNS:-8}
+BS=${BS:-$MNS}
+COMMON="--input-mode av --decoding greedy --max-tokens 2048 --max-num-seqs $MNS --batch-size $BS
         --forced-answer-from $REF --pred-mask-pad 1.0"
 run() {  # run NAME DESCRIPTION OPTIONS...   (fill: $FILL at call time)
     local name=$1 desc=$2; shift 2
@@ -44,12 +48,12 @@ run() {  # run NAME DESCRIPTION OPTIONS...   (fill: $FILL at call time)
     echo "run $name done (exit $?) $(date)"
 }
 ev() {  # ev SUBSET
-    run "qwen3omni_av-pmaskev-${FILL}_greedy_$1" \
+    run "qwen3omni_av-pmaskev-${FILL}_greedy_$1${TAG:+_$TAG}" \
         "Predicted-interval masking: audio on $REF's predicted audio intervals, frames on its predicted visual intervals (+/- 1 s, pairs), fill $FILL, $1; forced readout of $REF's answer" \
         --subset "$1" --pred-mask evidence
 }
 rand() {  # rand SUBSET K
-    run "qwen3omni_av-pmaskrand-${FILL}_greedy_$1_k$2" \
+    run "qwen3omni_av-pmaskrand-${FILL}_greedy_$1_k$2${TAG:+_$TAG}" \
         "Placebo for predicted-interval masking (draw k=$2): $REF's predicted audio/visual segments moved by one common random shift, outside predictions and GT, fill $FILL, $1; forced readout of $REF's answer" \
         --subset "$1" --pred-mask random --pred-mask-seed "$2"
 }
