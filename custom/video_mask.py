@@ -16,6 +16,11 @@ as in av.
                      fit, nothing is masked and the question is flagged
                      control_infeasible;
 
+  target "keep-evidence" / "keep-random" / "all"  as in custom/audio_mask.py: only the
+                     evidence frames (or only the random control frames) are kept and
+                     every other frame is replaced; "all" replaces every frame. A trailing
+                     odd frame (outside any pair) is replaced too.
+
   fill "black"       zeros (all channels);
   fill "noise"       white Gaussian noise, independent per pixel and per frame,
                      with the per-channel mean and std of the whole original video
@@ -42,7 +47,7 @@ import audio_mask  # parse_time, _merge, random_segments (same placement as the 
 
 SEED = 20261123     # fixed: random positions and noise depend only on qa_id
 PAIR = 2            # frames per temporal token (temporal_patch_size)
-TARGETS = ("evidence", "random")
+TARGETS = ("evidence", "random", "keep-evidence", "keep-random", "all")
 FILLS = ("black", "noise")
 
 
@@ -137,9 +142,11 @@ def mask_for_question(rec: dict, frames: torch.Tensor, times: list[float], targe
     info: dict = {"target": target, "fill": fill}
     if not evidence:
         info["no_evidence_frames"] = True  # every visual interval is outside the frames
-    if target == "evidence":
+    if target in ("evidence", "keep-evidence"):
         pairs = evidence
-    else:
+    elif target == "all":
+        pairs = [(0, n_pairs)] if n_pairs else []
+    else:  # random, keep-random: the same placement (seed from qa_id)
         pairs = audio_mask.random_segments(evidence, n_pairs, random.Random(_seed(rec["qa_id"], "positions")))
         info["evidence_frames"] = [list(s) for s in _to_frames(evidence)]
         info["control_infeasible"] = pairs is None
@@ -147,7 +154,12 @@ def mask_for_question(rec: dict, frames: torch.Tensor, times: list[float], targe
             info.update(segments_frames=[], segments_s=[], masked_frames=0,
                         frames_sha256=frames_sha256(frames))
             return frames, info
+    if target.startswith("keep-"):  # keep only these pairs: mask everything else
+        info["kept_frames"] = [list(s) for s in _to_frames(pairs)]
+        pairs = audio_mask.complement(pairs, n_pairs)
     segments = _to_frames(pairs)
+    if (target.startswith("keep-") or target == "all") and frames.shape[0] > n_pairs * PAIR:
+        segments = audio_mask._merge(segments + [(n_pairs * PAIR, frames.shape[0])])  # trailing odd frame
     mean = std = None
     if fill == "noise" and segments:
         mean, std = video_stats(frames)
@@ -162,6 +174,21 @@ def mask_for_question(rec: dict, frames: torch.Tensor, times: list[float], targe
     return out, info
 
 
+SEGMENTS_HOW = {
+    # evidence / random: the exact strings of the runs made before 2026-12-03 (--resume compares them)
+    "evidence": "evidence: frames with start - pad <= t < end + pad for each visual interval",
+    "random": ("random: same number and lengths as the padded evidence, uniform positions "
+               "outside it and non-overlapping, seed from qa_id; if they do not fit, no mask "
+               "and control_infeasible=true"),
+    "keep-evidence": ("masked: every frame except the visual evidence frames (start - pad <= t < end + pad, "
+                      "whole pairs): only the evidence is kept"),
+    "keep-random": ("masked: every frame except random segments (same number and lengths as the padded "
+                    "evidence, uniform positions outside it, seed from qa_id; if they do not fit, no mask "
+                    "and control_infeasible=true)"),
+    "all": "masked: every frame",
+}
+
+
 def settings_entry(target: str, fill: str, pad: float) -> dict:
     """What goes into [settings] of info.txt."""
     return {
@@ -174,11 +201,7 @@ def settings_entry(target: str, fill: str, pad: float) -> dict:
                   "frames, audio untouched"),
         "frame_time": ("real timestamp of each kept frame: indices from qwen_omni_utils' own "
                        "calculate_video_frame_range/smart_nframes + linspace(...).round(), / source fps"),
-        "segments": ("evidence: frames with start - pad <= t < end + pad for each visual interval"
-                     if target == "evidence"
-                     else "random: same number and lengths as the padded evidence, uniform positions "
-                          "outside it and non-overlapping, seed from qa_id; if they do not fit, no mask "
-                          "and control_infeasible=true"),
+        "segments": SEGMENTS_HOW[target],
         "pair_alignment": "segments widened outwards to whole frame pairs (temporal_patch_size 2)",
         "fill_how": ("zeros" if fill == "black"
                      else "white Gaussian noise per pixel and frame, per-channel mean/std of the whole "

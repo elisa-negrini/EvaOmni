@@ -36,7 +36,11 @@ Video masking (--video-mask evidence / random, av only; custom/video_mask.py): f
 each question, the frames of the visual evidence intervals (or, as a control, random
 segments of the same lengths) are replaced by black or Gaussian noise on a copy of
 the frame tensor, widened to whole frame pairs. Audio, prompt, number of frames and
-the other frames are as in av. Not combinable with --audio-mask (for now).
+the other frames are as in av. Combinable with --audio-mask (since 2026-12-03).
+
+Keep-only targets (E3, sufficiency; both modules): keep-evidence / keep-random mask
+everything EXCEPT the evidence / the random control segments; all masks everything.
+E.g. --audio-mask keep-evidence --video-mask all = only the audio evidence is left.
 
 Predicted-evidence masking (--pred-mask evidence / random, av only; custom/pred_mask.py):
 for each question, the audio on the audio intervals and the frames on the visual
@@ -222,27 +226,45 @@ def _prompt_json_block(order: tuple[str, ...]) -> str:
     return "{{\n" + ",\n".join(_PROMPT_FIELD_TEXT[f] for f in order) + "\n}}\n"
 
 
-def reorder_prompt(template: str, field_order: str) -> str:
-    """The repository prompt with its JSON block in another field order; every other
-    character unchanged. Refuses if the block is not found verbatim."""
-    if field_order == DEFAULT_FIELD_ORDER:
+# Fields each repository prompt asks for, in its order (the schema of --constrained json
+# follows them: unimodal prompts ask only for the evidence of their own input).
+PROMPT_FIELDS = {
+    "video_audio": FIELD_ORDERS[DEFAULT_FIELD_ORDER],
+    "video_only": ("answer", "visual_evidence"),
+    "audio_only": ("answer", "audio_evidence"),
+    "text_only": ("answer",),
+}
+# --drop-evidence (av only): the field removed from the video_audio prompt's JSON block
+# (and from the schema), e.g. when that modality is masked whole.
+DROP_FIELDS = {"audio": "audio_evidence", "visual": "visual_evidence"}
+
+
+def output_fields(field_order: str = DEFAULT_FIELD_ORDER, drop: str = "none") -> tuple[str, ...]:
+    """Fields of the video_audio prompt in this run: --field-order, minus --drop-evidence."""
+    return tuple(f for f in FIELD_ORDERS[field_order] if f != DROP_FIELDS.get(drop))
+
+
+def reorder_prompt(template: str, field_order: str, drop: str = "none") -> str:
+    """The repository prompt with its JSON block in another field order and/or without
+    the --drop-evidence field; every other character unchanged. Refuses if the block is
+    not found verbatim."""
+    if field_order == DEFAULT_FIELD_ORDER and drop == "none":
         return template
     original = _prompt_json_block(FIELD_ORDERS[DEFAULT_FIELD_ORDER])
     if template.count(original) != 1:
-        raise SystemExit("--field-order: the JSON block of the prompt template was not found verbatim; "
-                         "prompts.py changed?")
-    return template.replace(original, _prompt_json_block(FIELD_ORDERS[field_order]))
+        raise SystemExit("--field-order / --drop-evidence: the JSON block of the prompt template was not "
+                         "found verbatim; prompts.py changed?")
+    return template.replace(original, _prompt_json_block(output_fields(field_order, drop)))
 
 
-def evidence_schema(letters: list[str], field_order: str = DEFAULT_FIELD_ORDER) -> dict:
-    """JSON schema of the answer; property order = the prompt's order (xgrammar generates
-    the properties in this order)."""
+def evidence_schema(letters: list[str], order: tuple[str, ...] = FIELD_ORDERS[DEFAULT_FIELD_ORDER]) -> dict:
+    """JSON schema of the answer with the fields `order` (run_fields); property order =
+    the prompt's order (xgrammar generates the properties in this order)."""
     items = {"type": "array", "maxItems": MAX_EVIDENCE_ITEMS,
              "items": {"type": "object",
                        "properties": {"time": {"type": "string", "pattern": TIME_PATTERN}},
                        "required": ["time"], "additionalProperties": False}}
     props = {"answer": {"type": "string", "enum": letters}, "visual_evidence": items, "audio_evidence": items}
-    order = FIELD_ORDERS[field_order]
     return {"type": "object",
             "properties": {f: props[f] for f in order},
             "required": list(order),
@@ -265,8 +287,17 @@ def load_prompt_template(key: str = PROMPT_KEY) -> str:
 
 
 def run_prompt_template(args) -> str:
-    """The template this run uses: the repository's, reordered by --field-order."""
-    return reorder_prompt(load_prompt_template(mode_prompt_key(args.input_mode)), args.field_order)
+    """The template this run uses: the repository's, reordered by --field-order and
+    without the --drop-evidence field."""
+    return reorder_prompt(load_prompt_template(mode_prompt_key(args.input_mode)), args.field_order,
+                          args.drop_evidence)
+
+
+def run_fields(args) -> tuple[str, ...]:
+    """Output fields the run's prompt asks for (and its --constrained json schema has)."""
+    if args.input_mode in UNIMODAL:
+        return PROMPT_FIELDS[mode_prompt_key(args.input_mode)]
+    return output_fields(args.field_order, args.drop_evidence)
 
 
 def pkg_version(name: str) -> str:
@@ -288,7 +319,8 @@ def git_info() -> dict:
 def gpu_names(indices: list[int]) -> list[str]:
     out = subprocess.run(["nvidia-smi", "--query-gpu=index,name,memory.total", "--format=csv,noheader"],
                          capture_output=True, text=True).stdout.strip().splitlines()
-    rows = {int(l.split(",")[0]): l.strip() for l in out if l.strip()}
+    # nvidia-smi can fail (e.g. NVML driver/library mismatch): its message is not a GPU row
+    rows = {int(l.split(",")[0]): l.strip() for l in out if re.match(r"\d+,", l.strip())}
     return [rows.get(i, f"{i}, unknown") for i in indices]
 
 
@@ -436,7 +468,7 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
     if os.environ.get("VLLM_ENABLE_V1_MULTIPROCESSING") is not None:
         settings["VLLM_ENABLE_V1_MULTIPROCESSING"] = os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"]
     if args.constrained == "json":
-        template_schema = evidence_schema(["<option letters of the question>"], args.field_order)
+        template_schema = evidence_schema(["<option letters of the question>"], run_fields(args))
         settings["structured_output"] = {
             "mode": "json",
             "how": ("SamplingParams(structured_outputs=StructuredOutputsParams(json=schema)), "
@@ -455,6 +487,16 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
             "how": ("the JSON block of the repository prompt rewritten in this field order (every other "
                     "character unchanged; prompt_sha256 is of the rewritten template); with --constrained "
                     "json the schema's properties and 'required' follow the same order"),
+            "not_part_of_the_replication": True,
+        }
+    if args.drop_evidence != "none":  # added only when used
+        settings["drop_evidence"] = {
+            "field": DROP_FIELDS[args.drop_evidence],
+            "fields_asked": list(run_fields(args)),
+            "how": ("the field removed from the JSON block of the repository's video_audio prompt (every other "
+                    "character unchanged; prompt_sha256 is of the rewritten template); with --constrained json "
+                    "also from the schema"),
+            "scoring": "the dropped list is scored as empty (custom/score.py): grounding of the other modality",
             "not_part_of_the_replication": True,
         }
     # Answer probabilities: added only when used (older runs keep their [settings]).
@@ -660,7 +702,7 @@ def _forward_args(args) -> list[str]:
            "--max-model-len", str(args.max_model_len), "--gpu-memory-utilization",
            str(args.gpu_memory_utilization), "--max-num-seqs", str(args.max_num_seqs),
            "--batch-size", str(args.batch_size), "--constrained", args.constrained,
-           "--field-order", args.field_order,
+           "--field-order", args.field_order, "--drop-evidence", args.drop_evidence,
            "--audio-mask", args.audio_mask, "--mask-fill", args.mask_fill, "--mask-pad", str(args.mask_pad),
            "--video-mask", args.video_mask, "--video-fill", args.video_fill,
            "--video-mask-pad", str(args.video_mask_pad)]
@@ -828,7 +870,7 @@ def worker(args) -> None:
             sp["seed"] = request_seed(args.seed, rec["qa_id"])
         if args.constrained == "json":
             from vllm.sampling_params import StructuredOutputsParams
-            schema = evidence_schema(option_letters(rec["options"]), args.field_order)
+            schema = evidence_schema(option_letters(rec["options"]), run_fields(args))
             return inputs, SamplingParams(**sp, structured_outputs=StructuredOutputsParams(json=schema)), sp
         return inputs, SamplingParams(**sp), sp
 
@@ -995,7 +1037,7 @@ def worker(args) -> None:
                 # per-question copy; `videos` is shared by all questions of this video
                 masked, info = video_mask.mask_for_question(rec, videos[0], times, args.video_mask,
                                                             args.video_fill, args.video_mask_pad)
-                q_videos, q_meta = [masked], {**meta, "video_mask": info}
+                q_videos, q_meta = [masked], {**q_meta, "video_mask": info}  # keeps an audio_mask entry
             if args.pred_mask != "none":
                 # per-question copies; `audios` / `videos` are shared by all questions of this video
                 m_wav, m_frames, info = pred_mask.mask_for_question(
@@ -1030,6 +1072,9 @@ def main():
                          "ans = answer, v = visual_evidence, a = audio_evidence; default = the paper's order. "
                          "Evidence-first orders: use --constrained json (a free run looping on the intervals "
                          "never writes the answer)")
+    ap.add_argument("--drop-evidence", default="none", choices=["none", *DROP_FIELDS],
+                    help="av only: remove the audio_evidence / visual_evidence field from the prompt's JSON block "
+                         "(and schema), e.g. when that modality is masked whole (--audio-mask all / --video-mask all)")
     ap.add_argument("--constrained", default="none", choices=["none", "json"],
                     help="json = vLLM structured outputs: answer JSON with '[mm:ss,mm:ss]' timestamps "
                          f"(max {MAX_EVIDENCE_ITEMS} intervals per list); prompt unchanged")
@@ -1097,16 +1142,14 @@ def main():
             ap.error(f"CUDA_VISIBLE_DEVICES={cvd} and --gpus {args.gpus} disagree: give only one of them")
         if not re.fullmatch(r"\d+(,\d+)*", args.gpus):
             ap.error(f"GPUs must be physical indices like 2 or 0,1 (got {args.gpus!r})")
-    if args.constrained == "json" and args.input_mode in UNIMODAL:
-        ap.error("--constrained json has a video+audio schema; not available with --input-mode v/a/t")
+    if args.drop_evidence != "none" and args.input_mode != "av":
+        ap.error("--drop-evidence rewrites the video+audio prompt: only with --input-mode av")
     if args.field_order != DEFAULT_FIELD_ORDER and args.input_mode in UNIMODAL:
         ap.error("--field-order rewrites the video+audio prompt: not available with --input-mode v/a/t")
     if args.audio_mask != "none" and args.input_mode != "av":
         ap.error("--audio-mask is only available with --input-mode av")
     if args.video_mask != "none" and args.input_mode != "av":
         ap.error("--video-mask is only available with --input-mode av")
-    if args.video_mask != "none" and args.audio_mask != "none":
-        ap.error("--video-mask and --audio-mask together are not supported (yet)")
     if args.pred_mask != "none":
         if args.input_mode != "av":
             ap.error("--pred-mask is only available with --input-mode av")

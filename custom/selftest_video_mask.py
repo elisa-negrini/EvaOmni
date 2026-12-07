@@ -149,5 +149,31 @@ for q in records:
 check(True, f"{len(records)} questions parsed, {n_seg} evidence segments, "
             f"infeasible on a 5-minute video: {infeasible}")
 
+print("\n(h) keep-only targets (E3) and all")
+v = video(60)
+out_k, info_k = vm.mask_for_question(r, v, T, "keep-evidence", "black", 1.0)
+evf = [(8, 22), (38, 42)]
+kept = torch.zeros(60, dtype=torch.bool)
+for a, b in evf:
+    kept[a:b] = True
+check(info_k["kept_frames"] == [list(s) for s in evf], f"keep-evidence kept frames {info_k['kept_frames']}")
+check(torch.equal(out_k[kept], v[kept]) and bool((out_k[~kept] == 0).all()),
+      "keep-evidence: evidence frames identical, every other frame black")
+check(info_k["masked_frames"] == 60 - 18 and all(a % 2 == 0 and b % 2 == 0 for a, b in info_k["segments_frames"]),
+      "masked = complement, in whole pairs")
+_, info_r = vm.mask_for_question(r, v, T, "random", "black", 1.0)
+out_kr, info_kr = vm.mask_for_question(r, v, T, "keep-random", "black", 1.0)
+check(info_kr["kept_frames"] == info_r["segments_frames"], "keep-random keeps exactly the frames that random masks")
+krm = torch.zeros(60, dtype=torch.bool)
+for a, b in info_kr["kept_frames"]:
+    krm[a:b] = True
+check(torch.equal(out_kr[krm], v[krm]) and bool((out_kr[~krm] == 0).all()), "keep-random: kept frames identical, rest black")
+v61 = video(61)
+_, info_a = vm.mask_for_question(r, v61, [float(k) for k in range(61)], "all", "black", 1.0)
+check(info_a["masked_frames"] == 61, "all on 61 frames: the trailing odd frame is masked too")
+o_ko, i_ko = vm.mask_for_question(r, v61, [float(k) for k in range(61)], "keep-evidence", "black", 1.0)
+check(bool((o_ko[60] == 0).all()) and i_ko["masked_frames"] == 61 - 18, "keep-evidence on 61 frames masks the odd frame")
+check(torch.equal(v, video(60)), "input frames not modified")
+
 print("\nALL PASSED" if not failures else f"\n{len(failures)} FAILED")
 sys.exit(1 if failures else 0)

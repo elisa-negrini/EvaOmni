@@ -116,5 +116,39 @@ for q in records:
 check(True, f"{len(records)} questions parsed, {n_seg} evidence segments, "
             f"infeasible on a 5-minute track: {infeasible}")
 
+print("\n(g) keep-only targets (E3) and all")
+wav = track(60)
+F = round(am.FADE_S * SR)
+ev = am.evidence_segments(r, len(wav), 1.0)          # [9,21] [39,42] s
+comp = am.complement(ev, len(wav))
+check(comp == [(0, 9 * SR), (21 * SR, 39 * SR), (42 * SR, 60 * SR)], "complement of [9,21] [39,42] in 60 s")
+check(sum(b - a for a, b in comp + ev) == len(wav) and not overlaps(comp, ev), "complement + evidence = whole track")
+out_k, info_k = am.mask_for_question(r, wav, "keep-evidence", "silence", 1.0)
+keep = np.zeros(len(wav), bool)
+for a, b in ev:
+    keep[a:b] = True
+check(np.array_equal(out_k[keep], wav[keep]), "keep-evidence: evidence samples identical to the original")
+check(all(np.all(out_k[a + F:b - F] == 0) for a, b in comp), "keep-evidence: zeros elsewhere (fades excluded)")
+check(info_k["kept_segments_s"] == [[9.0, 21.0], [39.0, 42.0]] and info_k["masked_seconds"] == 45.0,
+      "keep-evidence: kept 15 s, masked 45 s")
+_, info_r = am.mask_for_question(r, wav, "random", "silence", 1.0)
+out_kr, info_kr = am.mask_for_question(r, wav, "keep-random", "silence", 1.0)
+check(info_kr["kept_segments_s"] == info_r["segments_s"] and not info_kr["control_infeasible"],
+      "keep-random keeps exactly the segments that random masks")
+kept_r = am.random_segments(ev, len(wav), random.Random(am._seed(r["qa_id"], "positions")))  # exact samples
+kr = np.zeros(len(wav), bool)
+for a, b in kept_r:
+    kr[a:b] = True
+check(np.array_equal(out_kr[kr], wav[kr])
+      and all(np.all(out_kr[a + F:b - F] == 0) for a, b in am.complement(kept_r, len(wav)))
+      and keep[~kr].sum() == keep.sum(),
+      "keep-random: kept segments identical, everything else (incl. the evidence) zeros")
+out_ki, info_ki = am.mask_for_question(r_big, track(30), "keep-random", "silence", 1.0)
+check(info_ki["control_infeasible"] and np.array_equal(out_ki, track(30)),
+      "keep-random that does not fit: control_infeasible, audio unchanged (exclude in analysis)")
+out_a, info_a = am.mask_for_question(r, wav, "all", "silence", 1.0)
+check(np.all(out_a[F:-F] == 0) and info_a["masked_seconds"] == 60.0 and out_a.shape == wav.shape, "all: whole track")
+check(np.array_equal(wav, track(60)), "input waveform not modified")
+
 print("\nALL PASSED" if not failures else f"\n{len(failures)} FAILED")
 sys.exit(1 if failures else 0)

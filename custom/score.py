@@ -344,6 +344,10 @@ def format_report(records: list[dict], results: dict[str, dict],
 UNASKED_BY_INPUT = {"v": ("audio_evidence",), "a": ("visual_evidence",),
                     "t": ("visual_evidence", "audio_evidence")}
 GIVEN_MODALITY = {"v": "visual", "a": "audio"}
+# av runs with --drop-evidence (custom/run_qwen_omni.py): the prompt does not ask for
+# that list either; scored as empty, grounding reported for the other modality.
+DROPPED_FIELD = {"audio_evidence": ("audio_evidence",), "visual_evidence": ("visual_evidence",)}
+KEPT_MODALITY = {"audio_evidence": "visual", "visual_evidence": "audio"}
 
 
 def fill_unasked(raw: str, unasked) -> str:
@@ -831,11 +835,14 @@ def probs_summary(records: list[dict], blocks: dict[str, dict | None]) -> dict |
 
 
 def score_records(records: list[dict], results: dict[str, dict],
-                  video_seconds: dict[str, float] | None = None, input_mode: str = "av") -> dict:
+                  video_seconds: dict[str, float] | None = None, input_mode: str = "av",
+                  dropped: str | None = None) -> dict:
     """Everything that results.json holds except run name and input statistics.
     Metric maths: scripts/eval_example.py::compute_grounded_scores (authors' code).
-    input_mode v/a/t: the evidence lists the prompt does not ask for are scored as empty."""
-    unasked = UNASKED_BY_INPUT.get(input_mode, ())
+    input_mode v/a/t, or dropped (an av run's --drop-evidence field): the evidence lists
+    the prompt does not ask for are scored as empty."""
+    unasked = DROPPED_FIELD[dropped] if dropped else UNASKED_BY_INPUT.get(input_mode, ())
+    given = KEPT_MODALITY[dropped] if dropped else GIVEN_MODALITY.get(input_mode)
     modes = {m: score_mode(records, results, m, unasked) for m in MODES}
     sources = answer_source_report(records, results)
     vsec = video_seconds or {}
@@ -888,8 +895,7 @@ def score_records(records: list[dict], results: dict[str, dict],
             "letters": letters,
         },
         **({"input_mode": input_mode, "unasked_evidence_scored_empty": list(unasked)} if unasked else {}),
-        **({"given_modality": given_modality_report(records, modes, GIVEN_MODALITY[input_mode])}
-           if input_mode in GIVEN_MODALITY else {}),
+        **({"given_modality": given_modality_report(records, modes, given)} if given else {}),
         **({"intervals_summary": intervals_summary(records, iblocks)} if iblocks is not None else {}),
         "questions": questions,
     })
@@ -1140,6 +1146,9 @@ def format_evaluation(res: dict, title: str, scored: str, meta: dict | None = No
                  " (Table 6(d) text-only uses other models)"),
               "           Evidence lists the prompt does not ask for are scored as empty: "
               "C.G. <= Acc./2, B.G. = 0."]
+    if st.get("drop_evidence"):
+        L += [f"PROMPT   : {st['drop_evidence']['field']} not asked (--drop-evidence); that list is scored as "
+              "empty, so C.G. <= Acc./2 and B.G. = 0. See the grounding of the other modality below."]
     L += ["Values in %. Failed or missing answers count 0." + (" In brackets: ours - paper." if show_diff else ""),
           ""]
     if res["n_questions"] != 1027:
@@ -1218,7 +1227,8 @@ def score_run_dir(run_dir: Path, annotation: Path) -> None:
         text = None
     else:
         vsec = {r["video_id"]: r["video_seconds"] for r in results.values() if r.get("video_seconds")}
-        scored_part = score_records(records, results, vsec, meta["settings"].get("input_mode", "av"))
+        scored_part = score_records(records, results, vsec, meta["settings"].get("input_mode", "av"),
+                                    (meta["settings"].get("drop_evidence") or {}).get("field"))
         questions = scored_part.pop("questions")
         res = {**head, **scored_part, "input": _rounded(stats), "questions": questions}
         text = format_evaluation(res, run_dir.name, scored, meta)

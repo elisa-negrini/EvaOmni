@@ -13,6 +13,14 @@ the same as in av:
                      If they do not fit, nothing is masked and the question is
                      flagged control_infeasible;
 
+  target "keep-evidence"  sufficiency (E3): everything EXCEPT the (padded) evidence is
+                     replaced, i.e. only the evidence stays audible;
+  target "keep-random"    its control: only the "random" segments above stay audible
+                     (same number and lengths as the evidence, outside it). If they do
+                     not fit, nothing is masked and control_infeasible is set: exclude
+                     those questions;
+  target "all"       the whole track is replaced (floor of the keep-only conditions);
+
   fill "silence"     zeros;
   fill "noise"       white Gaussian noise with the RMS of the whole original track
                      (seeded by qa_id), clipped to [-1, 1].
@@ -33,7 +41,7 @@ import numpy as np
 SR = 16000          # qwen_omni_utils sample rate
 FADE_S = 0.010      # fade at each end of a segment, inside the segment
 SEED = 20261118     # fixed: random positions and noise depend only on qa_id
-TARGETS = ("evidence", "random")
+TARGETS = ("evidence", "random", "keep-evidence", "keep-random", "all")
 FILLS = ("silence", "noise")
 
 
@@ -68,6 +76,18 @@ def evidence_segments(rec: dict, n_samples: int, pad: float) -> list[tuple[int, 
         if b > a:
             segs.append((a, b))
     return _merge(segs)
+
+
+def complement(segs: list[tuple[int, int]], n: int) -> list[tuple[int, int]]:
+    """[0, n) minus the (merged) segments, as sorted ranges."""
+    out, pos = [], 0
+    for a, b in _merge(segs):
+        if a > pos:
+            out.append((pos, a))
+        pos = max(pos, b)
+    if pos < n:
+        out.append((pos, n))
+    return out
 
 
 def random_segments(evidence: list[tuple[int, int]], n_samples: int,
@@ -125,15 +145,20 @@ def mask_for_question(rec: dict, wav: np.ndarray, target: str, fill: str,
     s = lambda x: round(x / SR, 3)  # noqa: E731
     evidence = evidence_segments(rec, len(wav), pad)
     info: dict = {"target": target, "fill": fill}
-    if target == "evidence":
+    if target in ("evidence", "keep-evidence"):
         segments = evidence
-    else:
+    elif target == "all":
+        segments = [(0, len(wav))] if len(wav) else []
+    else:  # random, keep-random: the same placement (seed from qa_id)
         segments = random_segments(evidence, len(wav), random.Random(_seed(rec["qa_id"], "positions")))
         info["evidence_segments_s"] = [[s(a), s(b)] for a, b in evidence]
         info["control_infeasible"] = segments is None
         if segments is None:
             info.update(segments_s=[], masked_seconds=0.0, audio_sha256=waveform_sha256(wav))
             return wav, info
+    if target.startswith("keep-"):  # keep only these segments: mask everything else
+        info["kept_segments_s"] = [[s(a), s(b)] for a, b in segments]
+        segments = complement(segments, len(wav))
     noise_rms = float(np.sqrt(np.mean(wav.astype(np.float64) ** 2)))
     out = apply_mask(wav, segments, fill, noise_rms, _seed(rec["qa_id"], "noise"))
     info["segments_s"] = [[s(a), s(b)] for a, b in segments]
@@ -142,6 +167,18 @@ def mask_for_question(rec: dict, wav: np.ndarray, target: str, fill: str,
         info["noise_rms"] = round(noise_rms, 6)
     info["audio_sha256"] = waveform_sha256(out)
     return out, info
+
+
+_RANDOM_HOW = ("same number and lengths as the padded evidence, uniform positions outside it and "
+               "non-overlapping, seed from qa_id; if they do not fit, no mask and control_infeasible=true")
+SEGMENTS_HOW = {
+    # evidence / random: the exact strings of the runs made before 2026-12-03 (--resume compares them)
+    "evidence": "evidence: the question's audio evidence +/- pad, clipped, merged",
+    "random": "random: " + _RANDOM_HOW,
+    "keep-evidence": "masked: everything except the question's audio evidence +/- pad (only the evidence is kept)",
+    "keep-random": "masked: everything except random segments (" + _RANDOM_HOW + ")",
+    "all": "masked: the whole track",
+}
 
 
 def settings_entry(target: str, fill: str, pad: float) -> dict:
@@ -154,10 +191,7 @@ def settings_entry(target: str, fill: str, pad: float) -> dict:
         "seed": SEED,
         "where": ("custom/audio_mask.py, on a per-question copy of the 16 kHz waveform from "
                   "qwen_omni_utils, just before the request; same length, frames untouched"),
-        "segments": ("evidence: the question's audio evidence +/- pad, clipped, merged" if target == "evidence"
-                     else "random: same number and lengths as the padded evidence, uniform positions "
-                          "outside it and non-overlapping, seed from qa_id; if they do not fit, no mask "
-                          "and control_infeasible=true"),
+        "segments": SEGMENTS_HOW[target],
         "fill_how": ("zeros" if fill == "silence"
                      else "white Gaussian noise, RMS of the whole original track, seed from qa_id, clip [-1, 1]"),
         "fade": "linear, inside each segment (outside samples untouched)",
