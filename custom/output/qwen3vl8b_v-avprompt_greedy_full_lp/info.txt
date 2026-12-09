@@ -1,0 +1,60 @@
+EvaOmni run: qwen3vl8b_v-avprompt_greedy_full_lp
+E5 deaf model Qwen3-VL-8B-Instruct, deterministic: frames only, video_audio prompt (asks for audio evidence it cannot hear); greedy, free output, max_tokens 2048, --answer-logprobs, full
+
+[run]
+run_name                  : "qwen3vl8b_v-avprompt_greedy_full_lp"
+description               : "E5 deaf model Qwen3-VL-8B-Instruct, deterministic: frames only, video_audio prompt (asks for audio evidence it cannot hear); greedy, free output, max_tokens 2048, --answer-logprobs, full"
+started                   : "2026-12-07T15:59:38+01:00"
+command                   : "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/run_qwen3vl.py --run-name qwen3vl8b_v-avprompt_greedy_full_lp --input-mode v-avprompt --decoding greedy --answer-logprobs --subset full --max-num-seqs 8 --batch-size 8 --max-tokens 2048 --description 'E5 deaf model Qwen3-VL-8B-Instruct, deterministic: frames only, video_audio prompt (asks for audio evidence it cannot hear); greedy, free output, max_tokens 2048, --answer-logprobs, full'"
+host                      : "coruscant"
+python                    : "3.12.13"
+gpus                      : ["0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB"]
+num_workers               : 1
+gpu_memory_utilization    : 0.8
+batch_size                : 8
+git_commit                : "99a61f3518bd8ee8211bd067a17af3293520095c"
+originals_unmodified      : true
+git_status_outside_custom : ""
+
+[settings]
+model                  : "Qwen/Qwen3-VL-8B-Instruct"
+model_revision         : "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+engine                 : "vllm.LLM (offline, V1 engine)"
+dtype                  : "bfloat16"
+library_versions       : {"vllm": "0.17.1", "torch": "2.10.0", "transformers": "4.57.6", "numpy": "2.2.6", "qwen-omni-utils": "0.0.9", "decord": "0.6.0"}
+annotation             : "data/test_file.json"
+annotation_sha256      : "b35ab6e7b34b59ea522278d16143ffc27674f1e8246f24673fa02a21df80144b"
+subset                 : "full"
+subset_n               : 1027
+subset_qa_ids_sha256   : "c7027daa9dd1b806770f733c718a362ca52b5e588c98f1d939a9308bea8d4867"
+video_dir              : "/nfs/data_lambda/enegrini/EvaOmni/data/resized_video"
+input_mode             : "v-avprompt"
+input_description      : "video frames only (the model has no audio input), but the video+audio prompt: asks for audio evidence too"
+audio                  : "none: Qwen3-VL has no audio input"
+fps                    : 1.0
+video_frame_processing : "frames exactly as in the Qwen3-Omni runs: qwen_omni_utils.process_mm_info(use_audio_in_video=False) defaults (image_patch_size=14, max 768 frames, bicubic resize to multiples of 28); passed to vLLM as (frames, metadata: source fps, kept frame indices, do_sample_frames=False); then the HF Qwen3-VL video processor (patch 16, merge 2, temporal patch 2, resize to multiples of 32) with size={'shortest_edge': 131072, 'longest_edge': 150994944} (default budget raised: no further downscaling)"
+time_encoding          : "Qwen3-VL text timestamps '<t seconds>' before each frame pair, from the real frame times (frame index / source fps, mean of the pair)"
+system_prompt          : null
+message_order          : "video first, then question text"
+prompt_key             : "video_audio"
+prompt_sha256          : "eb7a65b9e0b541b77d935d3631f12fde2f5d16c76f50b3e503abacbcf5e69149"
+prompt_fill            : "PROMPTS['video_audio'].format(question=rec['question'], options=rec['options'])"
+fields_asked           : ["answer", "visual_evidence", "audio_evidence"]
+decoding               : "greedy"
+sampling_params        : {"temperature": 0.0, "max_tokens": 2048}
+seed                   : 1234
+seed_scheme            : "LLM(seed=seed), plus per-request SamplingParams(seed=sha256(f'{seed}-{qa_id}')) when sampling"
+max_model_len          : 65536
+limit_mm_per_prompt    : {"image": 0, "video": 1}
+mm_processor_cache_gb  : 0
+enable_prefix_caching  : true
+max_num_seqs           : 8
+long_video_policy      : "no truncation: prompts longer than max_model_len are recorded as status=error (error_type=prompt_too_long) and score zero"
+determinism            : {"batch_invariant": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN", "enforce_eager": "LLM(enforce_eager=True): no CUDA graphs, no torch.compile", "global_seeds": "in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, PYTHONHASHSEED=--seed"}
+scoring                : "as a video+audio run: audio_evidence scored normally (the model cannot hear: its audio grounding is a no-audio baseline)"
+answer_logprobs        : {"how": "SamplingParams(logprobs=20), raw logprobs; does not change the output", "position": "first generated token whose preceding text ends with '\"answer\": \"'", "stored": "output.answer_logprobs (as in custom/run_qwen_omni.py)"}
+
+Finished     : 2026-12-07T19:39:16+01:00  (this session 219.6 min; since first start 219.6 min)
+Questions    : 1027  succeeded 1027  failed 0 
+
+Scored       : 2026-12-07T19:39:16+01:00  -> evaluation/
