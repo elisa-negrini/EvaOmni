@@ -686,8 +686,20 @@ addEventListener('load',fit);addEventListener('resize',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);fit();})();</script>"""
 
 
-def w_html(week, path, key, height=500, scrolling=True):
+# Tables as wide as their content, not as the page: no columns stretched over empty space.
+# A wider table than the frame scrolls sideways. ::: html ... wide=true keeps the page's own widths.
+_NARROW_CSS = "<style>table{width:auto!important;max-width:100%}body{overflow-x:auto}</style>"
+
+
+def _flag(v) -> bool:
+    """Widget flag written as wide=true / wide=false (reports.parse_args keeps it a string)."""
+    return v is True or str(v).strip().lower() in ("true", "1", "yes")
+
+
+def w_html(week, path, key, height=500, scrolling=True, wide=False):
     html = _asset(week, path).read_text(encoding="utf-8")
+    if not _flag(wide):
+        html = html.replace("</head>", _NARROW_CSS + "</head>", 1) if "</head>" in html else _NARROW_CSS + html
     if height == "auto":
         html = html.replace("</body>", _FIT_SCRIPT + "</body>") if "</body>" in html else html + _FIT_SCRIPT
         components.html(html, height=400, scrolling=True)  # 400 + scrollbar only if the script cannot run
@@ -699,8 +711,9 @@ def w_image(week, path, key, caption=None):
     st.image(str(_asset(week, path)), caption=caption)
 
 
-def w_table(week, path, key, height=None, highlight=None):
-    """highlight=<text>: rows whose first column contains <text> get a light yellow background."""
+def w_table(week, path, key, height=None, highlight=None, wide=False):
+    """highlight=<text>: rows whose first column contains <text> get a light yellow background.
+    The table is as wide as its columns; wide=true stretches it to the page width."""
     df = pd.read_csv(_asset(week, path))
     shown = df
     if highlight:
@@ -709,7 +722,8 @@ def w_table(week, path, key, height=None, highlight=None):
         hl = raw.iloc[:, 0].str.contains(str(highlight), regex=False)
         bg = "background-color: rgba(250, 204, 21, 0.22)"
         shown = raw.style.apply(lambda r: [bg if hl[r.name] else ""] * len(r), axis=1)
-    st.dataframe(shown, hide_index=True, width="stretch", **({"height": int(height)} if height else {}))
+    st.dataframe(shown, hide_index=True, width="stretch" if _flag(wide) else "content",
+                 **({"height": int(height)} if height else {}))
 
 
 def w_runs_table(week, *names, key, runs=None, parser=None):
