@@ -1,0 +1,955 @@
+job 101063 on coruscant, CUDA_VISIBLE_DEVICES=0, RUNS=aska-anslast-free SUBSET=full MNS=8, Tue Dec  8 19:39:39 CET 2026
+Run dir: /nfs/data_lambda/enegrini/EvaOmni/custom/output/qwen3omni_av-aska-anslast_greedy_full_lp
+Questions: 1027  already done: 0  pending: 1027
+  worker 0 on GPU 0: 1027 questions
+qwen-vl-utils using decord to read video.
+[w0] 1027 questions, video reader backend: decord
+[evaomni_vllm_patch] Qwen3-Omni embed_input_ids patched (pid 594885, audit=False)
+INFO 12-08 19:39:52 [arg_utils.py:640] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen3-Omni-30B-A3B-Instruct] to model_path [/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695]
+INFO 12-08 19:39:52 [utils.py:238] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 1234, 'max_model_len': 65536, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.8, 'max_num_seqs': 8, 'disable_log_stats': True, 'revision': '26291f793822fb6be9555850f06dfe95f2d7e695', 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 0, 'video': 1, 'audio': 1}, 'mm_processor_cache_gb': 0, 'attention_backend': 'FLASH_ATTN', 'model': '/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695'}
+WARNING 12-08 19:39:52 [envs.py:1710] Unknown vLLM environment variable detected: VLLM_BATCH_INVARIANT
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_interleaved', 'interleaved', 'mrope_section'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+INFO 12-08 19:39:52 [model.py:531] Resolved architecture: Qwen3OmniMoeForConditionalGeneration
+INFO 12-08 19:39:52 [model.py:1554] Using max model len 65536
+INFO 12-08 19:39:52 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-08 19:39:52 [vllm.py:747] Asynchronous scheduling is enabled.
+WARNING 12-08 19:39:52 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 19:39:52 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 19:39:52 [vllm.py:957] Cudagraph is disabled under eager mode
+WARNING 12-08 19:39:52 [vllm.py:1120] Disabling cascade attention when VLLM_BATCH_INVARIANT is enabled.
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=594943) [evaomni_vllm_patch] Qwen3-Omni embed_input_ids patched (pid 594943, audit=False)
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:05 [core.py:101] Initializing a V1 LLM engine (v0.17.1) with config: model='/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', speculative_config=None, tokenizer='/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', skip_tokenizer_init=False, tokenizer_mode=auto, revision=26291f793822fb6be9555850f06dfe95f2d7e695, tokenizer_revision=26291f793822fb6be9555850f06dfe95f2d7e695, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=1234, served_model_name=/home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+[W1208 19:40:05.586468605 Context.cpp:534] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:05 [parallel_state.py:1393] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://192.168.160.24:36443 backend=nccl
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:05 [parallel_state.py:1715] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore_DP0 pid=594943) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [base.py:106] Offloader set to NoopOffloader
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [gpu_model_runner.py:4281] Starting to load model /home/elisa.negrini/.cache/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695...
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [cuda.py:453] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [mm_encoder_attention.py:215] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [vllm.py:747] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=594943) WARNING 12-08 19:40:08 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore_DP0 pid=594943) WARNING 12-08 19:40:08 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [vllm.py:957] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [cuda.py:368] Using AttentionBackendEnum.FLASH_ATTN backend.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [flash_attn.py:587] Using FlashAttention version 2
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:08 [unquantized.py:186] Using TRITON backend for Unquantized MoE
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:   0% Completed | 0/15 [00:00<?, ?it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:   7% Completed | 1/15 [00:00<00:06,  2.18it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  13% Completed | 2/15 [00:00<00:06,  2.06it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  20% Completed | 3/15 [00:01<00:05,  2.02it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  27% Completed | 4/15 [00:01<00:05,  2.01it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  33% Completed | 5/15 [00:02<00:05,  2.00it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  40% Completed | 6/15 [00:02<00:04,  1.99it/s]
+  [2026-12-08T19:40:12+01:00] recorded 0/1027 (ok 0)
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  47% Completed | 7/15 [00:03<00:04,  1.99it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  53% Completed | 8/15 [00:03<00:03,  1.99it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  60% Completed | 9/15 [00:04<00:03,  1.98it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  67% Completed | 10/15 [00:04<00:02,  1.99it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  73% Completed | 11/15 [00:05<00:02,  1.98it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  80% Completed | 12/15 [00:06<00:01,  1.98it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards:  87% Completed | 13/15 [00:06<00:00,  2.15it/s]
+(EngineCore_DP0 pid=594943) Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:06<00:00,  2.33it/s]
+(EngineCore_DP0 pid=594943) 
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:15 [default_loader.py:293] Loading weights took 6.47 seconds
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:16 [gpu_model_runner.py:4364] Model loading took 59.34 GiB memory and 6.756879 seconds
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:16 [gpu_model_runner.py:5280] Encoder cache will be initialized with a budget of 62720 tokens, and profiled with 1 video items of the maximum feature size.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:18 [gpu_worker.py:424] Available KV cache memory: 14.71 GiB
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:18 [kv_cache_utils.py:1314] GPU KV cache size: 160,608 tokens
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:18 [kv_cache_utils.py:1319] Maximum concurrency for 65,536 tokens per request: 2.45x
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:18 [core.py:282] init engine (profile, create kv cache, warmup model) took 2.51 seconds
+(EngineCore_DP0 pid=594943) WARNING 12-08 19:40:18 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore_DP0 pid=594943) WARNING 12-08 19:40:18 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=594943) INFO 12-08 19:40:18 [vllm.py:957] Cudagraph is disabled under eager mode
+INFO 12-08 19:40:18 [llm.py:388] Supported tasks: ['generate', 'transcription']
+[2026-12-08 19:40:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/002.mp4', total_frames=556, video_fps=1.0, time=0.434s
+[2026-12-08 19:40:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/001.mp4', total_frames=526, video_fps=1.0, time=0.500s
+[2026-12-08 19:40:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/003.mp4', total_frames=653, video_fps=1.0, time=0.580s
+[2026-12-08 19:40:26] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/004.mp4', total_frames=420, video_fps=1.0, time=0.207s
+[2026-12-08 19:40:26] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/005.mp4', total_frames=673, video_fps=1.0, time=0.577s
+[2026-12-08 19:40:27] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/006.mp4', total_frames=623, video_fps=1.0, time=0.755s
+[2026-12-08 19:40:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/007.mp4', total_frames=422, video_fps=1.0, time=0.681s
+  [2026-12-08T19:40:42+01:00] recorded 0/1027 (ok 0)
+[w0] 2026-12-08T19:41:01+01:00 wrote 8 (36.2 s)
+[2026-12-08 19:41:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/009.mp4', total_frames=240, video_fps=1.0, time=0.162s
+[2026-12-08 19:41:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/010.mp4', total_frames=481, video_fps=1.0, time=0.479s
+[2026-12-08 19:41:03] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/008.mp4', total_frames=624, video_fps=1.0, time=0.581s
+[2026-12-08 19:41:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/011.mp4', total_frames=333, video_fps=1.0, time=0.516s
+  [2026-12-08T19:41:12+01:00] recorded 8/1027 (ok 8)
+[w0] 2026-12-08T19:41:33+01:00 wrote 8 (32.6 s)
+[2026-12-08 19:41:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/014.mp4', total_frames=115, video_fps=1.0, time=0.063s
+[2026-12-08 19:41:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/012.mp4', total_frames=335, video_fps=1.0, time=0.216s
+[2026-12-08 19:41:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/013.mp4', total_frames=600, video_fps=1.0, time=0.293s
+[2026-12-08 19:41:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/015.mp4', total_frames=704, video_fps=1.0, time=0.412s
+[2026-12-08 19:41:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/016.mp4', total_frames=625, video_fps=1.0, time=0.506s
+[2026-12-08 19:41:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/017.mp4', total_frames=684, video_fps=1.0, time=0.464s
+[2026-12-08 19:41:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/018.mp4', total_frames=537, video_fps=1.0, time=0.527s
+  [2026-12-08T19:41:42+01:00] recorded 16/1027 (ok 16)
+  [2026-12-08T19:42:12+01:00] recorded 16/1027 (ok 16)
+[w0] 2026-12-08T19:42:14+01:00 wrote 8 (37.9 s)
+[2026-12-08 19:42:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/020.mp4', total_frames=391, video_fps=1.0, time=0.358s
+[2026-12-08 19:42:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/019.mp4', total_frames=664, video_fps=1.0, time=0.674s
+[2026-12-08 19:42:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/021.mp4', total_frames=662, video_fps=1.0, time=1.011s
+  [2026-12-08T19:42:42+01:00] recorded 24/1027 (ok 24)
+  [2026-12-08T19:43:12+01:00] recorded 24/1027 (ok 24)
+  [2026-12-08T19:43:42+01:00] recorded 24/1027 (ok 24)
+  [2026-12-08T19:44:12+01:00] recorded 24/1027 (ok 24)
+  [2026-12-08T19:44:42+01:00] recorded 24/1027 (ok 24)
+  [2026-12-08T19:45:12+01:00] recorded 24/1027 (ok 24)
+[w0] 2026-12-08T19:45:20+01:00 wrote 8 (185.2 s)
+[2026-12-08 19:45:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/024.mp4', total_frames=473, video_fps=1.0, time=0.382s
+[2026-12-08 19:45:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/023.mp4', total_frames=630, video_fps=1.0, time=0.821s
+[2026-12-08 19:45:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/022.mp4', total_frames=660, video_fps=1.0, time=0.967s
+[2026-12-08 19:45:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/025.mp4', total_frames=493, video_fps=1.0, time=0.216s
+  [2026-12-08T19:45:42+01:00] recorded 32/1027 (ok 32)
+[w0] 2026-12-08T19:46:00+01:00 wrote 8 (40.1 s)
+[2026-12-08 19:46:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/026.mp4', total_frames=633, video_fps=1.0, time=0.555s
+[2026-12-08 19:46:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/028.mp4', total_frames=626, video_fps=1.0, time=0.596s
+[2026-12-08 19:46:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/027.mp4', total_frames=641, video_fps=1.0, time=0.880s
+[2026-12-08 19:46:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/029.mp4', total_frames=577, video_fps=1.0, time=0.250s
+  [2026-12-08T19:46:12+01:00] recorded 40/1027 (ok 40)
+[w0] 2026-12-08T19:46:40+01:00 wrote 8 (40.0 s)
+  [2026-12-08T19:46:42+01:00] recorded 48/1027 (ok 48)
+[2026-12-08 19:46:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/032.mp4', total_frames=441, video_fps=1.0, time=0.321s
+[2026-12-08 19:46:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/030.mp4', total_frames=575, video_fps=1.0, time=0.449s
+[2026-12-08 19:46:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/031.mp4', total_frames=612, video_fps=1.0, time=0.593s
+  [2026-12-08T19:47:12+01:00] recorded 48/1027 (ok 48)
+[w0] 2026-12-08T19:47:18+01:00 wrote 8 (37.7 s)
+[2026-12-08 19:47:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/033.mp4', total_frames=511, video_fps=1.0, time=0.244s
+  [2026-12-08T19:47:42+01:00] recorded 56/1027 (ok 56)
+[w0] 2026-12-08T19:47:52+01:00 wrote 8 (34.6 s)
+[2026-12-08 19:47:54] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/035.mp4', total_frames=326, video_fps=1.0, time=0.191s
+[2026-12-08 19:47:54] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/034.mp4', total_frames=409, video_fps=1.0, time=0.489s
+[2026-12-08 19:47:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/036.mp4', total_frames=779, video_fps=1.0, time=0.646s
+  [2026-12-08T19:48:12+01:00] recorded 64/1027 (ok 64)
+[w0] 2026-12-08T19:48:29+01:00 wrote 8 (36.0 s)
+[2026-12-08 19:48:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/039.mp4', total_frames=317, video_fps=1.0, time=0.196s
+[2026-12-08 19:48:31] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/037.mp4', total_frames=614, video_fps=1.0, time=0.589s
+[2026-12-08 19:48:31] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/038.mp4', total_frames=650, video_fps=1.0, time=0.856s
+[2026-12-08 19:48:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/040.mp4', total_frames=267, video_fps=1.0, time=0.572s
+[2026-12-08 19:48:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/041.mp4', total_frames=247, video_fps=1.0, time=0.121s
+  [2026-12-08T19:48:42+01:00] recorded 72/1027 (ok 72)
+  [2026-12-08T19:49:12+01:00] recorded 72/1027 (ok 72)
+  [2026-12-08T19:49:42+01:00] recorded 72/1027 (ok 72)
+  [2026-12-08T19:50:12+01:00] recorded 72/1027 (ok 72)
+  [2026-12-08T19:50:42+01:00] recorded 72/1027 (ok 72)
+[w0] 2026-12-08T19:51:06+01:00 wrote 8 (154.2 s)
+[2026-12-08 19:51:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/042.mp4', total_frames=273, video_fps=1.0, time=0.212s
+[2026-12-08 19:51:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/043.mp4', total_frames=620, video_fps=1.0, time=0.402s
+  [2026-12-08T19:51:12+01:00] recorded 80/1027 (ok 80)
+[w0] 2026-12-08T19:51:34+01:00 wrote 8 (27.5 s)
+[2026-12-08 19:51:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/045.mp4', total_frames=125, video_fps=1.0, time=0.093s
+[2026-12-08 19:51:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/046.mp4', total_frames=334, video_fps=1.0, time=0.185s
+[2026-12-08 19:51:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/044.mp4', total_frames=402, video_fps=1.0, time=0.560s
+[2026-12-08 19:51:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/047.mp4', total_frames=575, video_fps=1.0, time=0.361s
+[2026-12-08 19:51:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/048.mp4', total_frames=267, video_fps=1.0, time=0.307s
+  [2026-12-08T19:51:42+01:00] recorded 88/1027 (ok 88)
+  [2026-12-08T19:52:12+01:00] recorded 88/1027 (ok 88)
+  [2026-12-08T19:52:42+01:00] recorded 88/1027 (ok 88)
+  [2026-12-08T19:53:12+01:00] recorded 88/1027 (ok 88)
+[w0] 2026-12-08T19:53:20+01:00 wrote 8 (103.3 s)
+[2026-12-08 19:53:20] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/050.mp4', total_frames=165, video_fps=1.0, time=0.088s
+[2026-12-08 19:53:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/049.mp4', total_frames=285, video_fps=1.0, time=0.321s
+[2026-12-08 19:53:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/051.mp4', total_frames=305, video_fps=1.0, time=0.310s
+[2026-12-08 19:53:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/052.mp4', total_frames=166, video_fps=1.0, time=0.216s
+[2026-12-08 19:53:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/054.mp4', total_frames=220, video_fps=1.0, time=0.174s
+[2026-12-08 19:53:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/055.mp4', total_frames=217, video_fps=1.0, time=0.277s
+[2026-12-08 19:53:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/053.mp4', total_frames=386, video_fps=1.0, time=0.478s
+  [2026-12-08T19:53:42+01:00] recorded 96/1027 (ok 96)
+  [2026-12-08T19:54:12+01:00] recorded 96/1027 (ok 96)
+  [2026-12-08T19:54:42+01:00] recorded 96/1027 (ok 96)
+  [2026-12-08T19:55:12+01:00] recorded 96/1027 (ok 96)
+[w0] 2026-12-08T19:55:34+01:00 wrote 8 (131.9 s)
+[2026-12-08 19:55:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/056.mp4', total_frames=207, video_fps=1.0, time=0.164s
+[2026-12-08 19:55:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/057.mp4', total_frames=584, video_fps=1.0, time=0.307s
+  [2026-12-08T19:55:42+01:00] recorded 104/1027 (ok 104)
+[w0] 2026-12-08T19:55:51+01:00 wrote 8 (16.8 s)
+[2026-12-08 19:55:51] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/058.mp4', total_frames=151, video_fps=1.0, time=0.093s
+[w0] 2026-12-08T19:56:06+01:00 wrote 8 (15.6 s)
+[2026-12-08 19:56:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/060.mp4', total_frames=150, video_fps=1.0, time=0.111s
+[2026-12-08 19:56:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/059.mp4', total_frames=339, video_fps=1.0, time=0.223s
+  [2026-12-08T19:56:12+01:00] recorded 120/1027 (ok 120)
+[w0] 2026-12-08T19:56:20+01:00 wrote 8 (13.4 s)
+[2026-12-08 19:56:20] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/061.mp4', total_frames=112, video_fps=1.0, time=0.067s
+[2026-12-08 19:56:20] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/062.mp4', total_frames=133, video_fps=1.0, time=0.179s
+[2026-12-08 19:56:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/063.mp4', total_frames=387, video_fps=1.0, time=0.203s
+  [2026-12-08T19:56:42+01:00] recorded 128/1027 (ok 128)
+[w0] 2026-12-08T19:56:42+01:00 wrote 8 (22.7 s)
+[2026-12-08 19:56:43] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/064.mp4', total_frames=365, video_fps=1.0, time=0.254s
+[2026-12-08 19:56:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/065.mp4', total_frames=451, video_fps=1.0, time=0.350s
+  [2026-12-08T19:57:12+01:00] recorded 136/1027 (ok 136)
+  [2026-12-08T19:57:42+01:00] recorded 136/1027 (ok 136)
+  [2026-12-08T19:58:12+01:00] recorded 136/1027 (ok 136)
+[w0] 2026-12-08T19:58:25+01:00 wrote 8 (102.4 s)
+[2026-12-08 19:58:26] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/067.mp4', total_frames=471, video_fps=1.0, time=0.304s
+[2026-12-08 19:58:26] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/066.mp4', total_frames=466, video_fps=1.0, time=0.321s
+  [2026-12-08T19:58:42+01:00] recorded 144/1027 (ok 144)
+  [2026-12-08T19:59:12+01:00] recorded 144/1027 (ok 144)
+  [2026-12-08T19:59:42+01:00] recorded 144/1027 (ok 144)
+  [2026-12-08T20:00:12+01:00] recorded 144/1027 (ok 144)
+[w0] 2026-12-08T20:00:31+01:00 wrote 8 (125.7 s)
+[2026-12-08 20:00:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/070.mp4', total_frames=467, video_fps=1.0, time=0.239s
+[2026-12-08 20:00:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/069.mp4', total_frames=540, video_fps=1.0, time=0.508s
+[2026-12-08 20:00:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/068.mp4', total_frames=600, video_fps=1.0, time=0.650s
+[2026-12-08 20:00:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/071.mp4', total_frames=417, video_fps=1.0, time=0.292s
+[2026-12-08 20:00:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/072.mp4', total_frames=548, video_fps=1.0, time=0.242s
+  [2026-12-08T20:00:42+01:00] recorded 152/1027 (ok 152)
+  [2026-12-08T20:01:12+01:00] recorded 152/1027 (ok 152)
+  [2026-12-08T20:01:42+01:00] recorded 152/1027 (ok 152)
+  [2026-12-08T20:02:12+01:00] recorded 152/1027 (ok 152)
+  [2026-12-08T20:02:42+01:00] recorded 152/1027 (ok 152)
+  [2026-12-08T20:03:12+01:00] recorded 152/1027 (ok 152)
+[w0] 2026-12-08T20:03:30+01:00 wrote 8 (175.2 s)
+[2026-12-08 20:03:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/075.mp4', total_frames=211, video_fps=1.0, time=0.134s
+[2026-12-08 20:03:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/073.mp4', total_frames=611, video_fps=1.0, time=0.453s
+[2026-12-08 20:03:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/074.mp4', total_frames=542, video_fps=1.0, time=0.468s
+[2026-12-08 20:03:32] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/076.mp4', total_frames=335, video_fps=1.0, time=0.399s
+[2026-12-08 20:03:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/077.mp4', total_frames=409, video_fps=1.0, time=0.143s
+  [2026-12-08T20:03:42+01:00] recorded 160/1027 (ok 160)
+  [2026-12-08T20:04:12+01:00] recorded 160/1027 (ok 160)
+  [2026-12-08T20:04:42+01:00] recorded 160/1027 (ok 160)
+  [2026-12-08T20:05:12+01:00] recorded 160/1027 (ok 160)
+  [2026-12-08T20:05:42+01:00] recorded 160/1027 (ok 160)
+[w0] 2026-12-08T20:06:03+01:00 wrote 8 (149.5 s)
+[2026-12-08 20:06:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/078.mp4', total_frames=217, video_fps=1.0, time=0.124s
+  [2026-12-08T20:06:12+01:00] recorded 168/1027 (ok 168)
+[w0] 2026-12-08T20:06:37+01:00 wrote 8 (33.6 s)
+[2026-12-08 20:06:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/079.mp4', total_frames=308, video_fps=1.0, time=0.201s
+[2026-12-08 20:06:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/080.mp4', total_frames=315, video_fps=1.0, time=0.350s
+  [2026-12-08T20:06:42+01:00] recorded 176/1027 (ok 176)
+[w0] 2026-12-08T20:07:00+01:00 wrote 8 (23.2 s)
+[2026-12-08 20:07:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/081.mp4', total_frames=515, video_fps=1.0, time=0.396s
+[2026-12-08 20:07:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/083.mp4', total_frames=527, video_fps=1.0, time=0.581s
+[2026-12-08 20:07:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/082.mp4', total_frames=627, video_fps=1.0, time=0.867s
+[2026-12-08 20:07:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/085.mp4', total_frames=398, video_fps=1.0, time=0.204s
+[2026-12-08 20:07:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/084.mp4', total_frames=429, video_fps=1.0, time=0.493s
+  [2026-12-08T20:07:12+01:00] recorded 184/1027 (ok 184)
+  [2026-12-08T20:07:42+01:00] recorded 184/1027 (ok 184)
+  [2026-12-08T20:08:12+01:00] recorded 184/1027 (ok 184)
+  [2026-12-08T20:08:42+01:00] recorded 184/1027 (ok 184)
+[w0] 2026-12-08T20:09:04+01:00 wrote 8 (120.5 s)
+[2026-12-08 20:09:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/086.mp4', total_frames=343, video_fps=1.0, time=0.244s
+[2026-12-08 20:09:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/088.mp4', total_frames=329, video_fps=1.0, time=0.259s
+[2026-12-08 20:09:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/087.mp4', total_frames=371, video_fps=1.0, time=0.478s
+[2026-12-08 20:09:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/089.mp4', total_frames=312, video_fps=1.0, time=0.344s
+[2026-12-08 20:09:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/090.mp4', total_frames=356, video_fps=1.0, time=0.287s
+[2026-12-08 20:09:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/091.mp4', total_frames=591, video_fps=1.0, time=0.481s
+[2026-12-08 20:09:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/092.mp4', total_frames=427, video_fps=1.0, time=0.310s
+  [2026-12-08T20:09:12+01:00] recorded 192/1027 (ok 192)
+  [2026-12-08T20:09:42+01:00] recorded 192/1027 (ok 192)
+  [2026-12-08T20:10:12+01:00] recorded 192/1027 (ok 192)
+  [2026-12-08T20:10:42+01:00] recorded 192/1027 (ok 192)
+  [2026-12-08T20:11:12+01:00] recorded 192/1027 (ok 192)
+  [2026-12-08T20:11:42+01:00] recorded 192/1027 (ok 192)
+[w0] 2026-12-08T20:12:11+01:00 wrote 8 (184.3 s)
+[2026-12-08 20:12:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/094.mp4', total_frames=309, video_fps=1.0, time=0.226s
+  [2026-12-08T20:12:12+01:00] recorded 200/1027 (ok 200)
+[2026-12-08 20:12:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/093.mp4', total_frames=398, video_fps=1.0, time=0.310s
+[2026-12-08 20:12:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/095.mp4', total_frames=481, video_fps=1.0, time=0.871s
+[2026-12-08 20:12:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/096.mp4', total_frames=390, video_fps=1.0, time=0.178s
+[2026-12-08 20:12:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/097.mp4', total_frames=517, video_fps=1.0, time=0.516s
+  [2026-12-08T20:12:42+01:00] recorded 200/1027 (ok 200)
+  [2026-12-08T20:13:12+01:00] recorded 200/1027 (ok 200)
+  [2026-12-08T20:13:42+01:00] recorded 200/1027 (ok 200)
+[w0] 2026-12-08T20:14:04+01:00 wrote 8 (110.5 s)
+[2026-12-08 20:14:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/100.mp4', total_frames=300, video_fps=1.0, time=0.177s
+[2026-12-08 20:14:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/098.mp4', total_frames=443, video_fps=1.0, time=0.468s
+[2026-12-08 20:14:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/099.mp4', total_frames=576, video_fps=1.0, time=0.709s
+[2026-12-08 20:14:07] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/101.mp4', total_frames=601, video_fps=1.0, time=0.375s
+[2026-12-08 20:14:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/102.mp4', total_frames=715, video_fps=1.0, time=0.468s
+  [2026-12-08T20:14:12+01:00] recorded 208/1027 (ok 208)
+  [2026-12-08T20:14:42+01:00] recorded 208/1027 (ok 208)
+  [2026-12-08T20:15:12+01:00] recorded 208/1027 (ok 208)
+  [2026-12-08T20:15:42+01:00] recorded 208/1027 (ok 208)
+  [2026-12-08T20:16:12+01:00] recorded 208/1027 (ok 208)
+  [2026-12-08T20:16:42+01:00] recorded 208/1027 (ok 208)
+[w0] 2026-12-08T20:16:42+01:00 wrote 8 (156.3 s)
+[2026-12-08 20:16:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/103.mp4', total_frames=570, video_fps=1.0, time=0.407s
+[2026-12-08 20:16:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/104.mp4', total_frames=568, video_fps=1.0, time=0.468s
+[2026-12-08 20:16:45] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/105.mp4', total_frames=653, video_fps=1.0, time=1.146s
+[2026-12-08 20:16:47] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/106.mp4', total_frames=200, video_fps=1.0, time=0.110s
+[2026-12-08 20:16:47] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/107.mp4', total_frames=348, video_fps=1.0, time=0.233s
+  [2026-12-08T20:17:12+01:00] recorded 216/1027 (ok 216)
+  [2026-12-08T20:17:42+01:00] recorded 216/1027 (ok 216)
+  [2026-12-08T20:18:12+01:00] recorded 216/1027 (ok 216)
+  [2026-12-08T20:18:42+01:00] recorded 216/1027 (ok 216)
+  [2026-12-08T20:19:12+01:00] recorded 216/1027 (ok 216)
+  [2026-12-08T20:19:42+01:00] recorded 216/1027 (ok 216)
+[w0] 2026-12-08T20:20:07+01:00 wrote 8 (200.5 s)
+[2026-12-08 20:20:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/109.mp4', total_frames=340, video_fps=1.0, time=0.229s
+[2026-12-08 20:20:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/108.mp4', total_frames=572, video_fps=1.0, time=0.371s
+[2026-12-08 20:20:10] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/110.mp4', total_frames=570, video_fps=1.0, time=0.398s
+[2026-12-08 20:20:10] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/111.mp4', total_frames=374, video_fps=1.0, time=0.420s
+[2026-12-08 20:20:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/112.mp4', total_frames=232, video_fps=1.0, time=0.232s
+  [2026-12-08T20:20:12+01:00] recorded 224/1027 (ok 224)
+[2026-12-08 20:20:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/113.mp4', total_frames=522, video_fps=1.0, time=0.188s
+[2026-12-08 20:20:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/114.mp4', total_frames=510, video_fps=1.0, time=0.447s
+  [2026-12-08T20:20:42+01:00] recorded 224/1027 (ok 224)
+  [2026-12-08T20:21:12+01:00] recorded 224/1027 (ok 224)
+  [2026-12-08T20:21:42+01:00] recorded 224/1027 (ok 224)
+  [2026-12-08T20:22:12+01:00] recorded 224/1027 (ok 224)
+  [2026-12-08T20:22:42+01:00] recorded 224/1027 (ok 224)
+[w0] 2026-12-08T20:23:10+01:00 wrote 8 (179.4 s)
+[2026-12-08 20:23:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/117.mp4', total_frames=436, video_fps=1.0, time=0.371s
+  [2026-12-08T20:23:12+01:00] recorded 232/1027 (ok 232)
+[2026-12-08 20:23:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/115.mp4', total_frames=517, video_fps=1.0, time=0.429s
+[2026-12-08 20:23:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/116.mp4', total_frames=518, video_fps=1.0, time=0.485s
+[2026-12-08 20:23:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/118.mp4', total_frames=695, video_fps=1.0, time=0.828s
+  [2026-12-08T20:23:42+01:00] recorded 232/1027 (ok 232)
+  [2026-12-08T20:24:12+01:00] recorded 232/1027 (ok 232)
+  [2026-12-08T20:24:42+01:00] recorded 232/1027 (ok 232)
+  [2026-12-08T20:25:12+01:00] recorded 232/1027 (ok 232)
+  [2026-12-08T20:25:42+01:00] recorded 232/1027 (ok 232)
+[w0] 2026-12-08T20:25:51+01:00 wrote 8 (161.0 s)
+[2026-12-08 20:25:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/119.mp4', total_frames=441, video_fps=1.0, time=0.210s
+[2026-12-08 20:25:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/121.mp4', total_frames=563, video_fps=1.0, time=0.680s
+[2026-12-08 20:25:54] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/120.mp4', total_frames=647, video_fps=1.0, time=0.811s
+[2026-12-08 20:25:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/122.mp4', total_frames=380, video_fps=1.0, time=0.152s
+  [2026-12-08T20:26:12+01:00] recorded 240/1027 (ok 240)
+  [2026-12-08T20:26:42+01:00] recorded 240/1027 (ok 240)
+  [2026-12-08T20:27:12+01:00] recorded 240/1027 (ok 240)
+  [2026-12-08T20:27:42+01:00] recorded 240/1027 (ok 240)
+  [2026-12-08T20:28:12+01:00] recorded 240/1027 (ok 240)
+  [2026-12-08T20:28:42+01:00] recorded 240/1027 (ok 240)
+[w0] 2026-12-08T20:29:08+01:00 wrote 8 (197.0 s)
+[2026-12-08 20:29:10] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/124.mp4', total_frames=347, video_fps=1.0, time=0.217s
+[2026-12-08 20:29:10] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/125.mp4', total_frames=503, video_fps=1.0, time=0.358s
+[2026-12-08 20:29:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/123.mp4', total_frames=611, video_fps=1.0, time=0.885s
+  [2026-12-08T20:29:12+01:00] recorded 248/1027 (ok 248)
+[2026-12-08 20:29:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/126.mp4', total_frames=407, video_fps=1.0, time=0.271s
+[2026-12-08 20:29:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/127.mp4', total_frames=250, video_fps=1.0, time=0.243s
+  [2026-12-08T20:29:42+01:00] recorded 248/1027 (ok 248)
+  [2026-12-08T20:30:12+01:00] recorded 248/1027 (ok 248)
+  [2026-12-08T20:30:42+01:00] recorded 248/1027 (ok 248)
+  [2026-12-08T20:31:12+01:00] recorded 248/1027 (ok 248)
+  [2026-12-08T20:31:42+01:00] recorded 248/1027 (ok 248)
+[w0] 2026-12-08T20:32:11+01:00 wrote 8 (178.9 s)
+[2026-12-08 20:32:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/130.mp4', total_frames=216, video_fps=1.0, time=0.178s
+  [2026-12-08T20:32:12+01:00] recorded 256/1027 (ok 256)
+[2026-12-08 20:32:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/128.mp4', total_frames=399, video_fps=1.0, time=0.306s
+[2026-12-08 20:32:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/131.mp4', total_frames=215, video_fps=1.0, time=0.178s
+[2026-12-08 20:32:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/129.mp4', total_frames=663, video_fps=1.0, time=0.610s
+[2026-12-08 20:32:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/132.mp4', total_frames=214, video_fps=1.0, time=0.342s
+[2026-12-08 20:32:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/134.mp4', total_frames=243, video_fps=1.0, time=0.237s
+[2026-12-08 20:32:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/133.mp4', total_frames=288, video_fps=1.0, time=0.247s
+  [2026-12-08T20:32:42+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:33:12+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:33:42+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:34:12+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:34:42+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:35:12+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:35:42+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:36:12+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:36:42+01:00] recorded 256/1027 (ok 256)
+  [2026-12-08T20:37:12+01:00] recorded 256/1027 (ok 256)
+[w0] 2026-12-08T20:37:37+01:00 wrote 8 (322.3 s)
+[2026-12-08 20:37:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/137.mp4', total_frames=204, video_fps=1.0, time=0.166s
+[2026-12-08 20:37:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/135.mp4', total_frames=226, video_fps=1.0, time=0.196s
+[2026-12-08 20:37:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/136.mp4', total_frames=296, video_fps=1.0, time=0.548s
+[2026-12-08 20:37:40] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/138.mp4', total_frames=229, video_fps=1.0, time=0.135s
+[2026-12-08 20:37:40] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/139.mp4', total_frames=221, video_fps=1.0, time=0.155s
+[2026-12-08 20:37:40] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/140.mp4', total_frames=330, video_fps=1.0, time=0.359s
+[2026-12-08 20:37:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/141.mp4', total_frames=324, video_fps=1.0, time=0.188s
+[2026-12-08 20:37:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/142.mp4', total_frames=387, video_fps=1.0, time=0.501s
+  [2026-12-08T20:37:42+01:00] recorded 264/1027 (ok 264)
+  [2026-12-08T20:38:12+01:00] recorded 264/1027 (ok 264)
+  [2026-12-08T20:38:42+01:00] recorded 264/1027 (ok 264)
+  [2026-12-08T20:39:12+01:00] recorded 264/1027 (ok 264)
+[w0] 2026-12-08T20:39:27+01:00 wrote 8 (107.2 s)
+[2026-12-08 20:39:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/145.mp4', total_frames=175, video_fps=1.0, time=0.172s
+[2026-12-08 20:39:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/144.mp4', total_frames=182, video_fps=1.0, time=0.202s
+[2026-12-08 20:39:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/143.mp4', total_frames=424, video_fps=1.0, time=0.410s
+[2026-12-08 20:39:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/146.mp4', total_frames=136, video_fps=1.0, time=0.146s
+[2026-12-08 20:39:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/147.mp4', total_frames=210, video_fps=1.0, time=0.175s
+[2026-12-08 20:39:31] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/148.mp4', total_frames=282, video_fps=1.0, time=0.278s
+  [2026-12-08T20:39:42+01:00] recorded 272/1027 (ok 272)
+  [2026-12-08T20:40:12+01:00] recorded 272/1027 (ok 272)
+  [2026-12-08T20:40:42+01:00] recorded 272/1027 (ok 272)
+  [2026-12-08T20:41:12+01:00] recorded 272/1027 (ok 272)
+  [2026-12-08T20:41:42+01:00] recorded 272/1027 (ok 272)
+[w0] 2026-12-08T20:41:47+01:00 wrote 8 (136.9 s)
+[2026-12-08 20:41:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/150.mp4', total_frames=223, video_fps=1.0, time=0.182s
+[2026-12-08 20:41:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/149.mp4', total_frames=291, video_fps=1.0, time=0.465s
+[2026-12-08 20:41:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/151.mp4', total_frames=299, video_fps=1.0, time=0.403s
+[2026-12-08 20:41:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/152.mp4', total_frames=257, video_fps=1.0, time=0.227s
+[2026-12-08 20:41:50] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/153.mp4', total_frames=478, video_fps=1.0, time=0.434s
+[2026-12-08 20:41:50] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/154.mp4', total_frames=430, video_fps=1.0, time=0.415s
+  [2026-12-08T20:42:12+01:00] recorded 280/1027 (ok 280)
+  [2026-12-08T20:42:42+01:00] recorded 280/1027 (ok 280)
+  [2026-12-08T20:43:12+01:00] recorded 280/1027 (ok 280)
+[w0] 2026-12-08T20:43:37+01:00 wrote 8 (108.2 s)
+[2026-12-08 20:43:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/156.mp4', total_frames=359, video_fps=1.0, time=0.207s
+[2026-12-08 20:43:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/155.mp4', total_frames=693, video_fps=1.0, time=0.542s
+[2026-12-08 20:43:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/157.mp4', total_frames=599, video_fps=1.0, time=0.713s
+[2026-12-08 20:43:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/158.mp4', total_frames=323, video_fps=1.0, time=0.486s
+  [2026-12-08T20:43:43+01:00] recorded 288/1027 (ok 288)
+  [2026-12-08T20:44:13+01:00] recorded 288/1027 (ok 288)
+  [2026-12-08T20:44:43+01:00] recorded 288/1027 (ok 288)
+  [2026-12-08T20:45:13+01:00] recorded 288/1027 (ok 288)
+  [2026-12-08T20:45:43+01:00] recorded 288/1027 (ok 288)
+[w0] 2026-12-08T20:46:10+01:00 wrote 8 (152.7 s)
+[2026-12-08 20:46:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/160.mp4', total_frames=389, video_fps=1.0, time=0.292s
+[2026-12-08 20:46:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/159.mp4', total_frames=460, video_fps=1.0, time=0.547s
+[2026-12-08 20:46:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/161.mp4', total_frames=583, video_fps=1.0, time=0.583s
+  [2026-12-08T20:46:13+01:00] recorded 296/1027 (ok 296)
+[2026-12-08 20:46:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/162.mp4', total_frames=664, video_fps=1.0, time=0.349s
+[2026-12-08 20:46:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/163.mp4', total_frames=618, video_fps=1.0, time=0.603s
+  [2026-12-08T20:46:43+01:00] recorded 296/1027 (ok 296)
+[w0] 2026-12-08T20:46:48+01:00 wrote 8 (34.7 s)
+[2026-12-08 20:46:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/164.mp4', total_frames=383, video_fps=1.0, time=0.272s
+[2026-12-08 20:46:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/166.mp4', total_frames=413, video_fps=1.0, time=0.318s
+[2026-12-08 20:46:50] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/165.mp4', total_frames=630, video_fps=1.0, time=0.844s
+  [2026-12-08T20:47:13+01:00] recorded 304/1027 (ok 304)
+  [2026-12-08T20:47:43+01:00] recorded 304/1027 (ok 304)
+  [2026-12-08T20:48:13+01:00] recorded 304/1027 (ok 304)
+  [2026-12-08T20:48:43+01:00] recorded 304/1027 (ok 304)
+  [2026-12-08T20:49:13+01:00] recorded 304/1027 (ok 304)
+  [2026-12-08T20:49:43+01:00] recorded 304/1027 (ok 304)
+[w0] 2026-12-08T20:49:55+01:00 wrote 8 (187.4 s)
+[2026-12-08 20:49:57] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/169.mp4', total_frames=407, video_fps=1.0, time=0.262s
+[2026-12-08 20:49:57] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/167.mp4', total_frames=600, video_fps=1.0, time=0.624s
+[2026-12-08 20:49:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/168.mp4', total_frames=571, video_fps=1.0, time=0.741s
+  [2026-12-08T20:50:13+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:50:43+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:51:13+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:51:43+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:52:13+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:52:43+01:00] recorded 312/1027 (ok 312)
+  [2026-12-08T20:53:13+01:00] recorded 312/1027 (ok 312)
+[w0] 2026-12-08T20:53:16+01:00 wrote 8 (200.5 s)
+[2026-12-08 20:53:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/171.mp4', total_frames=276, video_fps=1.0, time=0.204s
+[2026-12-08 20:53:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/170.mp4', total_frames=482, video_fps=1.0, time=0.468s
+[2026-12-08 20:53:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/172.mp4', total_frames=593, video_fps=1.0, time=0.689s
+  [2026-12-08T20:53:43+01:00] recorded 320/1027 (ok 320)
+  [2026-12-08T20:54:13+01:00] recorded 320/1027 (ok 320)
+  [2026-12-08T20:54:43+01:00] recorded 320/1027 (ok 320)
+  [2026-12-08T20:55:13+01:00] recorded 320/1027 (ok 320)
+  [2026-12-08T20:55:43+01:00] recorded 320/1027 (ok 320)
+[w0] 2026-12-08T20:56:09+01:00 wrote 8 (172.7 s)
+[2026-12-08 20:56:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/174.mp4', total_frames=96, video_fps=1.0, time=0.086s
+[2026-12-08 20:56:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/175.mp4', total_frames=162, video_fps=1.0, time=0.208s
+[2026-12-08 20:56:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/173.mp4', total_frames=183, video_fps=1.0, time=0.252s
+  [2026-12-08T20:56:13+01:00] recorded 328/1027 (ok 328)
+[w0] 2026-12-08T20:56:34+01:00 wrote 8 (25.5 s)
+[2026-12-08 20:56:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/177.mp4', total_frames=198, video_fps=1.0, time=0.201s
+[2026-12-08 20:56:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/176.mp4', total_frames=327, video_fps=1.0, time=0.369s
+  [2026-12-08T20:56:43+01:00] recorded 336/1027 (ok 336)
+[w0] 2026-12-08T20:57:03+01:00 wrote 8 (28.8 s)
+[2026-12-08 20:57:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/178.mp4', total_frames=204, video_fps=1.0, time=0.168s
+[2026-12-08 20:57:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/180.mp4', total_frames=245, video_fps=1.0, time=0.313s
+[2026-12-08 20:57:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/179.mp4', total_frames=293, video_fps=1.0, time=0.456s
+  [2026-12-08T20:57:13+01:00] recorded 344/1027 (ok 344)
+[w0] 2026-12-08T20:57:19+01:00 wrote 8 (16.1 s)
+[2026-12-08 20:57:20] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/183.mp4', total_frames=318, video_fps=1.0, time=0.168s
+[2026-12-08 20:57:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/181.mp4', total_frames=422, video_fps=1.0, time=0.578s
+[2026-12-08 20:57:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/182.mp4', total_frames=484, video_fps=1.0, time=0.428s
+[w0] 2026-12-08T20:57:39+01:00 wrote 8 (20.2 s)
+[2026-12-08 20:57:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/184.mp4', total_frames=268, video_fps=1.0, time=0.327s
+[2026-12-08 20:57:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/185.mp4', total_frames=340, video_fps=1.0, time=0.356s
+[2026-12-08 20:57:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/186.mp4', total_frames=556, video_fps=1.0, time=0.657s
+  [2026-12-08T20:57:43+01:00] recorded 360/1027 (ok 360)
+  [2026-12-08T20:58:13+01:00] recorded 360/1027 (ok 360)
+  [2026-12-08T20:58:43+01:00] recorded 360/1027 (ok 360)
+  [2026-12-08T20:59:13+01:00] recorded 360/1027 (ok 360)
+  [2026-12-08T20:59:43+01:00] recorded 360/1027 (ok 360)
+[w0] 2026-12-08T21:00:07+01:00 wrote 8 (147.3 s)
+[2026-12-08 21:00:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/187.mp4', total_frames=350, video_fps=1.0, time=0.166s
+[2026-12-08 21:00:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/188.mp4', total_frames=380, video_fps=1.0, time=0.529s
+  [2026-12-08T21:00:13+01:00] recorded 368/1027 (ok 368)
+[w0] 2026-12-08T21:00:28+01:00 wrote 8 (21.3 s)
+[2026-12-08 21:00:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/191.mp4', total_frames=237, video_fps=1.0, time=0.172s
+[2026-12-08 21:00:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/189.mp4', total_frames=351, video_fps=1.0, time=0.532s
+[2026-12-08 21:00:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/190.mp4', total_frames=384, video_fps=1.0, time=0.553s
+  [2026-12-08T21:00:43+01:00] recorded 376/1027 (ok 376)
+[w0] 2026-12-08T21:00:53+01:00 wrote 8 (25.3 s)
+[2026-12-08 21:00:54] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/192.mp4', total_frames=278, video_fps=1.0, time=0.179s
+  [2026-12-08T21:01:13+01:00] recorded 384/1027 (ok 384)
+[w0] 2026-12-08T21:01:15+01:00 wrote 8 (21.8 s)
+[2026-12-08 21:01:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/193.mp4', total_frames=197, video_fps=1.0, time=0.159s
+[2026-12-08 21:01:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/195.mp4', total_frames=321, video_fps=1.0, time=0.355s
+[2026-12-08 21:01:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/194.mp4', total_frames=616, video_fps=1.0, time=0.644s
+[w0] 2026-12-08T21:01:35+01:00 wrote 8 (19.6 s)
+[2026-12-08 21:01:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/196.mp4', total_frames=273, video_fps=1.0, time=0.244s
+[2026-12-08 21:01:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/197.mp4', total_frames=422, video_fps=1.0, time=0.410s
+  [2026-12-08T21:01:43+01:00] recorded 400/1027 (ok 400)
+[w0] 2026-12-08T21:01:50+01:00 wrote 8 (14.7 s)
+[2026-12-08 21:01:50] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/198.mp4', total_frames=313, video_fps=1.0, time=0.247s
+  [2026-12-08T21:02:13+01:00] recorded 408/1027 (ok 408)
+[w0] 2026-12-08T21:02:23+01:00 wrote 8 (33.0 s)
+[2026-12-08 21:02:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/199.mp4', total_frames=481, video_fps=1.0, time=0.269s
+  [2026-12-08T21:02:43+01:00] recorded 416/1027 (ok 416)
+[w0] 2026-12-08T21:02:47+01:00 wrote 8 (24.7 s)
+[2026-12-08 21:02:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/200.mp4', total_frames=256, video_fps=1.0, time=0.136s
+[w0] 2026-12-08T21:03:08+01:00 wrote 8 (21.0 s)
+[2026-12-08 21:03:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/202.mp4', total_frames=187, video_fps=1.0, time=0.140s
+[2026-12-08 21:03:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/201.mp4', total_frames=246, video_fps=1.0, time=0.279s
+  [2026-12-08T21:03:13+01:00] recorded 432/1027 (ok 432)
+[w0] 2026-12-08T21:03:36+01:00 wrote 8 (27.3 s)
+[2026-12-08 21:03:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/204.mp4', total_frames=312, video_fps=1.0, time=0.158s
+[2026-12-08 21:03:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/203.mp4', total_frames=625, video_fps=1.0, time=0.398s
+  [2026-12-08T21:03:43+01:00] recorded 440/1027 (ok 440)
+[w0] 2026-12-08T21:03:59+01:00 wrote 8 (22.8 s)
+[2026-12-08 21:03:59] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/205.mp4', total_frames=208, video_fps=1.0, time=0.154s
+  [2026-12-08T21:04:13+01:00] recorded 448/1027 (ok 448)
+[w0] 2026-12-08T21:04:17+01:00 wrote 8 (17.9 s)
+[2026-12-08 21:04:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/206.mp4', total_frames=253, video_fps=1.0, time=0.190s
+[2026-12-08 21:04:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/207.mp4', total_frames=259, video_fps=1.0, time=0.210s
+[w0] 2026-12-08T21:04:40+01:00 wrote 8 (23.1 s)
+[2026-12-08 21:04:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/208.mp4', total_frames=265, video_fps=1.0, time=0.310s
+[2026-12-08 21:04:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/209.mp4', total_frames=261, video_fps=1.0, time=0.244s
+[2026-12-08 21:04:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/210.mp4', total_frames=260, video_fps=1.0, time=0.335s
+  [2026-12-08T21:04:43+01:00] recorded 464/1027 (ok 464)
+[w0] 2026-12-08T21:04:58+01:00 wrote 8 (17.9 s)
+[2026-12-08 21:04:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/211.mp4', total_frames=168, video_fps=1.0, time=0.192s
+[2026-12-08 21:04:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/212.mp4', total_frames=228, video_fps=1.0, time=0.190s
+[2026-12-08 21:04:59] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/213.mp4', total_frames=213, video_fps=1.0, time=0.281s
+  [2026-12-08T21:05:13+01:00] recorded 472/1027 (ok 472)
+[w0] 2026-12-08T21:05:13+01:00 wrote 8 (15.7 s)
+[2026-12-08 21:05:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/215.mp4', total_frames=133, video_fps=1.0, time=0.131s
+[2026-12-08 21:05:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/214.mp4', total_frames=285, video_fps=1.0, time=0.304s
+[2026-12-08 21:05:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/216.mp4', total_frames=384, video_fps=1.0, time=0.329s
+[2026-12-08 21:05:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/217.mp4', total_frames=230, video_fps=1.0, time=0.281s
+[w0] 2026-12-08T21:05:28+01:00 wrote 8 (14.2 s)
+[2026-12-08 21:05:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/220.mp4', total_frames=165, video_fps=1.0, time=0.137s
+[2026-12-08 21:05:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/218.mp4', total_frames=420, video_fps=1.0, time=0.360s
+[2026-12-08 21:05:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/219.mp4', total_frames=484, video_fps=1.0, time=0.403s
+  [2026-12-08T21:05:43+01:00] recorded 488/1027 (ok 488)
+[w0] 2026-12-08T21:05:45+01:00 wrote 8 (17.3 s)
+[2026-12-08 21:05:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/221.mp4', total_frames=134, video_fps=1.0, time=0.072s
+[2026-12-08 21:05:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/222.mp4', total_frames=287, video_fps=1.0, time=0.210s
+[2026-12-08 21:05:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/223.mp4', total_frames=442, video_fps=1.0, time=0.425s
+[w0] 2026-12-08T21:06:10+01:00 wrote 8 (25.1 s)
+[2026-12-08 21:06:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/226.mp4', total_frames=488, video_fps=1.0, time=0.641s
+[2026-12-08 21:06:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/225.mp4', total_frames=663, video_fps=1.0, time=1.028s
+[2026-12-08 21:06:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/224.mp4', total_frames=621, video_fps=1.0, time=1.181s
+  [2026-12-08T21:06:13+01:00] recorded 504/1027 (ok 504)
+[2026-12-08 21:06:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/227.mp4', total_frames=350, video_fps=1.0, time=0.854s
+[w0] 2026-12-08T21:06:32+01:00 wrote 8 (22.2 s)
+[2026-12-08 21:06:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/229.mp4', total_frames=124, video_fps=1.0, time=0.106s
+[2026-12-08 21:06:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/228.mp4', total_frames=285, video_fps=1.0, time=0.261s
+[2026-12-08 21:06:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/230.mp4', total_frames=470, video_fps=1.0, time=0.298s
+  [2026-12-08T21:06:43+01:00] recorded 512/1027 (ok 512)
+[w0] 2026-12-08T21:07:12+01:00 wrote 8 (39.3 s)
+[2026-12-08 21:07:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/232.mp4', total_frames=375, video_fps=1.0, time=0.306s
+[2026-12-08 21:07:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/233.mp4', total_frames=377, video_fps=1.0, time=0.509s
+  [2026-12-08T21:07:13+01:00] recorded 520/1027 (ok 520)
+[2026-12-08 21:07:14] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/231.mp4', total_frames=488, video_fps=1.0, time=0.515s
+[2026-12-08 21:07:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/234.mp4', total_frames=343, video_fps=1.0, time=0.193s
+[w0] 2026-12-08T21:07:34+01:00 wrote 8 (22.4 s)
+[2026-12-08 21:07:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/235.mp4', total_frames=502, video_fps=1.0, time=0.458s
+[2026-12-08 21:07:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/237.mp4', total_frames=542, video_fps=1.0, time=0.501s
+[2026-12-08 21:07:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/236.mp4', total_frames=559, video_fps=1.0, time=0.473s
+  [2026-12-08T21:07:43+01:00] recorded 528/1027 (ok 528)
+[w0] 2026-12-08T21:08:01+01:00 wrote 8 (26.5 s)
+[2026-12-08 21:08:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/240.mp4', total_frames=232, video_fps=1.0, time=0.180s
+[2026-12-08 21:08:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/238.mp4', total_frames=514, video_fps=1.0, time=0.477s
+[2026-12-08 21:08:03] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/239.mp4', total_frames=481, video_fps=1.0, time=0.556s
+[2026-12-08 21:08:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/241.mp4', total_frames=495, video_fps=1.0, time=0.452s
+  [2026-12-08T21:08:13+01:00] recorded 536/1027 (ok 536)
+[w0] 2026-12-08T21:08:33+01:00 wrote 8 (31.7 s)
+[2026-12-08 21:08:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/242.mp4', total_frames=511, video_fps=1.0, time=0.305s
+  [2026-12-08T21:08:44+01:00] recorded 544/1027 (ok 544)
+[w0] 2026-12-08T21:09:03+01:00 wrote 8 (30.4 s)
+[2026-12-08 21:09:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/243.mp4', total_frames=240, video_fps=1.0, time=0.149s
+[2026-12-08 21:09:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/244.mp4', total_frames=495, video_fps=1.0, time=0.504s
+[2026-12-08 21:09:05] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/245.mp4', total_frames=561, video_fps=1.0, time=0.513s
+[2026-12-08 21:09:06] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/246.mp4', total_frames=360, video_fps=1.0, time=0.625s
+  [2026-12-08T21:09:14+01:00] recorded 552/1027 (ok 552)
+[w0] 2026-12-08T21:09:36+01:00 wrote 8 (32.6 s)
+[2026-12-08 21:09:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/247.mp4', total_frames=491, video_fps=1.0, time=0.416s
+[2026-12-08 21:09:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/248.mp4', total_frames=594, video_fps=1.0, time=0.994s
+[2026-12-08 21:09:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/249.mp4', total_frames=619, video_fps=1.0, time=1.023s
+[2026-12-08 21:09:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/250.mp4', total_frames=493, video_fps=1.0, time=0.280s
+  [2026-12-08T21:09:44+01:00] recorded 560/1027 (ok 560)
+[w0] 2026-12-08T21:10:07+01:00 wrote 8 (30.7 s)
+[2026-12-08 21:10:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/251.mp4', total_frames=299, video_fps=1.0, time=0.200s
+[2026-12-08 21:10:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/252.mp4', total_frames=476, video_fps=1.0, time=0.441s
+[2026-12-08 21:10:09] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/253.mp4', total_frames=668, video_fps=1.0, time=0.709s
+[2026-12-08 21:10:11] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/254.mp4', total_frames=398, video_fps=1.0, time=0.623s
+  [2026-12-08T21:10:14+01:00] recorded 568/1027 (ok 568)
+[w0] 2026-12-08T21:10:43+01:00 wrote 8 (36.0 s)
+  [2026-12-08T21:10:44+01:00] recorded 576/1027 (ok 576)
+[2026-12-08 21:10:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/256.mp4', total_frames=220, video_fps=1.0, time=0.186s
+[2026-12-08 21:10:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/255.mp4', total_frames=237, video_fps=1.0, time=0.230s
+[2026-12-08 21:10:44] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/257.mp4', total_frames=440, video_fps=1.0, time=0.370s
+  [2026-12-08T21:11:14+01:00] recorded 576/1027 (ok 576)
+[w0] 2026-12-08T21:11:14+01:00 wrote 8 (31.2 s)
+[2026-12-08 21:11:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/259.mp4', total_frames=314, video_fps=1.0, time=0.174s
+[2026-12-08 21:11:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/258.mp4', total_frames=530, video_fps=1.0, time=0.486s
+[2026-12-08 21:11:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/260.mp4', total_frames=712, video_fps=1.0, time=0.756s
+[2026-12-08 21:11:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/261.mp4', total_frames=515, video_fps=1.0, time=0.384s
+[2026-12-08 21:11:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/262.mp4', total_frames=489, video_fps=1.0, time=0.389s
+  [2026-12-08T21:11:44+01:00] recorded 584/1027 (ok 584)
+[w0] 2026-12-08T21:11:44+01:00 wrote 8 (27.2 s)
+[2026-12-08 21:11:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/263.mp4', total_frames=430, video_fps=1.0, time=0.327s
+[2026-12-08 21:11:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/264.mp4', total_frames=545, video_fps=1.0, time=0.394s
+  [2026-12-08T21:12:14+01:00] recorded 592/1027 (ok 592)
+[w0] 2026-12-08T21:12:14+01:00 wrote 8 (30.0 s)
+[2026-12-08 21:12:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/265.mp4', total_frames=503, video_fps=1.0, time=0.356s
+  [2026-12-08T21:12:44+01:00] recorded 600/1027 (ok 600)
+[w0] 2026-12-08T21:12:47+01:00 wrote 8 (32.8 s)
+[2026-12-08 21:12:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/266.mp4', total_frames=545, video_fps=1.0, time=0.239s
+[2026-12-08 21:12:49] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/267.mp4', total_frames=715, video_fps=1.0, time=0.644s
+  [2026-12-08T21:13:14+01:00] recorded 608/1027 (ok 608)
+[w0] 2026-12-08T21:13:16+01:00 wrote 8 (28.5 s)
+[2026-12-08 21:13:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/268.mp4', total_frames=496, video_fps=1.0, time=0.269s
+  [2026-12-08T21:13:44+01:00] recorded 616/1027 (ok 616)
+[w0] 2026-12-08T21:13:44+01:00 wrote 8 (28.5 s)
+[2026-12-08 21:13:45] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/270.mp4', total_frames=383, video_fps=1.0, time=0.193s
+[2026-12-08 21:13:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/269.mp4', total_frames=383, video_fps=1.0, time=0.589s
+  [2026-12-08T21:14:14+01:00] recorded 624/1027 (ok 624)
+[w0] 2026-12-08T21:14:17+01:00 wrote 8 (32.4 s)
+[2026-12-08 21:14:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/271.mp4', total_frames=591, video_fps=1.0, time=0.379s
+[2026-12-08 21:14:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/272.mp4', total_frames=488, video_fps=1.0, time=0.429s
+[2026-12-08 21:14:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/273.mp4', total_frames=501, video_fps=1.0, time=0.534s
+[2026-12-08 21:14:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/274.mp4', total_frames=566, video_fps=1.0, time=0.182s
+  [2026-12-08T21:14:44+01:00] recorded 632/1027 (ok 632)
+[w0] 2026-12-08T21:14:51+01:00 wrote 8 (34.4 s)
+[2026-12-08 21:14:52] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/276.mp4', total_frames=484, video_fps=1.0, time=0.243s
+[2026-12-08 21:14:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/275.mp4', total_frames=510, video_fps=1.0, time=0.592s
+  [2026-12-08T21:15:14+01:00] recorded 640/1027 (ok 640)
+  [2026-12-08T21:15:44+01:00] recorded 640/1027 (ok 640)
+  [2026-12-08T21:16:14+01:00] recorded 640/1027 (ok 640)
+  [2026-12-08T21:16:44+01:00] recorded 640/1027 (ok 640)
+[w0] 2026-12-08T21:16:51+01:00 wrote 8 (119.4 s)
+[2026-12-08 21:16:52] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/277.mp4', total_frames=495, video_fps=1.0, time=0.248s
+[2026-12-08 21:16:52] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/278.mp4', total_frames=501, video_fps=1.0, time=0.389s
+  [2026-12-08T21:17:14+01:00] recorded 648/1027 (ok 648)
+[w0] 2026-12-08T21:17:26+01:00 wrote 8 (35.3 s)
+[2026-12-08 21:17:27] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/279.mp4', total_frames=498, video_fps=1.0, time=0.281s
+  [2026-12-08T21:17:44+01:00] recorded 656/1027 (ok 656)
+[w0] 2026-12-08T21:17:57+01:00 wrote 8 (30.8 s)
+[2026-12-08 21:17:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/281.mp4', total_frames=488, video_fps=1.0, time=0.307s
+[2026-12-08 21:17:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/280.mp4', total_frames=498, video_fps=1.0, time=0.349s
+  [2026-12-08T21:18:14+01:00] recorded 664/1027 (ok 664)
+[w0] 2026-12-08T21:18:30+01:00 wrote 8 (33.1 s)
+[2026-12-08 21:18:31] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/282.mp4', total_frames=413, video_fps=1.0, time=0.199s
+  [2026-12-08T21:18:44+01:00] recorded 672/1027 (ok 672)
+[w0] 2026-12-08T21:18:59+01:00 wrote 8 (29.0 s)
+[2026-12-08 21:19:00] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/284.mp4', total_frames=232, video_fps=1.0, time=0.109s
+[2026-12-08 21:19:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/283.mp4', total_frames=544, video_fps=1.0, time=0.356s
+  [2026-12-08T21:19:14+01:00] recorded 680/1027 (ok 680)
+[w0] 2026-12-08T21:19:29+01:00 wrote 8 (29.7 s)
+[2026-12-08 21:19:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/285.mp4', total_frames=197, video_fps=1.0, time=0.144s
+[2026-12-08 21:19:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/286.mp4', total_frames=250, video_fps=1.0, time=0.305s
+[2026-12-08 21:19:30] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/287.mp4', total_frames=379, video_fps=1.0, time=0.482s
+  [2026-12-08T21:19:44+01:00] recorded 688/1027 (ok 688)
+[w0] 2026-12-08T21:20:00+01:00 wrote 8 (30.6 s)
+[2026-12-08 21:20:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/289.mp4', total_frames=397, video_fps=1.0, time=0.312s
+[2026-12-08 21:20:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/288.mp4', total_frames=535, video_fps=1.0, time=0.638s
+[2026-12-08 21:20:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/290.mp4', total_frames=485, video_fps=1.0, time=0.828s
+[2026-12-08 21:20:04] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/291.mp4', total_frames=574, video_fps=1.0, time=0.349s
+  [2026-12-08T21:20:14+01:00] recorded 696/1027 (ok 696)
+[w0] 2026-12-08T21:20:23+01:00 wrote 8 (23.3 s)
+[2026-12-08 21:20:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/292.mp4', total_frames=364, video_fps=1.0, time=0.290s
+[2026-12-08 21:20:25] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/294.mp4', total_frames=631, video_fps=1.0, time=0.557s
+[2026-12-08 21:20:25] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/293.mp4', total_frames=692, video_fps=1.0, time=0.666s
+[2026-12-08 21:20:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/295.mp4', total_frames=616, video_fps=1.0, time=0.337s
+  [2026-12-08T21:20:44+01:00] recorded 704/1027 (ok 704)
+[w0] 2026-12-08T21:20:54+01:00 wrote 8 (31.0 s)
+[2026-12-08 21:20:56] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/297.mp4', total_frames=517, video_fps=1.0, time=0.307s
+[2026-12-08 21:20:56] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/296.mp4', total_frames=612, video_fps=1.0, time=0.405s
+[2026-12-08 21:20:57] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/298.mp4', total_frames=708, video_fps=1.0, time=1.103s
+[w0] batch failed, retrying one by one:
+ line 1949, in _add_request
+    return self.llm_engine.add_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 248, in add_request
+    request = self.input_processor.process_inputs(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 271, in process_inputs
+    self._validate_model_inputs(encoder_inputs, decoder_inputs)
+  File "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 465, in _validate_model_inputs
+    self._validate_model_input(decoder_inputs, prompt_type="decoder")
+  File "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 423, in _validate_model_input
+    self._validate_prompt_len(prompt_len, prompt_type)
+  File "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 387, in _validate_prompt_len
+    raise ValueError(
+ValueError: The decoder prompt (length 66454) is longer than the maximum model length of 65536. Make sure that `max_model_len` is no smaller than the number of text tokens plus multimodal tokens. For image inputs, the number of image tokens depends on the number of images, and possibly their aspect ratios as well.
+
+  [2026-12-08T21:21:14+01:00] recorded 712/1027 (ok 712)
+  [2026-12-08T21:21:44+01:00] recorded 718/1027 (ok 715)
+[w0] 2026-12-08T21:22:00+01:00 wrote 8 (66.2 s)
+[2026-12-08 21:22:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/299.mp4', total_frames=101, video_fps=1.0, time=0.084s
+[2026-12-08 21:22:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/301.mp4', total_frames=123, video_fps=1.0, time=0.154s
+[2026-12-08 21:22:01] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/300.mp4', total_frames=300, video_fps=1.0, time=0.159s
+[2026-12-08 21:22:03] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/302.mp4', total_frames=612, video_fps=1.0, time=0.329s
+  [2026-12-08T21:22:14+01:00] recorded 720/1027 (ok 716)
+[w0] 2026-12-08T21:22:44+01:00 wrote 8 (43.5 s)
+  [2026-12-08T21:22:44+01:00] recorded 728/1027 (ok 724)
+[2026-12-08 21:22:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/303.mp4', total_frames=461, video_fps=1.0, time=0.385s
+[2026-12-08 21:22:46] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/304.mp4', total_frames=520, video_fps=1.0, time=0.658s
+[2026-12-08 21:22:47] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/305.mp4', total_frames=620, video_fps=1.0, time=0.909s
+[2026-12-08 21:22:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/306.mp4', total_frames=71, video_fps=1.0, time=0.185s
+[2026-12-08 21:22:48] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/307.mp4', total_frames=145, video_fps=1.0, time=0.077s
+  [2026-12-08T21:23:14+01:00] recorded 728/1027 (ok 724)
+[w0] 2026-12-08T21:23:16+01:00 wrote 8 (28.8 s)
+[2026-12-08 21:23:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/308.mp4', total_frames=62, video_fps=1.0, time=0.050s
+[2026-12-08 21:23:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/310.mp4', total_frames=66, video_fps=1.0, time=0.097s
+[2026-12-08 21:23:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/309.mp4', total_frames=92, video_fps=1.0, time=0.112s
+[2026-12-08 21:23:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/311.mp4', total_frames=64, video_fps=1.0, time=0.054s
+[2026-12-08 21:23:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/312.mp4', total_frames=64, video_fps=1.0, time=0.078s
+[2026-12-08 21:23:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/313.mp4', total_frames=244, video_fps=1.0, time=0.157s
+[w0] 2026-12-08T21:23:36+01:00 wrote 8 (19.3 s)
+[2026-12-08 21:23:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/316.mp4', total_frames=113, video_fps=1.0, time=0.093s
+[2026-12-08 21:23:38] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/317.mp4', total_frames=282, video_fps=1.0, time=0.160s
+[2026-12-08 21:23:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/314.mp4', total_frames=645, video_fps=1.0, time=0.592s
+[2026-12-08 21:23:39] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/315.mp4', total_frames=720, video_fps=1.0, time=0.538s
+[2026-12-08 21:23:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/319.mp4', total_frames=323, video_fps=1.0, time=0.282s
+[2026-12-08 21:23:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/318.mp4', total_frames=553, video_fps=1.0, time=0.716s
+  [2026-12-08T21:23:44+01:00] recorded 744/1027 (ok 740)
+[w0] 2026-12-08T21:24:11+01:00 wrote 8 (31.2 s)
+[2026-12-08 21:24:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/320.mp4', total_frames=118, video_fps=1.0, time=0.088s
+[2026-12-08 21:24:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/321.mp4', total_frames=331, video_fps=1.0, time=0.236s
+  [2026-12-08T21:24:15+01:00] recorded 752/1027 (ok 748)
+[w0] 2026-12-08T21:24:27+01:00 wrote 8 (16.0 s)
+[2026-12-08 21:24:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/322.mp4', total_frames=353, video_fps=1.0, time=0.248s
+  [2026-12-08T21:24:45+01:00] recorded 760/1027 (ok 756)
+[w0] 2026-12-08T21:24:52+01:00 wrote 8 (25.1 s)
+[2026-12-08 21:24:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/323.mp4', total_frames=255, video_fps=1.0, time=0.205s
+  [2026-12-08T21:25:15+01:00] recorded 768/1027 (ok 764)
+[w0] 2026-12-08T21:25:17+01:00 wrote 8 (24.1 s)
+[2026-12-08 21:25:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/325.mp4', total_frames=186, video_fps=1.0, time=0.121s
+[2026-12-08 21:25:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/324.mp4', total_frames=504, video_fps=1.0, time=0.294s
+[w0] 2026-12-08T21:25:32+01:00 wrote 8 (15.3 s)
+[2026-12-08 21:25:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/326.mp4', total_frames=360, video_fps=1.0, time=0.229s
+  [2026-12-08T21:25:45+01:00] recorded 784/1027 (ok 780)
+[w0] 2026-12-08T21:25:52+01:00 wrote 8 (20.5 s)
+[2026-12-08 21:25:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/327.mp4', total_frames=167, video_fps=1.0, time=0.093s
+[2026-12-08 21:25:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/328.mp4', total_frames=293, video_fps=1.0, time=0.292s
+  [2026-12-08T21:26:15+01:00] recorded 792/1027 (ok 788)
+[w0] 2026-12-08T21:26:17+01:00 wrote 8 (24.5 s)
+[2026-12-08 21:26:18] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/329.mp4', total_frames=371, video_fps=1.0, time=0.277s
+[2026-12-08 21:26:19] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/330.mp4', total_frames=502, video_fps=1.0, time=0.729s
+[w0] 2026-12-08T21:26:40+01:00 wrote 8 (23.4 s)
+[2026-12-08 21:26:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/332.mp4', total_frames=359, video_fps=1.0, time=0.390s
+[2026-12-08 21:26:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/331.mp4', total_frames=421, video_fps=1.0, time=0.860s
+[2026-12-08 21:26:43] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/333.mp4', total_frames=551, video_fps=1.0, time=0.941s
+  [2026-12-08T21:26:45+01:00] recorded 808/1027 (ok 804)
+[w0] 2026-12-08T21:27:01+01:00 wrote 8 (20.4 s)
+[2026-12-08 21:27:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/336.mp4', total_frames=296, video_fps=1.0, time=0.257s
+[2026-12-08 21:27:02] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/334.mp4', total_frames=296, video_fps=1.0, time=0.330s
+[2026-12-08 21:27:03] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/335.mp4', total_frames=580, video_fps=1.0, time=0.696s
+  [2026-12-08T21:27:15+01:00] recorded 816/1027 (ok 812)
+  [2026-12-08T21:27:45+01:00] recorded 816/1027 (ok 812)
+  [2026-12-08T21:28:15+01:00] recorded 816/1027 (ok 812)
+  [2026-12-08T21:28:45+01:00] recorded 816/1027 (ok 812)
+  [2026-12-08T21:29:15+01:00] recorded 816/1027 (ok 812)
+[w0] 2026-12-08T21:29:40+01:00 wrote 8 (158.9 s)
+[2026-12-08 21:29:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/339.mp4', total_frames=510, video_fps=1.0, time=0.623s
+[2026-12-08 21:29:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/337.mp4', total_frames=529, video_fps=1.0, time=0.806s
+[2026-12-08 21:29:43] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/338.mp4', total_frames=703, video_fps=1.0, time=1.805s
+  [2026-12-08T21:29:45+01:00] recorded 824/1027 (ok 820)
+  [2026-12-08T21:30:15+01:00] recorded 824/1027 (ok 820)
+[w0] 2026-12-08T21:30:19+01:00 wrote 8 (39.6 s)
+  [2026-12-08T21:30:45+01:00] recorded 832/1027 (ok 828)
+[w0] 2026-12-08T21:30:53+01:00 wrote 8 (33.9 s)
+[2026-12-08 21:30:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/340.mp4', total_frames=379, video_fps=1.0, time=0.321s
+[2026-12-08 21:30:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/341.mp4', total_frames=604, video_fps=1.0, time=0.607s
+  [2026-12-08T21:31:15+01:00] recorded 840/1027 (ok 836)
+[w0] 2026-12-08T21:31:19+01:00 wrote 8 (25.8 s)
+[2026-12-08 21:31:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/343.mp4', total_frames=484, video_fps=1.0, time=0.453s
+[2026-12-08 21:31:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/344.mp4', total_frames=530, video_fps=1.0, time=0.724s
+[2026-12-08 21:31:21] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/342.mp4', total_frames=639, video_fps=1.0, time=0.925s
+  [2026-12-08T21:31:45+01:00] recorded 848/1027 (ok 844)
+[w0] 2026-12-08T21:31:57+01:00 wrote 8 (37.5 s)
+[2026-12-08 21:31:57] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/345.mp4', total_frames=156, video_fps=1.0, time=0.100s
+  [2026-12-08T21:32:15+01:00] recorded 856/1027 (ok 852)
+[w0] 2026-12-08T21:32:27+01:00 wrote 8 (30.5 s)
+[2026-12-08 21:32:28] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/347.mp4', total_frames=302, video_fps=1.0, time=0.213s
+[2026-12-08 21:32:29] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/346.mp4', total_frames=576, video_fps=1.0, time=0.532s
+  [2026-12-08T21:32:45+01:00] recorded 864/1027 (ok 860)
+[w0] 2026-12-08T21:33:06+01:00 wrote 8 (39.0 s)
+  [2026-12-08T21:33:15+01:00] recorded 872/1027 (ok 868)
+[w0] 2026-12-08T21:33:35+01:00 wrote 8 (28.7 s)
+[2026-12-08 21:33:37] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/348.mp4', total_frames=626, video_fps=1.0, time=0.477s
+  [2026-12-08T21:33:45+01:00] recorded 880/1027 (ok 876)
+[w0] 2026-12-08T21:34:07+01:00 wrote 8 (31.4 s)
+[2026-12-08 21:34:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/349.mp4', total_frames=314, video_fps=1.0, time=0.355s
+[2026-12-08 21:34:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/350.mp4', total_frames=391, video_fps=1.0, time=0.376s
+[2026-12-08 21:34:08] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/351.mp4', total_frames=470, video_fps=1.0, time=0.512s
+  [2026-12-08T21:34:15+01:00] recorded 888/1027 (ok 884)
+[w0] 2026-12-08T21:34:32+01:00 wrote 8 (25.2 s)
+[2026-12-08 21:34:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/353.mp4', total_frames=354, video_fps=1.0, time=0.319s
+[2026-12-08 21:34:33] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/352.mp4', total_frames=531, video_fps=1.0, time=0.625s
+  [2026-12-08T21:34:45+01:00] recorded 896/1027 (ok 892)
+[w0] 2026-12-08T21:35:13+01:00 wrote 8 (41.2 s)
+[2026-12-08 21:35:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/354.mp4', total_frames=617, video_fps=1.0, time=0.680s
+[2026-12-08 21:35:15] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/355.mp4', total_frames=631, video_fps=1.0, time=0.701s
+  [2026-12-08T21:35:15+01:00] recorded 904/1027 (ok 900)
+[w0] 2026-12-08T21:35:41+01:00 wrote 8 (27.5 s)
+[2026-12-08 21:35:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/357.mp4', total_frames=372, video_fps=1.0, time=0.290s
+[2026-12-08 21:35:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/356.mp4', total_frames=478, video_fps=1.0, time=0.529s
+[2026-12-08 21:35:42] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/358.mp4', total_frames=609, video_fps=1.0, time=0.734s
+[2026-12-08 21:35:45] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/359.mp4', total_frames=528, video_fps=1.0, time=0.615s
+  [2026-12-08T21:35:45+01:00] recorded 912/1027 (ok 908)
+[w0] 2026-12-08T21:36:15+01:00 wrote 8 (34.7 s)
+  [2026-12-08T21:36:16+01:00] recorded 920/1027 (ok 916)
+[2026-12-08 21:36:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/361.mp4', total_frames=266, video_fps=1.0, time=0.202s
+[2026-12-08 21:36:17] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/360.mp4', total_frames=439, video_fps=1.0, time=0.553s
+  [2026-12-08T21:36:46+01:00] recorded 920/1027 (ok 916)
+[w0] 2026-12-08T21:36:51+01:00 wrote 8 (35.9 s)
+[2026-12-08 21:36:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/362.mp4', total_frames=481, video_fps=1.0, time=0.419s
+[2026-12-08 21:36:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/363.mp4', total_frames=487, video_fps=1.0, time=0.554s
+  [2026-12-08T21:37:16+01:00] recorded 928/1027 (ok 924)
+[w0] 2026-12-08T21:37:22+01:00 wrote 8 (30.7 s)
+[2026-12-08 21:37:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/365.mp4', total_frames=188, video_fps=1.0, time=0.150s
+[2026-12-08 21:37:23] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/366.mp4', total_frames=278, video_fps=1.0, time=0.333s
+[2026-12-08 21:37:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/364.mp4', total_frames=434, video_fps=1.0, time=0.641s
+  [2026-12-08T21:37:46+01:00] recorded 936/1027 (ok 932)
+[w0] 2026-12-08T21:37:50+01:00 wrote 8 (28.2 s)
+[2026-12-08 21:37:51] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/368.mp4', total_frames=204, video_fps=1.0, time=0.193s
+[2026-12-08 21:37:52] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/367.mp4', total_frames=443, video_fps=1.0, time=0.391s
+[2026-12-08 21:37:53] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/369.mp4', total_frames=701, video_fps=1.0, time=0.586s
+[w0] 2026-12-08T21:38:15+01:00 wrote 8 (24.1 s)
+[2026-12-08 21:38:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/370.mp4', total_frames=413, video_fps=1.0, time=0.190s
+  [2026-12-08T21:38:16+01:00] recorded 952/1027 (ok 948)
+[2026-12-08 21:38:16] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/371.mp4', total_frames=587, video_fps=1.0, time=0.667s
+[w0] 2026-12-08T21:38:35+01:00 wrote 8 (20.5 s)
+[2026-12-08 21:38:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/372.mp4', total_frames=125, video_fps=1.0, time=0.108s
+[2026-12-08 21:38:36] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/373.mp4', total_frames=433, video_fps=1.0, time=0.234s
+  [2026-12-08T21:38:46+01:00] recorded 960/1027 (ok 956)
+[w0] 2026-12-08T21:38:59+01:00 wrote 8 (23.7 s)
+  [2026-12-08T21:39:16+01:00] recorded 968/1027 (ok 964)
+[w0] 2026-12-08T21:39:39+01:00 wrote 8 (39.9 s)
+[2026-12-08 21:39:40] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/374.mp4', total_frames=208, video_fps=1.0, time=0.153s
+[2026-12-08 21:39:40] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/376.mp4', total_frames=217, video_fps=1.0, time=0.150s
+[2026-12-08 21:39:41] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/375.mp4', total_frames=653, video_fps=1.0, time=0.248s
+  [2026-12-08T21:39:46+01:00] recorded 976/1027 (ok 972)
+[w0] 2026-12-08T21:40:11+01:00 wrote 8 (32.5 s)
+[2026-12-08 21:40:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/379.mp4', total_frames=93, video_fps=1.0, time=0.065s
+[2026-12-08 21:40:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/377.mp4', total_frames=214, video_fps=1.0, time=0.175s
+[2026-12-08 21:40:12] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/380.mp4', total_frames=59, video_fps=1.0, time=0.099s
+[2026-12-08 21:40:13] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/378.mp4', total_frames=216, video_fps=1.0, time=0.541s
+  [2026-12-08T21:40:16+01:00] recorded 984/1027 (ok 980)
+  [2026-12-08T21:40:46+01:00] recorded 984/1027 (ok 980)
+  [2026-12-08T21:41:16+01:00] recorded 984/1027 (ok 980)
+  [2026-12-08T21:41:46+01:00] recorded 984/1027 (ok 980)
+  [2026-12-08T21:42:16+01:00] recorded 984/1027 (ok 980)
+[w0] 2026-12-08T21:42:21+01:00 wrote 8 (129.1 s)
+[2026-12-08 21:42:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/381.mp4', total_frames=246, video_fps=1.0, time=0.190s
+[2026-12-08 21:42:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/383.mp4', total_frames=247, video_fps=1.0, time=0.200s
+[2026-12-08 21:42:22] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/382.mp4', total_frames=255, video_fps=1.0, time=0.255s
+[2026-12-08 21:42:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/385.mp4', total_frames=360, video_fps=1.0, time=0.279s
+[2026-12-08 21:42:24] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/384.mp4', total_frames=464, video_fps=1.0, time=0.368s
+[w0] 2026-12-08T21:42:33+01:00 wrote 8 (10.5 s)
+[2026-12-08 21:42:34] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/387.mp4', total_frames=307, video_fps=1.0, time=0.228s
+[2026-12-08 21:42:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/388.mp4', total_frames=520, video_fps=1.0, time=1.104s
+[2026-12-08 21:42:35] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/386.mp4', total_frames=693, video_fps=1.0, time=0.730s
+  [2026-12-08T21:42:46+01:00] recorded 1000/1027 (ok 996)
+[w0] 2026-12-08T21:42:53+01:00 wrote 8 (20.2 s)
+[2026-12-08 21:42:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/390.mp4', total_frames=410, video_fps=1.0, time=0.371s
+[2026-12-08 21:42:55] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/391.mp4', total_frames=499, video_fps=1.0, time=0.593s
+[2026-12-08 21:42:56] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/389.mp4', total_frames=695, video_fps=1.0, time=0.936s
+[2026-12-08 21:42:58] INFO vision_process.py:320: decord:  video_path='/nfs/data_lambda/enegrini/EvaOmni/data/resized_video/392.mp4', total_frames=395, video_fps=1.0, time=0.667s
+  [2026-12-08T21:43:16+01:00] recorded 1008/1027 (ok 1004)
+[w0] 2026-12-08T21:43:28+01:00 wrote 8 (35.1 s)
+  [2026-12-08T21:43:46+01:00] recorded 1016/1027 (ok 1012)
+[w0] 2026-12-08T21:44:02+01:00 wrote 8 (33.7 s)
+[w0] 2026-12-08T21:44:13+01:00 wrote 3 (10.2 s)
+[w0] done
+[rank0]:[W1208 21:44:13.153807900 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+  [2026-12-08T21:44:16+01:00] recorded 1027/1027 (ok 1023)
+EvaOmni evaluation: qwen3omni_av-aska-anslast_greedy_full_lp
+E4 one evidence list asked: audio and video intact, video_audio prompt whose JSON block asks only for [audio_evidence, answer] in this order (--drop-evidence visual, --field-order a-v-ans); greedy, free output, max_tokens 2048, --answer-logprobs, full
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-08T21:44:17+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+PROMPT   : visual_evidence not asked (--drop-evidence); that list is scored as empty, so C.G. <= Acc./2 and B.G. = 0. See the grounding of the other modality below.
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 765, unparsable 258, failed/missing 4)
+  Level 1      31.7 (+3.1)    6.7 (+1.6)    0.0 (-0.6)    436
+  Level 2      19.6 (-2.8)    3.3 (-0.1)    0.0 (-0.4)    438
+  Level 3     10.5 (-11.7)    1.3 (-1.1)    0.0 (-0.1)    153
+  Overall      23.4 (-1.8)    4.4 (+0.4)    0.0 (-0.4)   1027
+
+PERMISSIVE   (parsed 947, unparsable 76, failed/missing 4)
+  Level 1     38.8 (+10.2)    6.7 (+1.6)    0.0 (-0.6)    436
+  Level 2      26.0 (+3.6)    3.3 (-0.1)    0.0 (-0.4)    438
+  Level 3      18.3 (-3.9)    1.3 (-1.1)    0.0 (-0.1)    153
+  Overall      30.3 (+5.1)    4.4 (+0.4)    0.0 (-0.4)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 947, unparsable 76, failed/missing 4)
+  Level 1     38.8 (+10.2)    6.7 (+1.6)    0.0 (-0.6)    436
+  Level 2      26.0 (+3.6)    3.3 (-0.1)    0.0 (-0.4)    438
+  Level 3      18.3 (-3.9)    1.3 (-1.1)    0.0 (-0.1)    153
+  Overall      30.3 (+5.1)    4.4 (+0.4)    0.0 (-0.4)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 947, unparsable 76, failed/missing 4)
+  Level 1     38.8 (+10.2)    6.9 (+1.8)    0.0 (-0.6)    436
+  Level 2      26.0 (+3.6)    3.7 (+0.3)    0.0 (-0.4)    438
+  Level 3      18.3 (-3.9)    1.5 (-0.9)    0.0 (-0.1)    153
+  Overall      30.3 (+5.1)    4.7 (+0.7)    0.0 (-0.4)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1       13.9      0.0     20.9      0.0      0.0     31.7      0.0     68.3
+  strict           Level 2        7.1      0.0      9.4      0.0      0.0     19.6      0.0     80.4
+  strict           Level 3        1.3      0.0      0.7      0.0      0.0     10.5      0.0     89.5
+  strict           Overall        9.1      0.0     12.9      0.0      0.0     23.4      0.0     76.6
+  permissive       Level 1       13.9      0.0     20.9      0.0      0.0     38.8      0.0     61.2
+  permissive       Level 2        7.1      0.0      9.4      0.0      0.0     26.0      0.0     74.0
+  permissive       Level 3        1.3      0.0      0.7      0.0      0.0     18.3      0.0     81.7
+  permissive       Overall        9.1      0.0     12.9      0.0      0.0     30.3      0.0     69.7
+  diag_no_brackets Level 1       14.6      0.0     21.8      0.0      0.0     38.8      0.0     61.2
+  diag_no_brackets Level 2        7.6      0.0     10.0      0.0      0.0     26.0      0.0     74.0
+  diag_no_brackets Level 3        1.4      0.0      0.7      0.0      0.0     18.3      0.0     81.7
+  diag_no_brackets Overall        9.7      0.0     13.6      0.0      0.0     30.3      0.0     69.7
+
+GROUNDING OF THE GIVEN MODALITY (audio) ALONE
+  cov-grounded = mean(correct x coverage), IoU-grounded = mean(correct x IoU) on this modality;
+  'if correct' = mean coverage / IoU over the correct answers only
+                               Acc.  cov-grnd  IoU-grnd  cov|ok  IoU|ok
+  strict         Level 1       31.7      13.3       6.8    42.0    21.6
+  strict         Level 2       19.6       6.6       2.5    33.7    12.7
+  strict         Level 3       10.5       2.7       0.7    25.5     6.7
+  strict         Overall       23.4       8.9       4.1    38.0    17.4
+  diag_no_bracke Level 1       38.8      13.8       7.1    35.5    18.2
+  diag_no_bracke Level 2       26.0       7.3       2.8    28.1    10.6
+  diag_no_bracke Level 3       18.3       3.0       0.8    16.4     4.3
+  diag_no_bracke Overall       30.3       9.4       4.3    31.1    14.2
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)
+  generation       n  p(ans)  median   p(GT)  margin    tau   mass  acc@pos   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9
+  Level 1        435   0.758   0.808   0.367   0.612   2.25  1.000     38.9   40.0 (420) / 41.6 (361) / 46.2 (277) / 49.4 (172)
+  Level 2        423   0.739   0.778   0.260   0.582   2.00  1.000     27.0   27.3 (411) / 28.5 (347) / 30.0 (250) / 37.0 (135)
+  Level 3         89   0.824   0.945   0.296   0.714   2.97  1.000     31.5   31.5 (89) / 31.6 (76) / 32.8 (67) / 35.3 (51)
+  Overall        947   0.756   0.808   0.313   0.608   2.21  1.000     32.8   33.5 (920) / 34.8 (784) / 37.9 (594) / 42.7 (358)
+  answer position not found: 76; questions with a letter outside the top-20: 0
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 947, "correct": 311}, "no_output": {"n": 4, "correct": 0}, "none": {"n": 76, "correct": 0}}
+  stop causes: {"natural_stop": 947, "max_tokens_reached": 76, "no_output": 4}
+  format, questions with: {"missing_visual_evidence_list": 947, "has_missing_brackets": 182, "generation_cut_max_tokens_reached": 76, "no_answer": 76, "has_zero_length": 8, "no_output_or_infer_error": 4, "has_other_unparseable": 2}
+  format, timestamps: {"strict_ok": 897, "missing_brackets": 196, "zero_length": 8, "other_unparseable": 2}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 80, "B": 65, "C": 100, "D": 101, "E": 107, "F": 81, "G": 125, "H": 106, "none": 262}
+    permissive               {"A": 101, "B": 86, "C": 122, "D": 122, "E": 131, "F": 108, "G": 151, "H": 126, "none": 80}
+    permissive_no_free_text  {"A": 101, "B": 86, "C": 122, "D": 122, "E": 131, "F": 108, "G": 151, "H": 126, "none": 80}
+    diag_no_brackets         {"A": 101, "B": 86, "C": 122, "D": 122, "E": 131, "F": 108, "G": 151, "H": 126, "none": 80}
+
+Wrote /nfs/data_lambda/enegrini/EvaOmni/custom/output/qwen3omni_av-aska-anslast_greedy_full_lp/evaluation/ and updated /nfs/data_lambda/enegrini/EvaOmni/custom/output/RUNS.md
+RUN OK: 1023/1027 answered, {'prompt_too_long': 4}
+run qwen3omni_av-aska-anslast_greedy_full_lp done (exit 0) Tue Dec  8 21:44:20 CET 2026
+done Tue Dec  8 21:44:20 CET 2026

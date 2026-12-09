@@ -1,0 +1,97 @@
+EvaOmni evaluation: qwen3omni_av-vmaskall-noise_greedy_full_lp
+E4 whole video masked (noise frames), audio intact; visual_evidence removed from the prompt (same length and timing); greedy, free output, max_tokens 2048, full; forced readout of qwen3omni_av_greedy_full_lp's answer
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-08T12:16:18+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+PROMPT   : visual_evidence not asked (--drop-evidence); that list is scored as empty, so C.G. <= Acc./2 and B.G. = 0. See the grounding of the other modality below.
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 300, unparsable 723, failed/missing 4)
+  Level 1      4.1 (-24.5)    0.8 (-4.3)    0.0 (-0.6)    436
+  Level 2      6.2 (-16.2)    0.9 (-2.5)    0.0 (-0.4)    438
+  Level 3      3.9 (-18.3)    0.4 (-2.0)    0.0 (-0.1)    153
+  Overall      5.0 (-20.2)    0.8 (-3.2)    0.0 (-0.4)   1027
+
+PERMISSIVE   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1     14.0 (-14.6)    0.8 (-4.3)    0.0 (-0.6)    436
+  Level 2      23.3 (+0.9)    0.9 (-2.5)    0.0 (-0.4)    438
+  Level 3      24.2 (+2.0)    0.4 (-2.0)    0.0 (-0.1)    153
+  Overall      19.5 (-5.7)    0.8 (-3.2)    0.0 (-0.4)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1     14.0 (-14.6)    0.8 (-4.3)    0.0 (-0.6)    436
+  Level 2      23.3 (+0.9)    0.9 (-2.5)    0.0 (-0.4)    438
+  Level 3      24.2 (+2.0)    0.4 (-2.0)    0.0 (-0.1)    153
+  Overall      19.5 (-5.7)    0.8 (-3.2)    0.0 (-0.4)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1     14.0 (-14.6)    1.7 (-3.4)    0.0 (-0.6)    436
+  Level 2      23.3 (+0.9)    3.1 (-0.3)    0.0 (-0.4)    438
+  Level 3      24.2 (+2.0)    1.3 (-1.1)    0.0 (-0.1)    153
+  Overall      19.5 (-5.7)    2.2 (-1.8)    0.0 (-0.4)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1        5.5      0.0      8.5      0.0      0.0      4.1      0.0     95.9
+  strict           Level 2        1.6      0.0      2.1      0.0      0.0      6.2      0.0     93.8
+  strict           Level 3        0.9      0.0      0.7      0.0      0.0      3.9      0.0     96.1
+  strict           Overall        3.1      0.0      4.6      0.0      0.0      5.0      0.0     95.0
+  permissive       Level 1        5.5      0.0      8.5      0.0      0.0     14.0      0.0     86.0
+  permissive       Level 2        1.6      0.0      2.1      0.0      0.0     23.3      0.0     76.7
+  permissive       Level 3        0.9      0.0      0.7      0.0      0.0     24.2      0.0     75.8
+  permissive       Overall        3.1      0.0      4.6      0.0      0.0     19.5      0.0     80.5
+  diag_no_brackets Level 1       13.0      0.0     20.0      0.0      0.0     14.0      0.0     86.0
+  diag_no_brackets Level 2        5.1      0.0      6.8      0.0      0.0     23.3      0.0     76.7
+  diag_no_brackets Level 3        2.1      0.0      1.3      0.0      0.0     24.2      0.0     75.8
+  diag_no_brackets Overall        8.0      0.0     11.6      0.0      0.0     19.5      0.0     80.5
+
+GROUNDING OF THE GIVEN MODALITY (audio) ALONE
+  cov-grounded = mean(correct x coverage), IoU-grounded = mean(correct x IoU) on this modality;
+  'if correct' = mean coverage / IoU over the correct answers only
+                               Acc.  cov-grnd  IoU-grnd  cov|ok  IoU|ok
+  strict         Level 1        4.1       1.6       0.7    38.9    17.0
+  strict         Level 2        6.2       1.8       0.5    29.6     7.7
+  strict         Level 3        3.9       0.9       0.2    22.2     6.1
+  strict         Overall        5.0       1.6       0.5    32.0    10.8
+  diag_no_bracke Level 1       14.0       3.4       1.6    24.6    11.4
+  diag_no_bracke Level 2       23.3       6.2       2.4    26.5    10.1
+  diag_no_bracke Level 3       24.2       2.7       0.4    11.0     1.6
+  diag_no_bracke Overall       19.5       4.5       1.7    23.0     8.9
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+ANSWER PROBABILITIES (letters renormalised over the question's options; custom/answer_probs.py)
+  generation       n  p(ans)  median   p(GT)  margin    tau   mass  acc@pos   acc (n) at p(ans) >= 0.3 / 0.5 / 0.7 / 0.9
+  Level 1        435   0.702   0.723   0.142   0.546   1.72  1.000     14.0   14.2 (422) / 14.5 (332) / 13.9 (223) / 12.9 (132)
+  Level 2        435   0.735   0.794   0.220   0.583   1.91  1.000     23.4   23.9 (419) / 25.1 (347) / 24.2 (260) / 30.4 (148)
+  Level 3        153   0.800   0.849   0.237   0.666   2.39  1.000     24.2   24.3 (152) / 25.2 (135) / 24.8 (109) / 27.7 (65)
+  Overall       1023   0.730   0.776   0.190   0.580   1.90  1.000     19.6   19.8 (993) / 20.8 (814) / 20.4 (592) / 23.2 (345)
+  answer position not found: 0; questions with a letter outside the top-20: 0
+  forced readout (reference run's text before its answer letter, on this run's input):
+    n 1023, found 1023, prefix tokens mismatching 0, mean p(reference answer) 0.522, argmax = reference answer 58.1%
+    vs the reference's own p (n 1023, prefix tokens matching): mean delta logit +1.7305, mean |delta logit| 2.4700, mean |delta p| 0.3087, max |delta p| 0.9982   (delta logit = logit p_reference - logit p_this_run; > 0 = less support here)
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 987, "correct": 195}, "no_output": {"n": 4, "correct": 0}, "truncated_json": {"n": 36, "correct": 5}}
+  stop causes: {"natural_stop": 987, "max_tokens_reached": 36, "no_output": 4}
+  format, questions with: {"missing_visual_evidence_list": 987, "has_missing_brackets": 686, "generation_cut_max_tokens_reached": 36, "json_truncated": 36, "has_zero_length": 5, "no_output_or_infer_error": 4, "has_single_point": 1, "empty_audio_evidence_list": 1}
+  format, timestamps: {"missing_brackets": 754, "strict_ok": 363, "zero_length": 10, "single_point": 5}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 15, "B": 28, "C": 35, "D": 32, "E": 56, "F": 46, "G": 44, "H": 44, "none": 727}
+    permissive               {"A": 72, "B": 73, "C": 125, "D": 122, "E": 159, "F": 149, "G": 141, "H": 182, "none": 4}
+    permissive_no_free_text  {"A": 72, "B": 73, "C": 125, "D": 122, "E": 159, "F": 149, "G": 141, "H": 182, "none": 4}
+    diag_no_brackets         {"A": 72, "B": 73, "C": 125, "D": 122, "E": 159, "F": 149, "G": 141, "H": 182, "none": 4}

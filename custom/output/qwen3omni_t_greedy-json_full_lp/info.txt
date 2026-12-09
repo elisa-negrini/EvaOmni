@@ -1,0 +1,63 @@
+EvaOmni run: qwen3omni_t_greedy-json_full_lp
+E4 modality ablation, deterministic: text only (question and options), missing input omitted, repository prompt for this input (json schema = its fields); greedy, --constrained json, max_tokens 8192, --answer-logprobs, full
+
+[run]
+run_name                  : "qwen3omni_t_greedy-json_full_lp"
+description               : "E4 modality ablation, deterministic: text only (question and options), missing input omitted, repository prompt for this input (json schema = its fields); greedy, --constrained json, max_tokens 8192, --answer-logprobs, full"
+started                   : "2026-12-07T17:51:51+01:00"
+command                   : "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/run_qwen_omni.py --run-name qwen3omni_t_greedy-json_full_lp --decoding greedy --subset full --max-num-seqs 8 --batch-size 8 --constrained json --max-tokens 8192 --input-mode t --answer-logprobs --description 'E4 modality ablation, deterministic: text only (question and options), missing input omitted, repository prompt for this input (json schema = its fields); greedy, --constrained json, max_tokens 8192, --answer-logprobs, full'"
+host                      : "coruscant"
+python                    : "3.12.13"
+gpus                      : ["0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB"]
+num_workers               : 1
+gpu_memory_utilization    : 0.8
+batch_size                : 8
+git_commit                : "99a61f3518bd8ee8211bd067a17af3293520095c"
+originals_unmodified      : true
+git_status_outside_custom : ""
+
+[settings]
+model                     : "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+model_revision            : "26291f793822fb6be9555850f06dfe95f2d7e695"
+engine                    : "vllm.LLM (offline, V1 engine, thinker only)"
+dtype                     : "bfloat16"
+library_versions          : {"vllm": "0.17.1", "torch": "2.10.0", "transformers": "4.57.6", "numpy": "2.2.6", "qwen-omni-utils": "0.0.9", "librosa": "0.11.0", "av": "17.0.0", "decord": "0.6.0"}
+annotation                : "data/test_file.json"
+annotation_sha256         : "b35ab6e7b34b59ea522278d16143ffc27674f1e8246f24673fa02a21df80144b"
+subset                    : "full"
+subset_n                  : 1027
+subset_qa_ids_sha256      : "c7027daa9dd1b806770f733c718a362ca52b5e588c98f1d939a9308bea8d4867"
+video_dir                 : "/nfs/data_lambda/enegrini/EvaOmni/data/resized_video"
+input_mode                : "t"
+use_audio_in_video        : false
+fps                       : "n/a (no video input)"
+video_frame_processing    : "n/a (no video input)"
+time_encoding             : "n/a (no video input)"
+system_prompt             : null
+message_order             : "question text only"
+prompt_key                : "text_only"
+prompt_sha256             : "e759e9e37d55b76155e569db616ac35a86aa3739498c48b8815e1000dea0bfe6"
+prompt_fill               : "PROMPTS['text_only'].format(question=rec['question'], options=rec['options'])"
+decoding                  : "greedy"
+sampling_params           : {"temperature": 0.0, "max_tokens": 8192}
+seed                      : 1234
+seed_scheme               : "LLM(seed=seed) as in the model card, plus per-request SamplingParams(seed=sha256(f'{seed}-{qa_id}')) when sampling"
+max_model_len             : 65536
+limit_mm_per_prompt       : {"image": 0, "video": 1, "audio": 1}
+mm_processor_cache_gb     : 0
+mm_processor_cache_reason : "vLLM 0.17.1 bug: on a processor-cache hit the video item is None and Qwen3-Omni's _maybe_apply_prompt_updates then treats use_audio_in_video as False (assertion on the audio placeholder). Cache disabled; KV prefix caching stays on."
+enable_prefix_caching     : true
+max_num_seqs              : 8
+max_num_seqs_reason       : "vLLM 0.17.1 bug: merge_interleaved_embeddings (use_audio_in_video) separates video/audio embeddings by token counts only, which breaks when one engine step holds multimodal embeddings of >1 request. max_num_seqs=1 = one request per step (also makes greedy independent of batch composition)."
+long_video_policy         : "no truncation, no frame dropping: prompts longer than max_model_len are recorded as status=error (error_type=prompt_too_long) and score zero"
+stats_only                : false
+modality_ablation         : {"inputs_given": {"video": false, "audio": false, "question_and_options": true}, "missing_inputs": "omitted: no placeholder (no black frames, no silent audio)", "prompt": "repository prompts.py PROMPTS['text_only'] (says which input the model has)", "scoring": "evidence lists the prompt does not ask for are scored as empty (custom/score.py): C.G. <= Acc/2 and B.G. = 0 by construction"}
+determinism               : {"batch_invariant": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN", "enforce_eager": "LLM(enforce_eager=True): no CUDA graphs, no torch.compile", "global_seeds": "in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, PYTHONHASHSEED=--seed (env vars inherited by vLLM's engine-core process)"}
+mm_merge_patch            : "custom/vllm_patch/evaomni_vllm_patch.py (vLLM general plugin, loaded via PYTHONPATH, EVAOMNI_MM_MERGE_PATCH=1): Qwen3-Omni embed_input_ids places vision embeddings at the non-audio multimodal positions and audio embeddings at the audio positions, each in list order, telling them apart by width (vision = hidden x (1 + deepstack)), instead of vLLM 0.17.1's global interleave check + count-based split, which mixes requests' video/audio when one step holds >1 request"
+structured_output         : {"mode": "json", "how": "SamplingParams(structured_outputs=StructuredOutputsParams(json=schema)), vLLM structured-output backend 'auto' (= xgrammar for this schema); prompt unchanged", "xgrammar_version": "0.1.29", "schema": {"type": "object", "properties": {"answer": {"type": "string", "enum": ["<option letters of the question>"]}}, "required": ["answer"], "additionalProperties": false}, "schema_sha256": "aee87d4317fcdd520a424e16dc0c5ea41dbd2056f0dddeadb3496788fb7cb3dc", "answer_enum": "letters parsed from rec['options'] (A-H; qa 209: A-I; qa 483: A-F)", "max_evidence_items": 100, "not_enforced": "number of intervals (0..max), end > start, times within the video"}
+answer_logprobs           : {"how": "SamplingParams(logprobs=20): top-20 log-probabilities of every generated token (does not change what is generated); vLLM logprobs_mode 'raw_logprobs' (before temperature and penalties; with --constrained json after the grammar mask, see custom/answer_probs.py)", "position": "first generated token whose preceding text ends with '\"answer\": \"' (the option letter: one token, 'A'..'I' = ids 32..40)", "stored": "output.answer_logprobs: log-probabilities of the question's option letters (null = not in the top 20), letter mass, top-5 tokens, the text and token ids before the letter", "renormalisation": "at scoring time (custom/score.py), over the question's letters"}
+
+Finished     : 2026-12-07T17:53:22+01:00  (this session 1.5 min; since first start 1.5 min)
+Questions    : 1027  succeeded 1027  failed 0 
+
+Scored       : 2026-12-07T17:53:22+01:00  -> evaluation/
