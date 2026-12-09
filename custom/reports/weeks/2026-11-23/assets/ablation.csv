@@ -1,5 +1,5 @@
-input,Acc. run 1 (%),Acc. run 2 (%),correct in both runs (%),"paper, both runs (%)"
-Video + audio,29.2,28.5,27.4,–
-Audio only,20.6,20.5,19.0,18.2
-Video only,16.5,16.6,15.6,12.5
-Text only,8.1,8.1,8.1,–
+input,Acc. free output (%),Acc. constrained JSON (%),"paper, both runs (%)"
+Video + audio,29.6,29.2,–
+Audio only,20.2,20.6,18.2
+Video only,16.8,16.8,12.5
+Text only,8.3,8.3,–

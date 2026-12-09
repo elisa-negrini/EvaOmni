@@ -1,0 +1,9 @@
+format,available input,other input omitted (own prompt),"other present, blank (silence / black)","other present, noise"
+Free output,Audio only,20.2,19.0,19.5
+Free output,Video only,16.8,15.5,16.0
+Free output,Text only,8.3,8.3,–
+Free output,Video + audio (both),29.6,,
+Constrained JSON,Audio only,20.6,19.0,18.9
+Constrained JSON,Video only,16.8,15.6,16.2
+Constrained JSON,Text only,8.3,–,–
+Constrained JSON,Video + audio (both),29.2,,

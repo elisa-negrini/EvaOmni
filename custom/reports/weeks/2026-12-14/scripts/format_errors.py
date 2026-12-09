@@ -28,8 +28,8 @@ Levels and categories (in the order they are checked):
               letter_not_option   letter A-H but not among the question's options
               beyond_end      an interval ending after the end of the video (+1 s)
 
-Requested keys follow the run's input_mode (av: both lists, a: audio, v: visual, t: none),
-as in custom/score.py. Timestamp categories come from score.classify_timestamp. For
+Requested keys follow the run's input_mode (av and v-avprompt: both lists, a: audio, v: visual,
+t: none) or, for --drop-evidence runs, the fields the prompt asks (as in custom/score.py). Timestamp categories come from score.classify_timestamp. For
 outputs with no parseable JSON (cut, invalid) the timestamps are read from every
 "time": "..." in the raw text.
 Check: the number of "valid" questions must equal the strict parser's count (printed).
@@ -79,11 +79,43 @@ GROUPS = [
         ("qwen3omni_av-pmaskev-silence-black_greedy_full", "predicted a+v masked"),
         ("qwen3omni_av-pmaskrand-silence-black_greedy_full_k1", "shifted a+v masked")]),
     ("One input only", "each input has its own prompt (audio: only audio list, video: only visual list, text: only the letter); "
-                       "old runs (2026-11-17), before the determinism fix", [
-        ("qwen3omni_av_greedy_full_lp", "audio + video"),
-        ("qwen3omni_a_greedy_r1", "audio only"),
-        ("qwen3omni_v_greedy_r1", "video only"),
-        ("qwen3omni_t_greedy_r1", "text only")]),
+                       "deterministic E4 runs", [
+        ("qwen3omni_av_greedy_full_lp", "audio + video · free"),
+        ("qwen3omni_a_greedy_full_lp", "audio only · free"),
+        ("qwen3omni_v_greedy_full_lp", "video only · free"),
+        ("qwen3omni_t_greedy_full_lp", "text only · free"),
+        ("qwen3omni_av_greedy-json_full_lp", "audio + video · JSON"),
+        ("qwen3omni_a_greedy-json_full_lp", "audio only · JSON"),
+        ("qwen3omni_v_greedy-json_full_lp", "video only · JSON"),
+        ("qwen3omni_t_greedy-json_full_lp", "text only · JSON")]),
+    ("Whole modality masked", "one input replaced whole (E4); the prompt does not ask for its list", [
+        ("qwen3omni_av_greedy_full_lp", "nothing masked · free"),
+        ("qwen3omni_av-amaskall-silence_greedy_full_lp", "audio silent · free"),
+        ("qwen3omni_av-amaskall-noise_greedy_full_lp", "audio noise · free"),
+        ("qwen3omni_av-vmaskall-black_greedy_full_lp", "video black · free"),
+        ("qwen3omni_av-vmaskall-noise_greedy_full_lp", "video noise · free"),
+        ("qwen3omni_av-amaskall-silence_greedy-json_full_lp", "audio silent · JSON"),
+        ("qwen3omni_av-amaskall-noise_greedy-json_full_lp", "audio noise · JSON"),
+        ("qwen3omni_av-vmaskall-black_greedy-json_full_lp", "video black · JSON"),
+        ("qwen3omni_av-vmaskall-noise_greedy-json_full_lp", "video noise · JSON")]),
+    ("One list asked", "audio and video intact; the prompt asks for one evidence list, answer first or last (E4)", [
+        ("qwen3omni_av_greedy_full_lp", "both lists · ans, v, a · free"),
+        ("qwen3omni_av-askv-ansfirst_greedy_full_lp", "video list · ans, v · free"),
+        ("qwen3omni_av-askv-anslast_greedy_full_lp", "video list · v, ans · free"),
+        ("qwen3omni_av-aska-ansfirst_greedy_full_lp", "audio list · ans, a · free"),
+        ("qwen3omni_av-aska-anslast_greedy_full_lp", "audio list · a, ans · free"),
+        ("qwen3omni_av-askv-ansfirst_greedy-json_full_lp", "video list · ans, v · JSON"),
+        ("qwen3omni_av-askv-anslast_greedy-json_full_lp", "video list · v, ans · JSON"),
+        ("qwen3omni_av-aska-ansfirst_greedy-json_full_lp", "audio list · ans, a · JSON"),
+        ("qwen3omni_av-aska-anslast_greedy-json_full_lp", "audio list · a, ans · JSON")]),
+    ("Qwen3-VL-8B", "a model without audio input (E5): video only, video with the video + audio prompt, text only", [
+        ("qwen3omni_v_greedy_full_lp", "Qwen3-Omni, video only · free"),
+        ("qwen3vl8b_v_greedy_full_lp", "video only · free"),
+        ("qwen3vl8b_v-avprompt_greedy_full_lp", "video, av prompt · free"),
+        ("qwen3vl8b_t_greedy_full_lp", "text only · free"),
+        ("qwen3vl8b_v_greedy-json_full_lp", "video only · JSON"),
+        ("qwen3vl8b_v-avprompt_greedy-json_full_lp", "video, av prompt · JSON"),
+        ("qwen3vl8b_t_greedy-json_full_lp", "text only · JSON")]),
 ]
 
 LEVELS = [
@@ -101,7 +133,7 @@ ERRORS = [c for _, cats in LEVELS for c, _, _ in cats]
 LABEL = {c: l for _, cats in LEVELS for c, l, _ in cats} | dict(DEVIATIONS) | {"valid": "valid (strict)"}
 COLOR = {c: col for _, cats in LEVELS for c, _, col in cats} | {"valid": "#2a9d8f"}
 REQUESTED = {"av": ("visual_evidence", "audio_evidence"), "a": ("audio_evidence",),
-             "v": ("visual_evidence",), "t": ()}
+             "v": ("visual_evidence",), "t": (), "v-avprompt": ("visual_evidence", "audio_evidence")}
 TS_MAP = {"missing_brackets": "ts_brackets", "single_point": "ts_point", "zero_length": "ts_order",
           "end_before_start": "ts_order", "readable_non_strict": "ts_other", "other_unparseable": "ts_other",
           "beyond_video_end": "beyond_end"}
@@ -171,11 +203,14 @@ def classify(rec: dict, requested: tuple, n_options: int) -> tuple[str, set, set
 def analyse(run: str, ann: dict) -> dict:
     meta = read_run_meta(OUT / run)
     mode = str(meta["settings"].get("input_mode", "av")).strip('"')
+    drop = meta["settings"].get("drop_evidence")
+    requested = (tuple(f for f in drop["fields_asked"] if f != "answer") if isinstance(drop, dict)
+                 else REQUESTED[mode])
     outs = load_outputs(OUT / run)
     first, every = collections.Counter(), collections.Counter()
     for qa, a in ann.items():
         rec = outs.get(str(qa)) or {"status": "missing"}
-        f, e, d = classify(rec, REQUESTED[mode], score.n_options(a))
+        f, e, d = classify(rec, requested, score.n_options(a))
         first[f] += 1
         every.update(e | d)
     # check against the strict parser

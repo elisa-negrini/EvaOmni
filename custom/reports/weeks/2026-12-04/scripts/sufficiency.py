@@ -3,7 +3,8 @@
 Reads the scored runs of custom/slurm/e3.sbatch and the reference qwen3omni_av_greedy_full_lp, and
 writes next to this folder:
   assets/sufficiency.csv / .html   what is LEFT visible (keep-only runs, placebos, floor)
-  assets/necessity.csv / .html     what is REMOVED (GT masking runs and placebos)
+  (the necessity table, what is REMOVED, moved to 2026-12-14/scripts/necessity.py on 2026-12-09;
+   its runs still define the question set here, so the numbers do not change)
 Runs not finished yet appear as "pending" rows; rerun the script when they are.
 
 Questions: answered in the reference and in every finished run, with a feasible placebo in every
@@ -163,4 +164,3 @@ tr.pend td{color:var(--muted);font-style:italic}\n.d{font-size:12px;color:var(--
 
 ASSETS.mkdir(exist_ok=True)
 table(SUFF, "sufficiency")
-table(NEC, "necessity")

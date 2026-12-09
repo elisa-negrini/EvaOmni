@@ -94,3 +94,63 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Removed: 33 test runs (30 already committed, 3 not) and 5 slurm logs (pmask / E3 tests, the two failed E3 video-necessity jobs, the NVML test). RUNS.md rebuilt.
 - Kept: measurements cited in reports (sub200_mns1/4/8, full_mns8-audit, instr sub200-r2, instr sample-s4321_sub200, instr av-mute check10) and the check50 references used by `e4_gate.sbatch`, until E4 is done.
 - Still to redo: E3 `vmaskev-black` / `vmaskrand-black` full runs (failed 2026-12-04, NVML error).
+
+### 2026-12-07 · 🚀 Runs — E5: a deaf model, Qwen3-VL-8B-Instruct
+- Goal (idea from the meeting with the professors): run the benchmark with a model that has no audio input at all.
+- Model: `Qwen/Qwen3-VL-8B-Instruct`, revision `0c351dd0`.
+  - The weights are already on coruscant's local disk (`~/.cache/huggingface`, downloaded 2026-03-21, 4/4 shards).
+  - There is no copy on the shared disk.
+- New adapter `custom/run_qwen3vl.py`. It reuses the helpers of `run_qwen_omni.py` and leaves that file unchanged, because the queued E4 jobs read it when they start.
+  - Frames: the same frames as the Qwen3-Omni runs (same reader, 1 FPS, at most 768 frames).
+  - Visual tokens: the default pixel budget of Qwen3-VL's video processor would shrink long videos, so it is raised. A 10-question smoke test gave exactly the same number of video tokens as `qwen3omni_v_*` on every question.
+  - Time: Qwen3-VL's own text timestamps "<t seconds>", taken from the real frame times. They add about 2-3k prompt tokens.
+  - Deterministic, as in the Qwen3-Omni runs.
+- Three input modes:
+  - `v`: frames only, video_only prompt. Compare with `qwen3omni_v_*`.
+  - `v-avprompt`: frames only, but the video_audio prompt, which also asks for audio evidence. The audio evidence is scored normally, so this gives the audio grounding of a model that cannot hear.
+  - `t`: question and options only.
+- Jobs (GPUs 2 and 3; E4 is on GPUs 0 and 1):
+  - Gate 101075 (`custom/slurm/vl_gate.sbatch`), on check50:
+    - every mode, free and json, answers all 50 with readable output;
+    - v with max_num_seqs 1 gives the same output as with 8;
+    - the video tokens are the same as `qwen3omni_v_greedy_check50_lp`.
+  - Lane A, job 101076: `qwen3vl8b_v_greedy[-json]_full_lp`, `qwen3vl8b_t_greedy[-json]_full_lp`.
+  - Lane B, job 101077: `qwen3vl8b_v-avprompt_greedy[-json]_full_lp`.
+  - Both lanes start only if the gate passes (afterok).
+- Test runs to delete after the full runs (never committed): `qwen3vl8b_*_check50_lp*`.
+
+### 2026-12-07 · 📊 Result — E5 gate passed, full runs started
+- Gate 101075 PASS (15:59). On check50:
+  - all 6 runs (v / v-avprompt / t, free and json) answer 50/50 with readable output;
+  - v with max_num_seqs 1 gives the same output as with 8 (bit-identical);
+  - frames and video tokens are the same as `qwen3omni_v_greedy_check50_lp` on all 50 questions.
+- First look, check50 only (too small to conclude anything):
+  - Video only: Qwen3-VL is about as accurate as Qwen3-Omni.
+  - Text only: Qwen3-VL is a little lower than Qwen3-Omni.
+  - v-avprompt: the deaf model fills in `audio_evidence` anyway, almost always with a copy of its visual intervals (twins), and gets some audio grounding from that.
+- Full runs started 15:59:
+  - lane A, job 101076, GPU 2;
+  - lane B, job 101077, GPU 3.
+
+### 2026-12-09 · 💡 Decision — E4 and E5 test runs removed
+- E4 (22 runs) and E5 (6 runs) full runs all finished and scored (1027 questions each); queue empty.
+- Removed (never committed, except one): the E4 check50 runs (a / v / t, amaskall / vmaskall noise, `_mns1`), the two `_repro` gate reruns, `qwen3omni_av-maskall_greedy_check50_lp`, `qwen3omni_av_greedy_check50_mns4` (committed, E4 gate reference), the 7 `qwen3vl8b_*_check50_lp*` runs, and the logs of the test and gate jobs. RUNS.md rebuilt.
+- Kept: `qwen3omni_av_greedy_full_mns8-audit`, `qwen3omni-instr_av-mute_greedy_check10` (measurements).
+
+### 2026-12-09 · 📊 Result — E4 and E5 in the highlights
+- 2026-11-23 highlights: the modality-ablation table now uses the deterministic E4 runs (free and JSON); same picture as the old runs. `2026-11-23/scripts/replication.py` updated, its other tables unchanged.
+- Necessity table moved from 2026-12-04 to here (`scripts/necessity.py`), with four whole-modality rows (audio silence / noise, video black / noise). The 2026-12-04 sufficiency table is unchanged (its question set still includes the necessity runs). The two GT-video rows stay pending until those runs are redone.
+- New `scripts/e4_e5.py` (plot + table each, free / JSON toggle): modality ladder (omitted vs blank vs noise), complementarity (audio-only × video-only right), one list asked (8 prompts), Qwen3-VL vs Qwen3-Omni, the audio grounding of a model that cannot hear (with copy baselines), agreement Omni × VL on video only. Interval metrics with the tolerant parser.
+- `scripts/format_errors.py`: E4 groups (one input only, deterministic; whole modality masked; one list asked) and Qwen3-VL; requested lists read from `drop_evidence`. "Valid" still equals the strict parser in every run.
+- Main findings: an empty input works like a missing one; removing a whole modality costs far more than removing its GT evidence and also worsens the other modality's intervals; asking for one list changes neither accuracy nor localisation; Qwen3-VL (no audio) gets audio grounding by copying its video intervals, and B.G. barely separates hearing from copying, because GT audio and video evidence overlap a lot.
+
+### 2026-12-09 · 🛠️ Fix — Highlights: complementarity section rewritten
+- The plot confused more than it explained: removed. The section ("Does the model combine audio and video?") is now one table: per group (audio-alone × video-alone right/wrong) the share of questions, the accuracy with audio + video, what chance would give, and the points each group adds to the audio + video accuracy.
+- Message: on the questions wrong with either input alone (most of them) audio + video is at chance; the audio + video accuracy comes from questions one input already solves. A plot may come later.
+- Also: tables in the viewer are now as wide as their content (`::: html` and `::: table`; `wide=true` to stretch).
+- Same day: next to the table, a three-set diagram (right with audio alone / video alone / audio + video, percentages per region); clicking a row colours its group (dark = also right with audio + video, light = wrong). Last column renamed "right also with audio + video (% of all questions)": it was read as a gain.
+- Same day: one unit in table and diagram (% of all questions; each group = right + wrong with audio + video); the within-group share only next to chance, and in brackets in the diagram for the selected row.
+
+### 2026-12-09 · 🚀 Runs — E3 video necessity relaunched
+- Relaunched the two E3 runs that failed on 2026-12-04 (NVML error; their run folders were empty and are removed): `qwen3omni_av-vmaskev-black_greedy_full_lp` (slurm 101130) and `qwen3omni_av-vmaskrand-black_greedy_full_lp` (slurm 101131), with `custom/slurm/e3.sbatch` unchanged.
+- When scored: rerun `scripts/necessity.py` to fill the two GT-video rows of the necessity table.

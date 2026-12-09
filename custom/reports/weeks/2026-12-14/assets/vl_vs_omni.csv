@@ -1,0 +1,7 @@
+format,input,Acc. Omni (%),Acc. VL (%),C.G. Omni (%),C.G. VL (%),p(answer) Omni,p(answer) VL
+Free output,Text only,8.3,8.1,0.0,0.0,0.799,0.892
+Free output,Video only (video prompt),16.8,18.4,0.6,4.2,0.700,0.762
+Free output,Video + audio prompt (Omni also hears),29.6,17.9,5.4,6.2,0.753,0.771
+Constrained JSON,Text only,8.3,8.1,0.0,0.0,0.799,0.892
+Constrained JSON,Video only (video prompt),16.8,18.4,2.0,4.6,0.698,0.762
+Constrained JSON,Video + audio prompt (Omni also hears),29.2,17.9,8.3,7.0,0.751,0.771

@@ -1,0 +1,17 @@
+format,prompt asks for,Acc. (%),IoU v,Hit v (%),IoU a,Hit a (%)
+Free output,"Both lists · ans, v, a (paper)",29.7,6.1,8.0,8.3,12.7
+Free output,"Both lists · ans, a, v",28.9,8.8,12.5,9.8,14.6
+Free output,"Both lists · v, a, ans",28.6,6.5,8.2,9.0,12.8
+Free output,"Both lists · a, v, ans",28.6,9.4,13.4,10.2,15.0
+Free output,"Video list only · ans, v",30.0,6.2,8.0,–,–
+Free output,"Video list only · v, ans",29.4,7.2,9.7,–,–
+Free output,"Audio list only · ans, a",29.6,–,–,7.9,11.4
+Free output,"Audio list only · a, ans",30.4,–,–,9.7,13.7
+Constrained JSON,"Both lists · ans, v, a (paper)",29.3,6.8,7.9,9.3,12.7
+Constrained JSON,"Both lists · ans, a, v",29.3,9.5,12.4,10.4,14.4
+Constrained JSON,"Both lists · v, a, ans",31.1,7.3,8.9,9.3,12.6
+Constrained JSON,"Both lists · a, v, ans",31.5,10.4,14.4,11.3,15.3
+Constrained JSON,"Video list only · ans, v",30.1,7.1,9.4,–,–
+Constrained JSON,"Video list only · v, ans",31.3,7.4,9.8,–,–
+Constrained JSON,"Audio list only · ans, a",29.7,–,–,9.0,13.2
+Constrained JSON,"Audio list only · a, ans",31.6,–,–,10.3,14.1

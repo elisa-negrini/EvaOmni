@@ -1,0 +1,9 @@
+format,audio intervals from,Acc. (%),IoU a,Hit a (%),IoU v,B.G. (%),twins (%)
+Free output,"Qwen3-Omni, hears the audio",29.7,8.3,12.7,6.1,1.55,68.6
+Free output,"Qwen3-Omni, its video intervals copied as audio",29.7,5.3,7.4,6.1,1.52,100.0
+Free output,"Qwen3-VL-8B, cannot hear",18.0,5.7,7.9,11.2,1.44,92.9
+Free output,GT video intervals copied as audio,–,55.4,65.1,–,–,–
+Constrained JSON,"Qwen3-Omni, hears the audio",29.3,9.3,12.7,6.8,1.84,68.3
+Constrained JSON,"Qwen3-Omni, its video intervals copied as audio",29.3,6.4,8.1,6.8,1.91,100.0
+Constrained JSON,"Qwen3-VL-8B, cannot hear",18.0,6.2,8.3,11.6,1.45,92.8
+Constrained JSON,GT video intervals copied as audio,–,55.4,65.1,–,–,–

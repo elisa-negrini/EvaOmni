@@ -3,6 +3,7 @@
 Reads the scored runs (output/<run>/evaluation/results.json) and writes next to this folder:
   assets/replication.csv / .html   paper Table 2 vs our greedy and sampling runs (overall)
   assets/ablation.csv / .html      one input only (audio / video / text) vs video + audio
+                                   (since 2026-12-09: the deterministic E4 runs, free and JSON)
   assets/json_output.csv / .html   free output vs constrained JSON output (same prompt)
 and prints the checks that stay out of the page (by level).
 
@@ -85,19 +86,19 @@ for lv in ("Level 1", "Level 2", "Level 3"):
           + ", ".join(f"{overall(GREEDY, 'strict', lv)[k]:.1f}" for k in METRICS)
           + "  permissive " + ", ".join(f"{overall(GREEDY, 'permissive', lv)[k]:.1f}" for k in METRICS))
 
-# 2. modality ablation: Acc. of each run and "correct in both runs" (the paper's Table 6(d) rule)
+# 2. modality ablation (updated 2026-12-09): the deterministic E4 runs, free output and constrained JSON.
+# Deterministic runs give the same answers every time, so the paper's "correct in both runs" rule
+# (Table 6(d)) equals the accuracy of one run.
+ABL = (("Video + audio", "qwen3omni_av_greedy_full_lp", "qwen3omni_av_greedy-json_full_lp", None),
+       ("Audio only", "qwen3omni_a_greedy_full_lp", "qwen3omni_a_greedy-json_full_lp", PAPER_TABLE6D["a"]),
+       ("Video only", "qwen3omni_v_greedy_full_lp", "qwen3omni_v_greedy-json_full_lp", PAPER_TABLE6D["v"]),
+       ("Text only", "qwen3omni_t_greedy_full_lp", "qwen3omni_t_greedy-json_full_lp", None))
 rows, cls = [], []
-for label, (r1, r2), paper in (("Video + audio", (GREEDY, GREEDY_2048), None),
-                               ("Audio only", ("qwen3omni_a_greedy_r1", "qwen3omni_a_greedy_r2"), PAPER_TABLE6D["a"]),
-                               ("Video only", ("qwen3omni_v_greedy_r1", "qwen3omni_v_greedy_r2"), PAPER_TABLE6D["v"]),
-                               ("Text only", ("qwen3omni_t_greedy_r1", "qwen3omni_t_greedy_r2"), None)):
-    c1, c2 = correct(r1), correct(r2)
-    both = 100 * sum(c1[q] and c2.get(q, False) for q in c1) / len(c1)
-    rows.append([label, f"{overall(r1, 'permissive')['Acc.']:.1f}", f"{overall(r2, 'permissive')['Acc.']:.1f}",
-                 f"{both:.1f}", "–" if paper is None else f"{paper:.1f}"])
+for label, free, js, paper in ABL:
+    rows.append([label, f"{overall(free, 'permissive')['Acc.']:.1f}", f"{overall(js, 'permissive')['Acc.']:.1f}",
+                 "–" if paper is None else f"{paper:.1f}"])
     cls.append("base" if label.startswith("Video +") else "")
-write("ablation", ["input", "Acc. run 1 (%)", "Acc. run 2 (%)", "correct in both runs (%)", "paper, both runs (%)"],
-      rows, cls)
+write("ablation", ["input", "Acc. free output (%)", "Acc. constrained JSON (%)", "paper, both runs (%)"], rows, cls)
 
 # 3. free output vs constrained JSON
 rows, cls = [], []

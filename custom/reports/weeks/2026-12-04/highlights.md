@@ -85,26 +85,18 @@ Only the 918 questions with at least one predicted interval. Parser permissive.
 - **Silence + black and noise give the same picture.**
 - **B.G. is close to zero in every condition;** it drops a little with the mask.
 
-## Sufficiency and necessity of the GT evidence ⚠️ provisional
+## Sufficiency of the GT evidence
 
-**9 of 11 runs done: the two video-necessity rows are still running.**  
+*The necessity table (what is removed) moved to the 2026-12-14 week on 2026-12-09, completed with the whole-modality runs.*  
 **Sufficiency** = we keep **only** the annotated evidence and replace the rest.  
-**Necessity** = we replace **only** the evidence.  
 Replacement: silence for audio, black frames for video, ± 1 s.  
 **Placebo** (green) = the same lengths at random positions outside the GT.  
 **p(GT)** = probability of the correct letter.  
 **In brackets** = difference from the whole video; **\*** = its 95% CI (bootstrap over videos) excludes 0.  
 1014 of 1027 questions (answered everywhere, placebo feasible), parser permissive.
 
-**What is left visible**
-
 ::: html assets/sufficiency.html height=auto
-
-**What is removed**
-
-::: html assets/necessity.html height=auto
 
 - **The evidence alone is enough, and better than the whole video:** the rest of the video seems to distract the model.
 - **The two modalities complement each other, as EvaOmni intends:** the video evidence alone is as good as the whole video, the audio evidence alone is barely above the floor, together they are clearly better.
 - **Even when the evidence is all that is left, the model barely points at it:** its video intervals move a little towards the evidence, its audio intervals do not, and both stay far from the GT.
-- **Removing the GT audio costs a little, the placebo nothing;** video necessity pending.

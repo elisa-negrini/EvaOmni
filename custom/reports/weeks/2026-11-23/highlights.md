@@ -43,10 +43,11 @@ for; the prompt is unchanged. Greedy, all 1027 questions. Not part of the replic
 
 ## Modality ablation: one input only
 
+*Updated 2026-12-09 with the deterministic runs (E4); the first, non-deterministic runs gave the same picture.*  
 The missing input is omitted (no black frames, no silent track) and the repository's prompt for
-that input is used. Greedy, all 1027 questions, two runs per input, parser permissive.  
-**correct in both runs** = the paper's rule for Table 6(d): a question counts only if it is right in both runs.
-The video + audio row uses our two greedy runs (max_tokens 16384 and 2048); the paper has no such number for it.
+that input is used. Greedy, all 1027 questions, parser permissive, free output and constrained JSON.  
+**paper, both runs** = the paper's rule for Table 6(d): a question counts only if it is right in two runs. Our runs are deterministic, so for us it equals the accuracy.  
+The paper has no such number for video + audio and text only.
 
 ::: html assets/ablation.html height=auto
 

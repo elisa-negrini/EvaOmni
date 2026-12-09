@@ -48,7 +48,7 @@ Every output is checked top-down on three levels: the output as a whole, the JSO
 **First error** = the first level-by-level error that makes the strict parser reject the output: one per question, so each bar sums to 100 %.  
 **Every error** = all errors present in the output (a question can have several).  
 **Not errors for the strict parser** = things the strict parser accepts but the prompt does not ask for.  
-Subgroup: all 1027 questions of each run. The toggle switches between groups of runs. Hover a segment or a cell for the counts.
+Subgroup: all 1027 questions of each run. The toggle switches between groups of runs (including the E4 runs and Qwen3-VL-8B, sections 4 and 5). Hover a segment or a cell for the counts.
 
 ::: html assets/format_errors.html height=auto
 
@@ -56,7 +56,10 @@ Subgroup: all 1027 questions of each run. The toggle switches between groups of 
 - **Constrained JSON removes the format problem:** apart from the inputs that are too long, practically every output is valid.
 - **The field order decides how often the brackets are missing (free output):** with the video list first and the answer last the brackets are almost never missing; with the answer first followed by the audio list they are missing most often.
 - **Less input, fewer format errors:** with everything masked the model rarely loops or drops brackets; when only the video evidence is kept (audio silent) it more often leaves the audio list empty.
-- **One input only:** with audio only almost no output is valid, because the brackets are missing; with video only some intervals are a single time. These two runs are older and not deterministic.
+- **One input only (free output):** with audio only or video only most outputs are invalid, almost always because of the brackets; with video only some intervals are also a single time. Constrained JSON fixes it.
+- **Whole modality masked (free output):** with the frames black the model drops the brackets almost every time, as with audio only.
+- **One list asked:** with the answer last the brackets are missing far less often than with the answer first, for both the video and the audio list.
+- **Qwen3-VL-8B practically never drops the brackets:** its only frequent error is the loop. With the video + audio prompt it sometimes leaves the audio list empty, as if admitting that it cannot hear.
 
 # 3. Does the model avoid the masked part when it predicts the intervals?
 
@@ -76,3 +79,114 @@ In "Own predicted intervals masked" the mask is built on the reference's own int
 - **Masking the evidence of one modality only changes little** compared with the intact input. The other modality is still intact there, so part of this can be justified.
 - **When only a small part is kept, the predictions do not move towards it:** with only the GT kept, the share in the masked part is about the same as without masking. With random segments kept, only the visual list moves somewhat towards the frames that are left.
 - **The placebo is almost never hit**, so the effect does not come from the measure itself.
+
+
+# 4. Modalities (E4)
+
+Deterministic Qwen3-Omni runs, greedy, each with free output and with constrained JSON (toggle in every widget). Every widget has the plot and the table.
+
+## One input available: omitted or blanked?
+
+**Omitted** = the other input is not given at all, and the prompt for the remaining input is used (as in the ablation of 2026-11-23).  
+**Blank** = the other input is given, but replaced whole by silence or black frames; the video + audio prompt without the list of that input.  
+**Noise** = the same, with noise instead of silence or black frames.  
+Text only, blank = audio silent and frames black, with the full video + audio prompt (E3 run, free output only).  
+Subgroup: all 1027 questions, parser permissive.
+
+::: html assets/modality_ladder.html height=auto
+
+- **Blank or noise is almost the same as omitted:** the model treats an empty input much like a missing one, with a small extra cost.
+- **Audio alone stays above video alone** however the other input is removed.
+- **Each input alone is far below the two together;** text alone is below chance.
+
+## Does the model combine audio and video?
+
+Each question was run three times: with the audio alone, with the video alone, and with both.  
+We group the questions by the first two runs and look at the third.  
+**Right with audio alone** = right in the run that gets only the audio; the same for video.  
+**% of all** = share of all questions. The table and the diagram use these same numbers: each group = right with audio + video + wrong with audio + video.  
+**Within the group** = of the group's questions, the share right with audio + video; compare it with **right by chance** (one over the number of options).  
+**Diagram** = three sets: right with audio alone (blue), with video alone (orange), with audio + video (green). Click a row: its group is coloured, dark where audio + video is right too, light where it is wrong; in brackets the shares within the group.  
+Subgroup: the questions answered in the three runs, parser permissive.
+
+::: html assets/complementarity.html height=auto
+
+- **Most questions are wrong with either input alone, and with both inputs the model gets them right only as often as by chance.** These are the questions that need both inputs together: the model does not combine them.
+- **So the accuracy with both inputs comes from questions that one input already solves**, plus chance on the rest.
+- **When one input alone is enough, adding the other loses that answer quite often.** Some of those single-input answers were lucky guesses, so not every loss is a real mistake.
+
+## Necessity: removing the GT evidence or a whole modality
+
+*Moved here from the 2026-12-04 week and completed with the whole-modality runs (E4).*  
+**GT** rows = only the annotated evidence replaced (silence for audio, black frames for video, ± 1 s).  
+**Placebo** (green) = the same lengths at random positions outside the GT.  
+**Whole** rows (dark pink) = the whole modality replaced; the prompt does not ask for its list, so its IoU, Hit and B.G. are "–".  
+**p(GT)** = probability of the correct letter, read after the reference's own text before its answer.  
+**In brackets** = difference from the whole video; **\*** = its 95% CI (bootstrap over videos) excludes 0.  
+Subgroup: the questions answered everywhere with a feasible placebo; parser permissive; free output.  
+The two GT-video rows are still pending: those runs failed (driver error on 2026-12-04) and have to be redone.
+
+::: html assets/necessity.html height=auto
+
+- **Removing the GT audio costs a little, the placebo nothing.**
+- **Removing a whole modality costs far more than removing its GT evidence:** the model uses audio and video well beyond the annotated moments.
+- **Losing the audio costs more than losing the video.** Silence or noise, black or noise: practically the same.
+- **Without the audio, the video intervals get worse too, and without the frames the audio intervals:** the model places each list with the help of the other modality.
+
+## Asking for one evidence list only
+
+**Both lists** = the video + audio prompt, in the four field orders of 2026-12-04 (ans = answer, v = video list, a = audio list).  
+**Video list only / Audio list only** = the prompt asks for the answer and one list, answer first or last.  
+Audio and video are always both given.  
+Subgroup: the questions answered in all eight runs. Intervals read with the tolerant parser (timestamps without [ ] accepted), so format errors do not count as wrong localisation.
+
+::: html assets/one_list.html height=auto
+
+- **Asking for one list does not change the accuracy.**
+- **Nor does it localise that modality better:** a list asked alone is placed no better than the same list asked together with the other.
+- **The order matters a little more:** with the audio list written before the video list both lists come out slightly better. The differences are small.
+
+
+# 5. A model that cannot hear: Qwen3-VL-8B (E5)
+
+`Qwen/Qwen3-VL-8B-Instruct`: no audio input at all. Same frames and the same number of video tokens as Qwen3-Omni, deterministic, free output and constrained JSON (toggle).
+
+## Same input, two models
+
+**Video + audio prompt** = the prompt asks for both lists. Qwen3-VL gets only the frames; Qwen3-Omni gets the frames and the audio.  
+**p(answer)** = mean probability of the chosen letter.  
+Subgroup: all 1027 questions, parser permissive.
+
+::: html assets/vl_vs_omni.html height=auto
+
+- **Video only: the smaller Qwen3-VL is a little more accurate than Qwen3-Omni and localises much better.**
+- **Text only: the two are at the same level,** below chance.
+- **With the audio, Qwen3-Omni pulls far ahead:** on this benchmark the audio is what makes the difference.
+- **Qwen3-VL is more confident than Qwen3-Omni,** even where it is not more accurate.
+
+## The audio grounding of a model that cannot hear
+
+**Hears the audio** = Qwen3-Omni's audio list, with video + audio input.  
+**Video intervals copied as audio** = Qwen3-Omni's video list used as its audio list.  
+**Cannot hear** = Qwen3-VL's audio list, written from the frames only.  
+**GT video copied as audio** = the GT video evidence used as the audio prediction (no model): how much of the GT audio evidence it already covers.  
+**Twins** = audio and video lists almost the same (IoU ≥ 0.8).  
+Subgroup: the questions answered by both models. Intervals read with the tolerant parser.
+
+::: html assets/deaf_audio.html height=auto
+
+- **A model that cannot hear still gets audio grounding,** about as much as Qwen3-Omni copying its own video intervals.
+- **Hearing does help the audio list:** Qwen3-Omni's own audio intervals are clearly better than its copy, though still far from the GT.
+- **B.G. barely tells hearing from copying:** Qwen3-Omni has the same B.G. with its own audio list or with the copy, and the deaf model is not far below. B.G. takes the worse of the two lists, and Qwen3-VL's better video list makes up for much of its audio.
+- **The GT audio and video evidence overlap a lot:** the GT video evidence alone would already hit the GT audio evidence in most questions. On this benchmark a good part of the audio grounding can be earned without listening.
+- **Qwen3-VL writes twins almost always.**
+
+## Do the two models get the same questions right? (video only)
+
+Subgroup: the questions answered by both models, video-only prompt, parser permissive.
+
+::: html assets/vl_agreement.html height=auto
+
+- **They get different questions right:** few questions are right for both, and each model has about as many of its own.
+- **When both are wrong they often pick the same wrong letter,** far more often than chance: a shared pull of some options or of the frames.
+

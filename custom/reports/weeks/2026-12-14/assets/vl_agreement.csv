@@ -1,0 +1,11 @@
+format,group,share of questions (%)
+Free output,both right,9.2
+Free output,only Omni right,7.7
+Free output,only VL right,9.3
+Free output,both wrong,73.9
+Free output,"both wrong, same letter (% of both wrong)",55.9
+Constrained JSON,both right,9.2
+Constrained JSON,only Omni right,7.7
+Constrained JSON,only VL right,9.3
+Constrained JSON,both wrong,73.9
+Constrained JSON,"both wrong, same letter (% of both wrong)",55.9
