@@ -148,6 +148,24 @@ def option_lines(options: str, gt: str, pred: str | None) -> str:
 
 # ------------------------------------------------------------------ page
 st.set_page_config(page_title="EvaOmni viewer", layout="wide")
+
+# Browser reload keeps the scroll position: saved per URL (page + week) in sessionStorage while
+# scrolling, put back after a reload. The page grows as tables and widgets load, so it retries for
+# up to 10 s and gives up as soon as you scroll, click or press a key yourself. Runs once per load.
+_KEEP_SCROLL = """<script>(function(){if(window.__evaScroll)return;window.__evaScroll=1;
+var K=function(){return 'evaScroll:'+location.pathname+location.search;};
+var scroller=function(id){return (id&&document.querySelector('[data-testid="'+id+'"]'))||document.scrollingElement;};
+var restoring=false,t;
+document.addEventListener('scroll',function(e){if(restoring)return;var el=e.target===document?document.scrollingElement:e.target;
+if(!el||!el.getAttribute)return;var id=el===document.scrollingElement?'':(el.getAttribute('data-testid')||'');
+clearTimeout(t);t=setTimeout(function(){sessionStorage.setItem(K(),JSON.stringify({id:id,y:el.scrollTop}));},150);},true);
+var s;try{s=JSON.parse(sessionStorage.getItem(K())||'null');}catch(e){}
+if(!s||!(s.y>0))return;restoring=true;var t0=Date.now(),ok=0;
+var stop=function(){restoring=false;clearInterval(iv);['wheel','touchstart','keydown','mousedown'].forEach(function(n){removeEventListener(n,stop,true);});};
+['wheel','touchstart','keydown','mousedown'].forEach(function(n){addEventListener(n,stop,true);});
+var iv=setInterval(function(){var el=scroller(s.id);if(el){if(Math.abs(el.scrollTop-s.y)>2)el.scrollTop=s.y;
+ok=Math.abs(el.scrollTop-s.y)<=2?ok+1:0;}if(ok>=15||Date.now()-t0>10000)stop();},100);})();</script>"""
+st.html(_KEEP_SCROLL, unsafe_allow_javascript=True)
 ann = annotations()
 
 PARSERS = ("strict", "permissive", "diag_no_brackets")
