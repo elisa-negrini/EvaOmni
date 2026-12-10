@@ -179,3 +179,12 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Result: GT video frames black → Acc. 23.1 (−6.6*), IoU v 1.9 (−3.0*), B.G. 0.49 (−0.71*); placebo random frames → 29.5 (−0.2), nothing significant. Removing the GT video costs more than removing the GT audio (−4.3*), and mostly hits the video intervals.
 - Highlights: "pending" line removed; first bullet now covers audio and video; new bullet on the GT video weighing more than the GT audio.
 - 2026-12-04 `scripts/sufficiency.py` rerun with the two runs in: output unchanged (same 1014 questions).
+
+### 2026-12-10 · 🖼️ Slides — Necessity and "one evidence list" added at the end of the 14.12 weekly
+- Necessity: one slide with a native table (Acc., IoU a, IoU v, B.G., difference from the whole input in brackets); the two "replaced by noise" rows and p(GT), Hit a, Hit v left out for space (the note says noise gives practically the same values). Placebo rows green, whole-modality rows pink, "only" rows purple, as in the viewer. Definitions and the five highlight bullets on the right.
+- One evidence list: one slide with the plot only (free output), not the table. `scripts/slides_figures.py` also renders `assets/slides_one_list.png`: IoU video / IoU audio bars per prompt, plus each run's accuracy written as a number in a column on the right. Placeholder on the slide, to drag the PNG in.
+- Same day: after the definitions and the note were removed by hand from the slide, the two "whole modality replaced by noise" rows were added back (pink, each under its silence / black twin); table moved up to 1.0 in to fit.
+
+### 2026-12-10 · 📊 Highlights — Related work: TGR models that also use audio
+- New section 6 in the highlights, from the user's notes: table of five audio-video TGRs (PunctumOmni, OmniVideo-R1, OmniReasoning, OmniReasoner, OmniSeek) with type, base model, separate audio / video intervals, training, RL reward, reliance measured, public weights, paper.
+- Takeaways: few and all from 2026; three start from Qwen3-Omni; none outputs separate audio and video intervals; none measures reliance as Yan et al., so whether they use the interval they point to is open.

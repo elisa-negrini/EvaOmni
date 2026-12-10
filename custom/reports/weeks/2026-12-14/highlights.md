@@ -202,3 +202,27 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 - **They get different questions right:** few questions are right for both, and each model has about as many of its own.
 - **When both are wrong they often pick the same wrong letter,** far more often than chance: a shared pull of some options or of the frames.
 
+
+# 6. Related work: TGR models that also use audio
+
+**TGR** = a model that points to the evidence in time and then answers, as in Yan et al.  
+**Single-turn** = it writes the interval(s) in its output, then the answer.  
+**Multi-turn** = it cuts a segment, watches and listens to it again, then answers.  
+**Reliance** = whether the answer really depends on the interval the model points to (Yan et al. measure it; none of the works below does).
+
+| | PunctumOmni | OmniVideo-R1 | OmniReasoning | OmniReasoner | OmniSeek (abstract only) |
+|---|---|---|---|---|---|
+| Type | single-turn: one interval, then the answer | single-turn: interval + description pairs, then the answer | single-turn: time-stamped clues in the reasoning, then the answer | multi-turn: zoom on one interval, then the answer | multi-turn: an agent picks whether to look or listen, and where |
+| Base model | Qwen2.5-Omni-7B, **Qwen3-Omni-30B-A3B-Instruct**, MiniCPM-o-4.5 | **Qwen3-Omni-30B-A3B** | **Qwen3-Omni-30B-A3B-Thinking** | Qwen2.5-Omni-7B | not stated |
+| Separate audio and video intervals | no, one interval | no, joint intervals | only in the training data and benchmark; the model's output cites moments in the text, without separate intervals | no, the segment holds audio and video together | unclear |
+| Training | SFT; RL (GRPO) only on Qwen2.5-Omni | RL (GSPO), two stages | SFT + RL + per-modality self-distillation | SFT + GRPO | SFT + RL, two stages |
+| RL reward | answer + tIoU + answer × tIoU + format | answer + format + a judge model on the segments + bonus when audio + video beats one modality; no IoU | answer only; the audio and visual clues only spread the advantage over the answer tokens | answer + format, no IoU | not detailed |
+| Reliance measured | no | no, only indirect ablations | not in the abstract | only one deletion, without a random control | no |
+| Public weights | yes for Qwen2.5-Omni (SFT, Direct RL, SFT + RL); Qwen3-Omni "coming soon" | not found | unclear | yes (Rocky131/OmniReasoner-7B) | not checked |
+| Paper | [Radman 2026](https://doi.org/10.48550/arXiv.2612.05855) | [Chen 2026](https://doi.org/10.48550/arXiv.2602.05847) | [Lin 2026](https://doi.org/10.48550/arXiv.2609.39490) | [Chen 2026](https://doi.org/10.48550/arXiv.2607.19339) | [Wang 2026](https://doi.org/10.48550/arXiv.2610.02181) (not read in full) |
+
+- **Audio-video TGRs exist, but they are few and all from 2026.** None of the TGRs analysed by Yan et al. takes the audio: they all work on video only.
+- **They fall into Yan's same two families:** single-turn and multi-turn.
+- **Three of them start from Qwen3-Omni,** the model we test.
+- **None gives separate audio and video intervals in its output,** which is what our benchmark asks.
+- **None measures reliance as Yan et al. do:** whether audio-video models really use the interval they point to is still an open question.

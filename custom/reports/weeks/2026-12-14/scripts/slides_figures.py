@@ -3,7 +3,8 @@
 Usage: python slides_figures.py   (reads ../assets/interval_{video,audio}_{length,count}.csv and
                                    ../assets/complementarity.csv, writes
                                    ../assets/slides_interval_{length,count}.png and
-                                   ../assets/slides_venn_{a1,a2,b}.png)
+                                   ../assets/slides_venn_{a1,a2,b}.png and, from one_list.csv,
+                                   ../assets/slides_one_list.png)
 
 Venn: the three-set diagram of assets/complementarity.html (free output) with fixed regions
 coloured instead of a clicked row: dark = right with audio + video, light = wrong; in brackets
@@ -145,9 +146,62 @@ def venn(name, dark=(), light=(), w=2.45, h=1.966):
     print("wrote", os.path.normpath(out))
 
 
+def one_list(w=5.9, h=2.95):
+    """The one_list widget (free output): IoU video / IoU audio bars per prompt, with each run's
+    accuracy written as a number in a column on the right."""
+    with open(os.path.join(ASSETS, "one_list.csv")) as f:
+        rows = [r for r in csv.DictReader(f) if r["format"] == "Free output"]
+    num = lambda x: None if x in ("–", "") else float(x)  # noqa: E731
+    labs = [r["prompt asks for"] for r in rows]
+    series = [("IoU video", S1, [num(r["IoU v"]) for r in rows]), ("IoU audio", S2, [num(r["IoU a"]) for r in rows])]
+    acc = [float(r["Acc. (%)"]) for r in rows]
+    fig = plt.figure(figsize=(w, h), dpi=300)
+    fig.patch.set_facecolor("white")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, w)
+    ax.set_ylim(h, 0)
+    ax.axis("off")
+    lw, accw, top = 1.95, 0.55, 0.36
+    x0, x1 = lw, w - accw - 0.3
+    vmax = max(10, max(v for _, _, vs in series for v in vs if v is not None) * 1.15)
+    X = lambda v: x0 + (x1 - x0) * v / vmax  # noqa: E731
+    gh = (h - top - 0.22) / len(labs)
+    bh = gh * 0.36
+    # legend + accuracy header
+    lx = x0
+    for name, c, _ in series:
+        ax.add_patch(Rectangle((lx, 0.07), 0.1, 0.1, color=c, lw=0))
+        ax.text(lx + 0.14, 0.12, name, fontsize=7, color=MUTED, va="center")
+        lx += 0.95
+    ax.text(w - 0.05, 0.12, "Acc. (%)", fontsize=7, color=MUTED, va="center", ha="right", fontweight="bold")
+    yb = top + gh * len(labs)
+    for t in range(0, int(vmax) + 1, 5 if vmax <= 30 else 10):
+        ax.plot([X(t), X(t)], [top - 0.04, yb], color=LINE, lw=0.6, zorder=0)
+        ax.text(X(t), yb + 0.12, f"{t:g}", fontsize=6.5, color=MUTED, ha="center", va="center")
+    for i, lab in enumerate(labs):
+        y0 = top + i * gh
+        if i and lab.split(" · ")[0] != labs[i - 1].split(" · ")[0]:
+            ax.plot([0.05, w - 0.05], [y0, y0], color="#c9ced6", lw=0.8)
+        ax.text(lw - 0.1, y0 + gh / 2, lab, fontsize=7, color=FG, va="center", ha="right")
+        for j, (_, c, vals) in enumerate(series):
+            v = vals[i]
+            y = y0 + (gh - 2 * bh) / 2 + j * bh
+            if v is None:
+                ax.text(x0 + 0.04, y + bh / 2, "–", fontsize=6.5, color=MUTED, va="center")
+                continue
+            ax.add_patch(FancyBboxPatch((x0, y + 0.01), X(v) - x0, bh - 0.02, boxstyle="round,pad=0,rounding_size=0.015", color=c, lw=0))
+            ax.text(X(v) + 0.04, y + bh / 2, f"{v:.1f}", fontsize=6.5, color=MUTED, va="center")
+        ax.text(w - 0.05, y0 + gh / 2, f"{acc[i]:.1f}", fontsize=7.5, color=FG, va="center", ha="right", fontweight="bold")
+    out = os.path.join(ASSETS, "slides_one_list.png")
+    fig.savefig(out, facecolor="white")
+    plt.close(fig)
+    print("wrote", os.path.normpath(out))
+
+
 if __name__ == "__main__":
     figure("length", 2.35, 0.175)
     figure("count", 2.05, 0.19)
     venn("a1", dark=[(1, 1, 1), (1, 0, 1), (0, 1, 1)])   # right with a+v where one input already solves it
     venn("a2", light=[(1, 0, 0), (0, 1, 0)])            # one input alone right, lost with a+v
     venn("b", dark=[(0, 0, 1)], light=[(0, 0, 0)])      # the group wrong with either input alone
+    one_list()
