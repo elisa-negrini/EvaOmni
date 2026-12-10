@@ -1,0 +1,63 @@
+EvaOmni run: qwen3omni_av-vmaskev-black_greedy_full_lp
+E3 Necessity: GT visual evidence frames black (pad 1 s, silence / black), full; forced readout of qwen3omni_av_greedy_full_lp's answer
+
+[run]
+run_name                  : "qwen3omni_av-vmaskev-black_greedy_full_lp"
+description               : "E3 Necessity: GT visual evidence frames black (pad 1 s, silence / black), full; forced readout of qwen3omni_av_greedy_full_lp's answer"
+started                   : "2026-12-09T11:02:43+01:00"
+command                   : "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/run_qwen_omni.py --run-name qwen3omni_av-vmaskev-black_greedy_full_lp --input-mode av --decoding greedy --max-tokens 2048 --max-num-seqs 8 --batch-size 8 --forced-answer-from qwen3omni_av_greedy_full_lp --mask-fill silence --video-fill black --mask-pad 1.0 --video-mask-pad 1.0 --subset full --audio-mask none --video-mask evidence --description 'E3 Necessity: GT visual evidence frames black (pad 1 s, silence / black), full; forced readout of qwen3omni_av_greedy_full_lp'\"'\"'s answer'"
+host                      : "coruscant"
+python                    : "3.12.13"
+gpus                      : ["0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB"]
+num_workers               : 1
+gpu_memory_utilization    : 0.8
+batch_size                : 8
+git_commit                : "99a61f3518bd8ee8211bd067a17af3293520095c"
+originals_unmodified      : true
+git_status_outside_custom : ""
+
+[settings]
+model                     : "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+model_revision            : "26291f793822fb6be9555850f06dfe95f2d7e695"
+engine                    : "vllm.LLM (offline, V1 engine, thinker only)"
+dtype                     : "bfloat16"
+library_versions          : {"vllm": "0.17.1", "torch": "2.10.0", "transformers": "4.57.6", "numpy": "2.2.6", "qwen-omni-utils": "0.0.9", "librosa": "0.11.0", "av": "17.0.0", "decord": "0.6.0"}
+annotation                : "data/test_file.json"
+annotation_sha256         : "b35ab6e7b34b59ea522278d16143ffc27674f1e8246f24673fa02a21df80144b"
+subset                    : "full"
+subset_n                  : 1027
+subset_qa_ids_sha256      : "c7027daa9dd1b806770f733c718a362ca52b5e588c98f1d939a9308bea8d4867"
+video_dir                 : "/nfs/data_lambda/enegrini/EvaOmni/data/resized_video"
+input_mode                : "av"
+use_audio_in_video        : true
+fps                       : 1.0
+video_frame_processing    : "qwen_omni_utils.process_mm_info defaults (image_patch_size=14, FPS clamp to all frames, bicubic resize to multiples of 28), then the HF Qwen3-Omni video processor inside vLLM (patch 16, merge 2)"
+time_encoding             : "vLLM 0.17.1 default second_per_grid_ts=2.0 s per temporal grid (temporal_patch_size=2 at 1 FPS) x position_id_per_seconds=13"
+system_prompt             : null
+message_order             : "video first, then question text"
+prompt_key                : "video_audio"
+prompt_sha256             : "eb7a65b9e0b541b77d935d3631f12fde2f5d16c76f50b3e503abacbcf5e69149"
+prompt_fill               : "PROMPTS['video_audio'].format(question=rec['question'], options=rec['options'])"
+decoding                  : "greedy"
+sampling_params           : {"temperature": 0.0, "max_tokens": 2048}
+seed                      : 1234
+seed_scheme               : "LLM(seed=seed) as in the model card, plus per-request SamplingParams(seed=sha256(f'{seed}-{qa_id}')) when sampling"
+max_model_len             : 65536
+limit_mm_per_prompt       : {"image": 0, "video": 1, "audio": 1}
+mm_processor_cache_gb     : 0
+mm_processor_cache_reason : "vLLM 0.17.1 bug: on a processor-cache hit the video item is None and Qwen3-Omni's _maybe_apply_prompt_updates then treats use_audio_in_video as False (assertion on the audio placeholder). Cache disabled; KV prefix caching stays on."
+enable_prefix_caching     : true
+max_num_seqs              : 8
+max_num_seqs_reason       : "vLLM 0.17.1 bug: merge_interleaved_embeddings (use_audio_in_video) separates video/audio embeddings by token counts only, which breaks when one engine step holds multimodal embeddings of >1 request. max_num_seqs=1 = one request per step (also makes greedy independent of batch composition)."
+long_video_policy         : "no truncation, no frame dropping: prompts longer than max_model_len are recorded as status=error (error_type=prompt_too_long) and score zero"
+stats_only                : false
+video_mask                : {"target": "evidence", "fill": "black", "pad_s": 1.0, "seed": 20261123, "where": "custom/video_mask.py, on a per-question copy of the frame tensor from qwen_omni_utils (after its resize), just before the request; same number of frames, audio untouched", "frame_time": "real timestamp of each kept frame: indices from qwen_omni_utils' own calculate_video_frame_range/smart_nframes + linspace(...).round(), / source fps", "segments": "evidence: frames with start - pad <= t < end + pad for each visual interval", "pair_alignment": "segments widened outwards to whole frame pairs (temporal_patch_size 2)", "fill_how": "zeros"}
+determinism               : {"batch_invariant": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN", "enforce_eager": "LLM(enforce_eager=True): no CUDA graphs, no torch.compile", "global_seeds": "in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, PYTHONHASHSEED=--seed (env vars inherited by vLLM's engine-core process)"}
+mm_merge_patch            : "custom/vllm_patch/evaomni_vllm_patch.py (vLLM general plugin, loaded via PYTHONPATH, EVAOMNI_MM_MERGE_PATCH=1): Qwen3-Omni embed_input_ids places vision embeddings at the non-audio multimodal positions and audio embeddings at the audio positions, each in list order, telling them apart by width (vision = hidden x (1 + deepstack)), instead of vLLM 0.17.1's global interleave check + count-based split, which mixes requests' video/audio when one step holds >1 request"
+answer_logprobs           : {"how": "SamplingParams(logprobs=20): top-20 log-probabilities of every generated token (does not change what is generated); vLLM logprobs_mode 'raw_logprobs' (before temperature and penalties; with --constrained json after the grammar mask, see custom/answer_probs.py)", "position": "first generated token whose preceding text ends with '\"answer\": \"' (the option letter: one token, 'A'..'I' = ids 32..40)", "stored": "output.answer_logprobs: log-probabilities of the question's option letters (null = not in the top 20), letter mass, top-5 tokens, the text and token ids before the letter", "renormalisation": "at scoring time (custom/score.py), over the question's letters"}
+forced_answer             : {"reference_run": "qwen3omni_av_greedy_full_lp", "reference_output_sha256": "a703923d7a0ca3361ecded2a86294e6d6163cc004f8fb1fb891a309b64309031", "reference_frozen_copy": "forced_reference_output.jsonl in this run folder (read by the workers and on --resume)", "reference_settings": {"input_mode": "av", "prompt_sha256": "eb7a65b9e0b541b77d935d3631f12fde2f5d16c76f50b3e503abacbcf5e69149", "structured_output_schema_sha256": null, "answer_logprobs": true}, "how": "a second llm.generate call after each batch's generations: this run's prompt and inputs + the reference run's own output up to and including '\"answer\": \"' (its answer_logprobs.answer_prefix, or the raw text up to that point for references made without --answer-logprobs); max_tokens=1, temperature 0, no structured output, logprobs=-1 (whole vocabulary; LLM(max_logprobs=-1), a validation cap only)", "stored": "output.forced_answer: log-probabilities of the option letters at that position, the reference answer and the reference's own letter log-probabilities, and whether the re-tokenised prompt ends with exactly the reference's generated tokens", "purpose": "p(reference answer | this run's input): ReGAP-style readout (Yan et al.)"}
+
+Finished     : 2026-12-09T15:16:32+01:00  (this session 253.8 min; since first start 253.8 min)
+Questions    : 1027  succeeded 1023  failed 4 {'prompt_too_long': 4}
+
+Scored       : 2026-12-09T15:16:32+01:00  -> evaluation/
