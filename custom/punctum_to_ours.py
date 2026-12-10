@@ -15,10 +15,14 @@ The raw response is kept in "raw_response_original".
 
 Usage (av_env), with a PunctumOmni results folder:
   python custom/punctum_to_ours.py /nfs/data_lambda/enegrini/PunctumOmni/results/evaomni/punctum3_sft
+The annotation file is the one the run used, found by its sha256 (settings.json: annotations_sha256)
+among data/test_file.json, the option variants custom/subsets/options_*.json (custom/option_variants.py)
+and the annotation files of the mask sets (custom/punctum_masks.py; video_id = qa_id, rest unchanged).
 writes <folder>/ours/output.jsonl and <folder>/ours/results.json (+ the evaluation text on stdout).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -45,6 +49,18 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     run = Path(sys.argv[1])
+    settings = json.loads((run / "settings.json").read_text(encoding="utf-8"))
+    candidates = [REPO / "data" / "test_file.json", *sorted((REPO / "custom" / "subsets").glob("options_*.json")),
+                  *sorted(Path("/nfs/data_lambda/enegrini/tmp/punctum_masked").glob("*/annotations.json"))]
+    match = [c for c in candidates if hashlib.sha256(c.read_bytes()).hexdigest() == settings["annotations_sha256"]]
+    if not match:
+        sys.exit(f"no annotation file with the run's sha256 among {[str(c) for c in candidates]}")
+    annotation = str(match[0])
+    if "punctum_masked" in annotation:
+        # mask sets: same questions, GT and options; only video_id (= qa_id, one file per question)
+        # differs, and our scorer reads video_id for the video lengths: score on the original file
+        annotation = str(REPO / "data" / "test_file.json")
+    print(f"annotations: {annotation}", flush=True)
     rows = []
     for f in sorted((run / "predictions").glob("*/predictions.jsonl")):
         for line in f.open(encoding="utf-8"):
@@ -61,7 +77,7 @@ def main():
             s.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{len(rows)} responses converted -> {dest}", flush=True)
     subprocess.run([sys.executable, str(REPO / "custom" / "score.py"), "--results", str(dest),
-                    "--out", str(out / "results.json")], check=True, cwd=REPO)
+                    "--out", str(out / "results.json"), "--annotation", annotation], check=True, cwd=REPO)
 
 
 if __name__ == "__main__":

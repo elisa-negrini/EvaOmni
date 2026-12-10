@@ -8,6 +8,11 @@
 # Their settings: their EVA-Omni prompt (one "Evidence: [MM:SS - MM:SS]" line + "Answer: X"),
 # <= 64 frames, transformers generate, greedy; the one interval is scored on both audio and video.
 # LIMIT=8 for a quick check (first 8 questions), no LIMIT = all 1027. RESUME=1 continues a run.
+# OPTIONS=four|reversed: the option variants of custom/option_variants.py (custom/subsets/options_<v>.json)
+# instead of the original options; the run name gets _<v>.
+# MASK=own|own-placebo|gt|gt-placebo: masked videos of custom/punctum_masks.py (generated beforehand in
+# /nfs/data_lambda/enegrini/tmp/punctum_masked/<set>/; own* use the set of this WHICH); the run name gets
+# _mask-<MASK>. The job stops if the set is not complete (masks.jsonl is written last).
 # Output (inside the PunctumOmni clone): results/evaomni/<punctum3_sft|qwen3omni_base>[_limit<N>]/ with metrics.json.
 # Launch from the login node, in the EvaOmni repo:
 #     sbatch --export=ALL,LIMIT=8 custom/slurm/punctum_eval.sbatch
@@ -35,13 +40,28 @@ case ${WHICH:-punctum3} in
               NAME=qwen3omni_base ;;
     *) echo "unknown WHICH=$WHICH"; exit 1 ;;
 esac
+ANN=()
+if [ -n "${OPTIONS:-}" ]; then
+    ANN=(--annotations /nfs/data_lambda/enegrini/EvaOmni/custom/subsets/options_$OPTIONS.json)
+    NAME=${NAME}_$OPTIONS
+fi
+VIDEO_DIR=data/evaomni/videos
+if [ -n "${MASK:-}" ]; then
+    case $MASK in own|own-placebo) SET=$MASK-${WHICH:-punctum3} ;; gt|gt-placebo) SET=$MASK ;;
+        *) echo "unknown MASK=$MASK"; exit 1 ;; esac
+    MDIR=$DATA/tmp/punctum_masked/$SET
+    [ -f $MDIR/masks.jsonl ] || { echo "mask set $SET not complete: no $MDIR/masks.jsonl"; exit 1; }
+    ANN=(--annotations $MDIR/annotations.json)
+    VIDEO_DIR=$MDIR/videos
+    NAME=${NAME}_mask-$MASK
+fi
 OUT=results/evaomni/$NAME${LIMIT:+_limit$LIMIT}
-echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-punctum3} LIMIT=${LIMIT:-all}, $(date)"
+echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-punctum3} OPTIONS=${OPTIONS:-original} MASK=${MASK:-none} LIMIT=${LIMIT:-all}, $(date)"
 echo "model $MODEL"
 cd $DATA/PunctumOmni
 echo "PunctumOmni commit $(git rev-parse HEAD)"
 python -m evaluation.run --benchmark evaomni --model "$MODEL" --family qwen3 \
-    --video-dir data/evaomni/videos --output-dir "$OUT" --gpus 1 \
+    --video-dir "$VIDEO_DIR" --output-dir "$OUT" --gpus 1 "${ANN[@]}" \
     ${LIMIT:+--limit $LIMIT} ${RESUME:+--resume}
 echo "== metrics ($OUT/metrics.json)"
 cat "$OUT/metrics.json"
