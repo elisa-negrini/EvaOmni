@@ -195,3 +195,21 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Plan: (1) download Punctum3-Omni-SFT; (2) reproduce with their code in a separate env (torch 2.7.1, transformers 5.8.0); (3) add `--model` to run_qwen_omni.py and run it in our pipeline with their prompt and with ours; (4) E3 masking runs on it, to measure reliance.
 - Download started: `custom/env/download_punctum.sh` (HF commit 3a6fb85), log in `/nfs/data_lambda/enegrini/tmp/punctum_download.log`.
 - Highlights section 6 updated: weights row (Punctum3 released, OmniSeek withdrawn), two new bullets (PunctumOmni evaluates on EVA-Omni; next step).
+
+### 2026-12-10 · 🚀 Runs — PunctumOmni with its own code: 8-question check
+- Setup, all under /nfs/data_lambda/enegrini: PunctumOmni repo cloned at `PunctumOmni/` (commit 8b74e28), its `data/evaomni/videos` a symlink to our `data/resized_video` (its `test_file.json` is byte-identical to ours); env `punctumomni` from `custom/env/create_punctum_env.sh` (conda-forge python 3.11 + ffmpeg/ffprobe, torch 2.7.1 cu128 for the Blackwell GPUs, then their requirements-qwen.txt: transformers 5.8.0, qwen-omni-utils 0.0.9).
+- Job `custom/slurm/punctum_eval.sbatch` (their `evaluation.run --benchmark evaomni --family qwen3`, Punctum3-Omni-SFT from our HF cache). Check: slurm 101185, `LIMIT=8` → `PunctumOmni/results/evaomni/punctum3_sft_limit8/`.
+- Outcome: 8/8 valid, every answer exactly "Evidence: [MM:SS - MM:SS]" + "Answer: X"; ~3.5 s per question after ~10 min of loading. 1 of 8 right; the intervals overlap the GT in 5 of 8, but C.G. / B.G. count only on right answers. Pipeline works; full run next.
+
+### 2026-12-10 · 🚀 Runs — PunctumOmni with its own code: R1 and R2, all 1027 questions
+- Decided with the user: two runs with their code and settings (their prompt, ≤ 64 frames, transformers generate, greedy), in parallel on two coruscant GPUs. Our videos last ~400 s (median), so 64 frames ≈ one every 6 s, vs all frames at 1 fps in our runs; the all-frames comparison is left to our vLLM pipeline (step 3).
+- R1 Punctum3-Omni-SFT: slurm 101186 → `PunctumOmni/results/evaomni/punctum3_sft/`.
+- R2 Qwen3-Omni-30B-A3B-Instruct @ 26291f79 (our revision), same code: slurm 101187 → `.../qwen3omni_base/`. The fair baseline: the paper's Qwen3-Omni value comes from the EVA-Omni paper, another setup.
+- `custom/slurm/punctum_eval.sbatch` now takes `WHICH=punctum3|base`.
+- Checks planned: R1's first 8 answers vs the 8-question check (repeatability); rescore both with our scorer (custom/score.py) for comparison with RUNS.md.
+
+### 2026-12-10 · 📊 Result — PunctumOmni R1 / R2 (their code, all 1027)
+- Both finished 15:33 (slurm 101186, 101187), 1027/1027 answered. R1's first 8 answers identical to the 8-question check.
+- Their scorer (metrics.json), Punctum3-Omni-SFT vs Qwen3-Omni base: Acc. 22.9 vs 26.6, C.G. 9.8 vs 5.9, B.G. 3.0 vs 1.9, Mean 3.74 vs 2.56. Valid answers 1027 vs 1018 (base: 9 with two intervals → invalid, letter included). Paper Table 3: Punctum3 Mean 3.50 → roughly reproduced; the paper's Qwen3-Omni 1.80 comes from another setup, here 2.56.
+- Our scorer (new `custom/punctum_to_ours.py`: their two lines → our JSON with the interval in both lists, then `score.py --results`; outputs in `<run>/ours/`), permissive: Punctum3 Acc. 22.9 / C.G. 9.8 / B.G. 3.0, IoU a/v 11.5 / 12.3, Hit a/v 15.8 / 17.1; base 26.7 / 5.9 / 1.9, IoU 7.7 / 6.8, Hit 9.7 / 8.9. For reference, our Qwen3-Omni runs (our prompt, all frames, two lists): free output 29.6 / 5.4 / 1.2, IoU 6.5 / 4.8; JSON 29.2 / 8.3 / 1.8, IoU 9.3 / 6.8.
+- Reading: the SFT trades accuracy for localisation (about 4 points of Acc. lost, IoU and Hit almost doubled on video). One interval for both modalities scores well on our B.G. because the GT audio and video evidence overlap a lot (see E5).
