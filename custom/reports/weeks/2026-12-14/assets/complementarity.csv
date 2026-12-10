@@ -1,11 +1,11 @@
-format,group (model with one input at a time),questions (% of all),right with audio + video (% of all),wrong with audio + video (% of all),"right with audio + video, within the group (%)",right by chance (%)
-Free output,Right with audio alone AND with video alone,6.6,6.3,0.4,94.1,12.5
-Free output,"Right with audio alone, wrong with video alone",13.6,7.7,5.9,56.8,12.5
-Free output,"Right with video alone, wrong with audio alone",10.3,6.7,3.5,65.7,12.5
-Free output,Wrong with audio alone AND with video alone,69.5,9.0,60.5,12.9,12.5
-Free output,All questions,100.0,29.7,70.3,29.7,12.5
-Constrained JSON,Right with audio alone AND with video alone,7.0,6.6,0.4,94.4,12.5
-Constrained JSON,"Right with audio alone, wrong with video alone",13.6,7.6,6.0,56.1,12.5
-Constrained JSON,"Right with video alone, wrong with audio alone",9.9,6.6,3.2,67.3,12.5
-Constrained JSON,Wrong with audio alone AND with video alone,69.5,8.4,61.1,12.1,12.5
-Constrained JSON,All questions,100.0,29.3,70.7,29.3,12.5
+format,group (model with one input at a time),questions (% of all),right with audio + video (% of all),wrong with audio + video (% of all),"right with audio + video, within the group (%)"
+Free output,Right with audio alone AND with video alone,6.6,6.3,0.4,94.1
+Free output,"Right with audio alone, wrong with video alone",13.6,7.7,5.9,56.8
+Free output,"Right with video alone, wrong with audio alone",10.3,6.7,3.5,65.7
+Free output,Wrong with audio alone AND with video alone,69.5,9.0,60.5,12.9
+Free output,All questions,100.0,29.7,70.3,29.7
+Constrained JSON,Right with audio alone AND with video alone,7.0,6.6,0.4,94.4
+Constrained JSON,"Right with audio alone, wrong with video alone",13.6,7.6,6.0,56.1
+Constrained JSON,"Right with video alone, wrong with audio alone",9.9,6.6,3.2,67.3
+Constrained JSON,Wrong with audio alone AND with video alone,69.5,8.4,61.1,12.1
+Constrained JSON,All questions,100.0,29.3,70.7,29.3

@@ -105,15 +105,24 @@ Each question was run three times: with the audio alone, with the video alone, a
 We group the questions by the first two runs and look at the third.  
 **Right with audio alone** = right in the run that gets only the audio; the same for video.  
 **% of all** = share of all questions. The table and the diagram use these same numbers: each group = right with audio + video + wrong with audio + video.  
-**Within the group** = of the group's questions, the share right with audio + video; compare it with **right by chance** (one over the number of options).  
+**In brackets** = the same, within the group (of the group's questions, the share right or wrong with audio + video).  
 **Diagram** = three sets: right with audio alone (blue), with video alone (orange), with audio + video (green). Click a row: its group is coloured, dark where audio + video is right too, light where it is wrong; in brackets the shares within the group.  
+**Second table** = only the questions wrong with audio alone AND with video alone, by what the model answers with audio + video.  
+**Repeats the wrong answer** = gives the same wrong option as the run with audio alone or the one with video alone.  
+**New answer** = an option that neither of those two runs chose.  
 Subgroup: the questions answered in the three runs, parser permissive.
 
 ::: html assets/complementarity.html height=auto
 
-- **Most questions are wrong with either input alone, and with both inputs the model gets them right only as often as by chance.** These are the questions that need both inputs together: the model does not combine them.
-- **So the accuracy with both inputs comes from questions that one input already solves**, plus chance on the rest.
-- **When one input alone is enough, adding the other loses that answer quite often.** Some of those single-input answers were lucky guesses, so not every loss is a real mistake.
+Numbers in brackets: free output, row and column of the tables (constrained JSON is similar).
+- **On the questions wrong with either input alone, the model with both inputs mostly repeats one of the two wrong answers.**  
+  (second table, row "repeats the wrong answer": 75.9% of the group)
+- **When it gives a new answer, it is right about half the time, far more than a random pick.** So it does combine the inputs, but only on a small part of the questions.  
+  (second table: new answer right 12.9% vs new answer wrong 11.1% of the group; a random pick among the options left would be right 15.5% of the time; right with audio + video and with neither input alone: 9.0% of all questions)
+- **The accuracy with both inputs comes mostly from questions that one input already solves**; combining the inputs adds a smaller part.  
+  (first table, column "right with audio + video (% of all)": 6.3 + 7.7 + 6.7 = 20.7 from the three groups that one input solves, 9.0 from the last group, 29.7 in all)
+- **When one input alone is enough, adding the other loses that answer quite often.** Some of those single-input answers were lucky guesses, so not every loss is a real mistake.  
+  (first table, column "wrong with audio + video (% of all)": 5.9 when only audio was right, 3.5 when only video was right, 0.4 when both were; within the group 43.2% and 34.3% lost)
 
 ## Necessity: removing the GT evidence or a whole modality
 
@@ -121,17 +130,20 @@ Subgroup: the questions answered in the three runs, parser permissive.
 **GT** rows = only the annotated evidence replaced (silence for audio, black frames for video, ± 1 s).  
 **Placebo** (green) = the same lengths at random positions outside the GT.  
 **Whole** rows (dark pink) = the whole modality replaced; the prompt does not ask for its list, so its IoU, Hit and B.G. are "–".  
+**Only** rows (purple) = the modality not given at all (audio only, video only; E4), for comparison with the whole rows above them; the prompt is the repository's one for that input.  
 **p(GT)** = probability of the correct letter, read after the reference's own text before its answer.  
+**†** = p(GT) read on the run's own answer, as in the reference row: those runs have no forced readout.  
 **In brackets** = difference from the whole video; **\*** = its 95% CI (bootstrap over videos) excludes 0.  
-Subgroup: the questions answered everywhere with a feasible placebo; parser permissive; free output.  
-The two GT-video rows are still pending: those runs failed (driver error on 2026-12-04) and have to be redone.
+Subgroup: the questions answered everywhere with a feasible placebo; parser permissive; free output.
 
 ::: html assets/necessity.html height=auto
 
-- **Removing the GT audio costs a little, the placebo nothing.**
+- **Removing the GT evidence costs a little, the placebo nothing,** for audio and for video alike.
+- **The GT video frames weigh more than the GT audio:** blacking them out costs more accuracy, and the video intervals and the balanced grounding (B.G.) drop clearly, while the audio intervals barely move.
 - **Removing a whole modality costs far more than removing its GT evidence:** the model uses audio and video well beyond the annotated moments.
 - **Losing the audio costs more than losing the video.** Silence or noise, black or noise: practically the same.
 - **Without the audio, the video intervals get worse too, and without the frames the audio intervals:** the model places each list with the help of the other modality.
+- **Not giving a modality at all costs about as much accuracy as replacing it, but the intervals of the other modality get even worse:** probably because silent audio or black frames still give the model a timeline. The prompt also differs (the one for a single input), so the comparison is not exact.
 
 ## Asking for one evidence list only
 

@@ -236,9 +236,9 @@ def modality_ladder():
 # ------------------------------------------------------------------ 2. complementarity (table + sets)
 VENN_CSS = """<style>
 .cw{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
-.cw table{margin-top:0} .cw tr.pick{cursor:pointer} .cw tr.pick:hover td{background:var(--base)}
+.cw table{margin-top:0} .cw .tabs{flex:0 1 auto;max-width:640px} .cw .tabs .cap{margin:14px 0 6px} .cw tr.pick{cursor:pointer} .cw tr.pick:hover td{background:var(--base)}
 .cw tr.sel td{background:var(--base);font-weight:600} .cw tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--s3)}
-.venn{flex:0 1 430px} .venn .rg rect{fill:var(--grid);transition:fill .15s}
+.venn{flex:0 1 430px;margin-left:6cm} .venn .rg rect{fill:var(--grid);transition:fill .15s}
 .venn .rg{cursor:pointer} .venn text{pointer-events:none} .venn text.pct{fill:var(--fg);font-size:13px;font-weight:600}
 .venn text.set{font-size:12px;font-weight:600} .venn text.sub{fill:var(--fg);font-size:12px}
 .vcap{font-size:12px;color:var(--muted);max-width:420px;margin-top:2px}
@@ -257,7 +257,7 @@ document.querySelectorAll('.cw').forEach(w=>{
     cap.innerHTML='<b>'+r.dataset.name+'</b>: '+r.dataset.share+'% of all questions ='+
       '<span class=key style=background:'+DARK+'></span>'+r.dataset.yes+'% right with audio + video +'+
       '<span class=key style=background:'+LIGHT+'></span>'+r.dataset.no+'% wrong with audio + video.'+
-      '<br>In brackets: the same, within the group ('+r.dataset.inyes+'% right; by chance '+r.dataset.chance+'%).';}
+      '<br>In brackets: the same, within the group ('+r.dataset.inyes+'% right, '+r.dataset.inno+'% wrong).';}
   w.querySelectorAll('tr.pick').forEach(r=>r.addEventListener('click',()=>pick(r.dataset.k)));
   w.querySelectorAll('.rg').forEach(g=>g.addEventListener('click',()=>{const z=g.dataset.k.split(' ');pick(z[0]+' '+z[1]);}));
   pick('1 1');});
@@ -300,10 +300,12 @@ def venn_svg(pfx: str, pct: dict) -> str:
 def complementarity():
     """Does the model combine audio and video, or use one at a time? Questions grouped by the
     audio-only and video-only runs; per group, as % of ALL questions: its size, the part right and
-    the part wrong with audio + video (the numbers of the diagram); then, within the group, the
-    share right with audio + video next to what chance would give (mean 1 / number of options).
-    Next to the table: three sets (right with audio alone / video alone / audio + video); clicking
-    a row colours that group's regions."""
+    the part wrong with audio + video (the numbers of the diagram), with the share within the group
+    in brackets. Next to the table: three sets (right with audio alone / video alone / audio + video);
+    clicking a row colours that group's regions.
+    Below: the group wrong with either input alone, by what audio + video answers (one of the two
+    wrong answers, or a new one, right or wrong). Chance is not the reference there: a model that
+    only takes one input's answer is right 0% of the time in that group."""
     views, rows_csv = [], []
     ann = {str(r["qa_id"]): r for r in json.load(open(CUSTOM.parent / "data/test_file.json"))}
     groups = [((1, 1), "Right with audio alone AND with video alone"),
@@ -311,7 +313,9 @@ def complementarity():
               ((0, 1), "Right with video alone, wrong with audio alone"),
               ((0, 0), "Wrong with audio alone AND with video alone")]
     head = ["group (model with one input at a time)", "questions (% of all)", "right with audio + video (% of all)",
-            "wrong with audio + video (% of all)", "right with audio + video, within the group (%)", "right by chance (%)"]
+            "wrong with audio + video (% of all)"]
+    head2 = ["with audio + video, the model…", "questions (% of the group)", "questions (% of all)"]
+    rows2_csv = []
     for key, label, fx in FMTS:
         ra, rv, rav = qs(O("a", fx)), qs(O("v", fx)), qs(O("av", fx))
         Q = common(O("a", fx), O("v", fx), O("av", fx))
@@ -325,28 +329,45 @@ def complementarity():
             G = [q for q in Q if (correct(ra[q]), correct(rv[q])) == (a, v)]
             share, yes, no = pct[(a, v, 0)] + pct[(a, v, 1)], pct[(a, v, 1)], pct[(a, v, 0)]
             acc = 100 * yes / share if share else float("nan")
-            chance = 100 * mean(1 / score.n_options(ann[q]) for q in G)
-            r = [lab, f"{share:.1f}", f"{yes:.1f}", f"{no:.1f}", f"{acc:.1f}", f"{chance:.1f}"]
-            rows.append(r)
+            r = [lab, f"{share:.1f}", f"{yes:.1f} ({acc:.1f}%)", f"{no:.1f} ({100 - acc:.1f}%)"]
+            rows.append([lab, f"{share:.1f}", f"{yes:.1f}", f"{no:.1f}", f"{acc:.1f}"])
             trs.append(f"<tr class='pick' data-k='{a} {v}' data-name='{escape(lab)}' data-share='{share:.1f}' "
-                       f"data-yes='{yes:.1f}' data-no='{no:.1f}' data-inyes='{acc:.1f}' data-inno='{100 - acc:.1f}' "
-                       f"data-chance='{chance:.1f}'>"
+                       f"data-yes='{yes:.1f}' data-no='{no:.1f}' data-inyes='{acc:.1f}' data-inno='{100 - acc:.1f}'>"
                        + "".join(f"<td class='{'l' if i == 0 else ''}'>{escape(c)}</td>" for i, c in enumerate(r)) + "</tr>")
         tot = 100 * mean(correct(rav[q]) for q in Q)
-        last = ["All questions", "100.0", f"{tot:.1f}", f"{100 - tot:.1f}", f"{tot:.1f}",
-                f"{100 * mean(1 / score.n_options(ann[q]) for q in Q):.1f}"]
-        rows.append(last)
+        last = ["All questions", "100.0", f"{tot:.1f}", f"{100 - tot:.1f}"]
+        rows.append(last + [f"{tot:.1f}"])
         trs.append("<tr class='base'>" + "".join(f"<td class='{'l' if i == 0 else ''}'>{escape(c)}</td>" for i, c in enumerate(last)) + "</tr>")
         tbl = ("<table><tr>" + "".join(f"<th class='{'l' if i == 0 else ''}'>{escape(h)}</th>" for i, h in enumerate(head))
                + "</tr>" + "".join(trs) + "</table>")
         cap = (f"<p class='cap'>{n} questions answered in the three runs (audio alone, video alone, audio + video); "
                "parser permissive. Click a row (or a region) to colour that group in the diagram.</p>")
-        body = cap + f"<div class='cw'><div>{tbl}</div><div class='venn'>{venn_svg(key, pct)}<div class='vcap'></div></div></div>"
+        # the group wrong with either input alone: what does audio + video answer?
+        ans = lambda q: pred(q).get("answer")  # noqa: E731
+        W = [q for q in Q if not correct(ra[q]) and not correct(rv[q])]
+        rep = [q for q in W if ans(rav[q]) in (ans(ra[q]), ans(rv[q]))]
+        new = [q for q in W if q not in rep]
+        good = [q for q in new if correct(rav[q])]
+        guess = 100 * mean(1 / (score.n_options(ann[q]) - len({ans(ra[q]), ans(rv[q])} - {None})) for q in W)
+        rows2 = [["repeats the wrong answer of audio alone or of video alone", len(rep)],
+                 ["gives a new answer, right", len(good)],
+                 ["gives a new answer, wrong", len(new) - len(good)]]
+        rows2 = [[lab, f"{100 * c / len(W):.1f}", f"{100 * c / n:.1f}"] for lab, c in rows2]
+        rows2.append(["all the group", "100.0", f"{100 * len(W) / n:.1f}"])
+        rows2_csv += [[label] + r for r in rows2]
+        cap2 = (f"<p class='cap'>Group: wrong with audio alone AND with video alone ({len(W)} questions). "
+                f"A new answer is right {100 * len(good) / len(new):.1f}% of the time; a random pick among the "
+                f"options that neither input chose would be right {guess:.1f}% of the time.</p>")
+        left = tbl + cap2 + table(head2, rows2, [""] * 3 + ["base"])  # the two tables one under the other
+        body = cap + f"<div class='cw'><div class='tabs'>{left}</div><div class='venn'>{venn_svg(key, pct)}<div class='vcap'></div></div></div>"
         views.append((key, label, body))
         rows_csv += [[label] + r for r in rows]
     views[0] = (views[0][0], views[0][1], VENN_CSS + views[0][2])
     views[-1] = (views[-1][0], views[-1][1], views[-1][2] + VENN_JS)
-    page("complementarity", views, ["format", *head], rows_csv)
+    page("complementarity", views, ["format", *head, "right with audio + video, within the group (%)"], rows_csv)
+    with (ASSETS / "complementarity_wrong_both.csv").open("w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows([["format", *head2], *rows2_csv])
+    print((ASSETS / "complementarity_wrong_both.csv").read_text())
 
 
 # ------------------------------------------------------------------ 3. one list asked

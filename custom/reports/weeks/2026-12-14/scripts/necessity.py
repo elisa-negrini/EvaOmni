@@ -2,7 +2,9 @@
 
 Rows: the GT evidence removed (E3, custom/slurm/e3.sbatch) with its placebos, and a whole modality
 removed (E4, custom/slurm/e4.sbatch: audio all silence / noise, frames all black / noise; the removed
-modality's evidence list is not asked by the prompt, so its IoU / Hit and B.G. are shown as "–").
+modality's evidence list is not asked by the prompt, so its IoU / Hit and B.G. are shown as "–"),
+and, for comparison, the modality not given at all (E4 audio only / video only, the repository
+prompt for that input; no forced readout there, so p(GT) is read on the run's own answer, marked †).
 Reference: qwen3omni_av_greedy_full_lp. Free output. Writes next to this folder:
   assets/necessity.csv / .html
 Runs not finished yet appear as "pending" rows; rerun the script when they are.
@@ -52,8 +54,10 @@ NEC = [("Whole video (reference)", None, "base", set()),
        ("Placebo: random frames, same lengths", run("vmaskrand-black"), "plac", set()),
        ("Whole audio silenced", run("amaskall-silence"), "whole", NA_A),
        ("Whole audio replaced by noise", run("amaskall-noise"), "whole", NA_A),
+       ("Video only: no audio input", "qwen3omni_v_greedy_full_lp", "only", NA_A),
        ("Whole video black", run("vmaskall-black"), "whole", NA_V),
-       ("Whole video replaced by noise", run("vmaskall-noise"), "whole", NA_V)]
+       ("Whole video replaced by noise", run("vmaskall-noise"), "whole", NA_V),
+       ("Audio only: no video input", "qwen3omni_a_greedy_full_lp", "only", NA_V)]
 
 def finished(r: str) -> bool:
     return (OUT / r / "evaluation" / "results.json").is_file() and "Finished" in (OUT / r / "info.txt").read_text()
@@ -93,7 +97,7 @@ def per_question(r: dict, is_ref: bool) -> dict:
         sc = x["scores"][MODE] or {}
         v["acc"].append(sc.get("Acc.", 0))
         v["bg"].append(sc.get("B.G.", 0))
-        v["pgt"].append(x["probs"]["generation" if is_ref else "forced"]["p_gt"])
+        v["pgt"].append(x["probs"]["generation" if is_ref or "forced" not in x["probs"] else "forced"]["p_gt"])
         p = x["pred"][MODE] or {"audio": [], "visual": []}
         v["ioua"].append(iv.iou(iv.union(p["audio"]), iv.union(x["gt"]["audio"])) or 0.0)
         v["iouv"].append(iv.iou(iv.union(p["visual"]), iv.union(x["gt"]["visual"])) or 0.0)
@@ -133,6 +137,8 @@ def table(spec, name):
             continue
         v = base if r is None else per_question(res[r], False)
         cells = [("–", "–") if k in na else cell(v[k], None if r is None else base[k], s, f) for _, k, s, f in METRICS]
+        if cls == "only":  # p(GT) on the run's own answer, not a forced readout
+            cells[1] = (cells[1][0] + "<span class='d'>†</span>", cells[1][1] + " †")
         rows.append((cls, [label] + [h for h, _ in cells], [label] + [c for _, c in cells]))
     with (ASSETS / f"{name}.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -150,15 +156,15 @@ def table(spec, name):
 
 
 CSS = """<!doctype html><html><head><meta charset='utf-8'><style>
-:root{--bg:#ffffff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--base:#f3f4f6;--mask:#fce7f3;--plac:#dcfce7;--whole:#f9a8d4;--up:#15803d;--down:#b91c1c;--star:#db2777}
-@media (prefers-color-scheme: dark){:root{--bg:#0e1117;--fg:#e6e6e6;--muted:#9ca3af;--line:#30363d;--base:#161b22;--mask:#4a1d34;--plac:#14321f;--whole:#6b2146;--up:#4ade80;--down:#f87171;--star:#f472b6}}
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--base:#f3f4f6;--mask:#fce7f3;--plac:#dcfce7;--whole:#f9a8d4;--only:#e9d5ff;--up:#15803d;--down:#b91c1c;--star:#db2777}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1117;--fg:#e6e6e6;--muted:#9ca3af;--line:#30363d;--base:#161b22;--mask:#4a1d34;--plac:#14321f;--whole:#6b2146;--only:#3b2457;--up:#4ade80;--down:#f87171;--star:#f472b6}}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;font-size:15px}
 .n{color:var(--muted);font-size:12px;margin:0 0 4px 2px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{font-weight:600;font-size:13px;color:var(--muted)}
 td.l,th.l{text-align:left}
-tr.base td{background:var(--base)} tr.mask td{background:var(--mask)} tr.plac td{background:var(--plac)} tr.whole td{background:var(--whole)}
+tr.base td{background:var(--base)} tr.mask td{background:var(--mask)} tr.plac td{background:var(--plac)} tr.whole td{background:var(--whole)} tr.only td{background:var(--only)}
 tr.pend td{color:var(--muted);font-style:italic}\n.d{font-size:12px;color:var(--muted);margin-left:4px}\n.sig.up{color:var(--up);font-weight:700} .sig.down{color:var(--down);font-weight:700}\ntr.star td{font-weight:700;font-size:16px} tr.star td:first-child{box-shadow:inset 5px 0 0 var(--star)}
 </style></head><body>"""
 

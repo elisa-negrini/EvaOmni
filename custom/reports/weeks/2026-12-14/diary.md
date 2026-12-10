@@ -154,3 +154,28 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 ### 2026-12-09 · 🚀 Runs — E3 video necessity relaunched
 - Relaunched the two E3 runs that failed on 2026-12-04 (NVML error; their run folders were empty and are removed): `qwen3omni_av-vmaskev-black_greedy_full_lp` (slurm 101130) and `qwen3omni_av-vmaskrand-black_greedy_full_lp` (slurm 101131), with `custom/slurm/e3.sbatch` unchanged.
 - When scored: rerun `scripts/necessity.py` to fill the two GT-video rows of the necessity table.
+- 2026-12-09: the three bullets under the complementarity table now carry, in brackets, the table numbers to look at (free output), at the user's request.
+
+### 2026-12-09 · 🔍 Result — Complementarity: "audio + video at chance" is the wrong reference
+- Question (user): in the group wrong with audio alone AND with video alone, is comparing audio + video with chance (12.9% vs 12.5%) valid?
+- The chance value itself is computed within the group (709 of 711 questions have 8 options), but it is not the right reference. A model that only picks the audio or the video answer gets 0% in this group, not 12.5%; the same input in the other format (free ↔ JSON) gets 0.0–0.6% here.
+- With audio + video the model repeats a wrong single-input answer in 76% of the group (42% both, 18% audio's, 16% video's). In the other 24% it gives a new answer, and that answer is right 54% of the time (free; JSON 51%), vs 15.5% for a random guess among the options left.
+- So the bullet "the model does not combine them" is not supported: on about 9% of all questions it reaches a right answer that neither input gives alone. Highlights to fix.
+- Fixed in the highlights: the "right by chance" column is gone; the within-group shares are in brackets next to the % of all (no separate column). New second table (`assets/complementarity_wrong_both.csv`, same widget): the group wrong with either input alone split into "repeats a wrong answer" / "new answer, right" / "new answer, wrong". Bullets rewritten: the model mostly repeats a wrong single-input answer, but when it gives a new answer it is right about half the time, so it does combine the inputs on a small part of the questions (about 9% of all).
+- Same day: the second table moved up, under the first; the diagram stays to the right of both.
+
+### 2026-12-09 · 📊 Highlights — Necessity: audio only and video only next to the whole-modality rows
+- `scripts/necessity.py`: two "only" rows (purple), from the E4 runs `qwen3omni_v_greedy_full_lp` (no audio input, after the whole-audio rows) and `qwen3omni_a_greedy_full_lp` (no video input, after the whole-video rows). Same 1016 questions. Their p(GT) is read on their own answer (†): no forced readout in those runs.
+- Result: accuracy about as low as with the modality replaced, slightly higher in both cases (video only vs whole audio silenced / noise; audio only vs whole video black / noise); the other modality's IoU / Hit drop further than with the modality replaced (e.g. IoU v 0.9 video only vs 1.4–1.6 with the audio silenced / noise). Possible reason: silent audio / black frames still carry the timeline; but the prompt also differs (repository single-input prompt), so this is not a clean comparison.
+
+### 2026-12-09 · 🖼️ Slides — Weekly 14.12 added to the Google Slides deck
+- 15 new slides before the last empty one: separator "Weekly 14.12.2026"; interval length and interval count (one slide each, with a placeholder for the PNG); format errors (one slide: main errors, no plots; the "everything masked" row dropped for space); masked part (5 highlight slides, one per bullet); E4 ladder (one slide, no plot); "Il modello combina audio e video?" (2 + 2 highlight slides, one per table).
+- New `scripts/slides_figures.py`: renders the vertically compact `assets/slides_interval_length.png` and `assets/slides_interval_count.png` (video and audio side by side), to drag into the two placeholders.
+- Same day: the four "combina audio e video" slides now carry the three-set diagram on the right (tables narrowed, label column at 8pt, one "Diagramma" line in the note). `scripts/slides_figures.py` also renders `assets/slides_venn_a1.png` (right with audio + video where one input already solves it, dark), `slides_venn_a2.png` (right with one input alone, lost with audio + video, light) and `slides_venn_b.png` (the group wrong with either input alone: 9.0 dark, 60.5 light; used on both table-2 slides). Same geometry and colours as the viewer diagram, free output.
+
+### 2026-12-10 · 📊 Highlights — E3 video necessity runs done, necessity table complete
+- Both relaunched runs finished OK (exit 0, 1023/1027 answered, 4 prompt_too_long as usual): `qwen3omni_av-vmaskev-black_greedy_full_lp` (slurm 101130, 2026-12-09 15:16) and `qwen3omni_av-vmaskrand-black_greedy_full_lp` (slurm 101131, 19:37). Rows added to RUNS.md by the scorer.
+- `scripts/necessity.py` rerun: no pending rows left; subgroup now 1014 questions (was 1016 without the video placebo: its infeasible placebos and failures drop out).
+- Result: GT video frames black → Acc. 23.1 (−6.6*), IoU v 1.9 (−3.0*), B.G. 0.49 (−0.71*); placebo random frames → 29.5 (−0.2), nothing significant. Removing the GT video costs more than removing the GT audio (−4.3*), and mostly hits the video intervals.
+- Highlights: "pending" line removed; first bullet now covers audio and video; new bullet on the GT video weighing more than the GT audio.
+- 2026-12-04 `scripts/sufficiency.py` rerun with the two runs in: output unchanged (same 1014 questions).

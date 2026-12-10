@@ -1,0 +1,9 @@
+format,"with audio + video, the model…",questions (% of the group),questions (% of all)
+Free output,repeats the wrong answer of audio alone or of video alone,75.9,52.8
+Free output,"gives a new answer, right",12.9,9.0
+Free output,"gives a new answer, wrong",11.1,7.7
+Free output,all the group,100.0,69.5
+Constrained JSON,repeats the wrong answer of audio alone or of video alone,76.1,52.9
+Constrained JSON,"gives a new answer, right",12.1,8.4
+Constrained JSON,"gives a new answer, wrong",11.8,8.2
+Constrained JSON,all the group,100.0,69.5
