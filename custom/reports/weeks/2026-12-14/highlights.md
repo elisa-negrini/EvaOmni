@@ -210,7 +210,7 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 **Multi-turn** = it cuts a segment, watches and listens to it again, then answers.  
 **Reliance** = whether the answer really depends on the interval the model points to (Yan et al. measure it; none of the works below does).
 
-| | PunctumOmni | OmniVideo-R1 | OmniReasoning | OmniReasoner | OmniSeek (abstract only) |
+| | PunctumOmni | OmniVideo-R1 | OmniReasoning | OmniReasoner | OmniSeek (withdrawn) |
 |---|---|---|---|---|---|
 | Type | single-turn: one interval, then the answer | single-turn: interval + description pairs, then the answer | single-turn: time-stamped clues in the reasoning, then the answer | multi-turn: zoom on one interval, then the answer | multi-turn: an agent picks whether to look or listen, and where |
 | Base model | Qwen2.5-Omni-7B, **Qwen3-Omni-30B-A3B-Instruct**, MiniCPM-o-4.5 | **Qwen3-Omni-30B-A3B** | **Qwen3-Omni-30B-A3B-Thinking** | Qwen2.5-Omni-7B | not stated |
@@ -218,7 +218,7 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 | Training | SFT; RL (GRPO) only on Qwen2.5-Omni | RL (GSPO), two stages | SFT + RL + per-modality self-distillation | SFT + GRPO | SFT + RL, two stages |
 | RL reward | answer + tIoU + answer × tIoU + format | answer + format + a judge model on the segments + bonus when audio + video beats one modality; no IoU | answer only; the audio and visual clues only spread the advantage over the answer tokens | answer + format, no IoU | not detailed |
 | Reliance measured | no | no, only indirect ablations | not in the abstract | only one deletion, without a random control | no |
-| Public weights | yes for Qwen2.5-Omni (SFT, Direct RL, SFT + RL); Qwen3-Omni "coming soon" | not found | unclear | yes (Rocky131/OmniReasoner-7B) | not checked |
+| Public weights | yes: Qwen2.5-Omni (SFT, RL, SFT + RL), **Qwen3-Omni SFT (since 2026-12-09)**, MiniCPM-o SFT | not found | not found; the paper links a GitHub repository | yes (Rocky131/OmniReasoner-7B, no model card), code on GitHub | no: paper withdrawn by the authors (possible issue in the training data) |
 | Paper | [Radman 2026](https://doi.org/10.48550/arXiv.2612.05855) | [Chen 2026](https://doi.org/10.48550/arXiv.2602.05847) | [Lin 2026](https://doi.org/10.48550/arXiv.2609.39490) | [Chen 2026](https://doi.org/10.48550/arXiv.2607.19339) | [Wang 2026](https://doi.org/10.48550/arXiv.2610.02181) (not read in full) |
 
 - **Audio-video TGRs exist, but they are few and all from 2026.** None of the TGRs analysed by Yan et al. takes the audio: they all work on video only.
@@ -226,3 +226,5 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 - **Three of them start from Qwen3-Omni,** the model we test.
 - **None gives separate audio and video intervals in its output,** which is what our benchmark asks.
 - **None measures reliance as Yan et al. do:** whether audio-video models really use the interval they point to is still an open question.
+- **PunctumOmni already evaluates on EVA-Omni,** with our metrics: its one interval is copied to both the audio and the video list. The paper reports a higher EVA-Omni score for its Qwen3-Omni model than for Qwen3-Omni itself.
+- **Next step: test Punctum3-Omni-SFT on our setup,** first with its own code (to reproduce the paper), then in our pipeline with the E3 masking runs, to measure its reliance.
