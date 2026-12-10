@@ -232,3 +232,5 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Sets in `/nfs/data_lambda/enegrini/tmp/punctum_masked/`: own-punctum3, own-placebo-punctum3 (reference R1), own-base, own-placebo-base (reference R2), gt, gt-placebo. Every file is re-encoded, masked or not.
 - `punctum_eval.sbatch`: `MASK=own|own-placebo|gt|gt-placebo`. `punctum_to_ours.py`: mask runs scored on data/test_file.json.
 - Queue (2 chains, after phase 0): Punctum3 own 101224 → own-placebo 101225 → gt 101226 → gt-placebo 101227; base own 101228 → own-placebo 101229 → gt 101230 → gt-placebo 101231. Expected end around midnight.
+- Same day, 16:38: mask generation moved off the login node (shared, 8 cores, load ~14: 58 videos in 20 min) to a CPU-only job on todi, `custom/slurm/punctum_masks.sbatch` (48 CPUs, no GPU), slurm 101239: ~80 videos/min. ffmpeg now runs with `-nostdin` (orphaned ones ignored SIGTERM).
+- Highlights: new section 7 "PunctumOmni on EVA-Omni" (`scripts/punctum.py` → `assets/punctum_main.csv`, `assets/punctum_letters.csv`).

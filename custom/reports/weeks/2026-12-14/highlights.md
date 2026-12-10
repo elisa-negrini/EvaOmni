@@ -228,3 +228,30 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 - **None measures reliance as Yan et al. do:** whether audio-video models really use the interval they point to is still an open question.
 - **PunctumOmni already evaluates on EVA-Omni,** with our metrics: its one interval is copied to both the audio and the video list. The paper reports a higher EVA-Omni score for its Qwen3-Omni model than for Qwen3-Omni itself.
 - **Next step: test Punctum3-Omni-SFT on our setup,** first with its own code (to reproduce the paper), then in our pipeline with the E3 masking runs, to measure its reliance.
+
+# 7. PunctumOmni on EVA-Omni
+
+**Punctum3-Omni-SFT** = Qwen3-Omni-30B-A3B-Instruct fine-tuned by PunctumOmni to write one evidence interval, then the answer (trained on 4-option questions).  
+**Their code** = PunctumOmni's own evaluation code: their prompt ("Evidence: [MM:SS - MM:SS]" then "Answer: X"), at most 64 frames per video (about one every 6 s on our videos), one interval used as both the audio and the video list.  
+**Ours** = our pipeline: our prompt with separate audio and video lists, all frames at 1 FPS.  
+**IoU a / IoU v** = mean IoU of the predicted audio / video intervals with the GT, not multiplied by correctness.  
+**Hit a / Hit v** = % of questions with that IoU ≥ 0.3.  
+Subgroup: all 1027 questions, failed answers count 0; parser permissive; all rows scored with our scorer.
+
+::: table assets/punctum_main.csv highlight=Punctum
+
+- **We reproduce the paper:** with their own scorer Punctum3's EVA-Omni "Mean" comes out close to the value in their paper.
+- **The fine-tuning trades accuracy for localisation:** against Qwen3-Omni in the same setup, Punctum3 answers fewer questions right but its intervals are clearly better, on video most of all.
+- **One interval for both modalities scores well on B.G.:** with their code even plain Qwen3-Omni gets a higher B.G. than with our two lists. Probably because on this benchmark the GT audio and video evidence often coincide (see section 5).
+- **The two setups differ in prompt, frames and number of lists,** so rows 1–2 and rows 3–4 are not a clean comparison.
+
+## Why is Punctum3's accuracy low?
+
+Subgroup: the two runs with their code, all 1027 questions, parser permissive.
+
+::: table assets/punctum_letters.csv
+
+- **Punctum3 answers A–D far more often than the correct letters would justify:** it was trained on 4-option questions, ours have 8.
+- **The fine-tuning helps when the correct letter is A–D and hurts badly when it is E–H.**
+
+*Running (2026-12-10 evening): the same two models with 4 options and with the options in reverse order (does the gap close?), and the masking runs (own interval masked vs a placebo, GT evidence masked vs a placebo: does Punctum3 use the interval it points to?).*

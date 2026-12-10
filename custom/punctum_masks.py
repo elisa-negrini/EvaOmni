@@ -98,7 +98,7 @@ def one(job):
     a_s = [[round(a / SR, 3), round(b / SR, 3)] for a, b in a_segs]
     # frames f0..f1-1 black: enable from just before the first to just after the last frame time
     v_s = [[round(times[a] - 0.25, 3), round(times[b - 1] + 0.25, 3)] for a, b in v_segs]
-    cmd = [str(FFMPEG), "-v", "error", "-y", "-i", str(src)]
+    cmd = [str(FFMPEG), "-nostdin", "-v", "error", "-y", "-i", str(src)]
     if v_segs:
         # by frame number, not time: some sources start at a non-zero timestamp (video 179: one frame off)
         en = "+".join(f"between(n,{a},{b - 1})" for a, b in v_segs)
