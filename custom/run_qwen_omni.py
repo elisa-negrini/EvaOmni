@@ -101,6 +101,7 @@ from pathlib import Path
 import answer_probs
 import audio_mask
 import pred_mask
+import punctum_prompt
 import video_mask
 from runinfo import (OUTPUT_FILE, append_record, format_section, latest_by_qa, load_outputs, parse_records,
                      read_run_meta)
@@ -211,6 +212,7 @@ FIELD_ORDERS = {
     "ans-a-v": ("answer", "audio_evidence", "visual_evidence"),
     "v-a-ans": ("visual_evidence", "audio_evidence", "answer"),   # evidence first
     "a-v-ans": ("audio_evidence", "visual_evidence", "answer"),
+    "e-ans": ("evidence", "answer"),  # run P2: ONE evidence list for both streams, then the answer
 }
 DEFAULT_FIELD_ORDER = "ans-v-a"
 # The JSON block of the repository's video_audio prompt, one entry per field (format()
@@ -219,6 +221,7 @@ _PROMPT_FIELD_TEXT = {
     "answer": '  "answer": "<single option letter>"',
     "visual_evidence": '  "visual_evidence": [\n    {{"time": "[mm:ss,mm:ss]"}}\n  ]',
     "audio_evidence": '  "audio_evidence": [\n    {{"time": "[mm:ss,mm:ss]"}}\n  ]',
+    "evidence": '  "evidence": [\n    {{"time": "[mm:ss,mm:ss]"}}\n  ]',
 }
 
 
@@ -264,7 +267,8 @@ def evidence_schema(letters: list[str], order: tuple[str, ...] = FIELD_ORDERS[DE
              "items": {"type": "object",
                        "properties": {"time": {"type": "string", "pattern": TIME_PATTERN}},
                        "required": ["time"], "additionalProperties": False}}
-    props = {"answer": {"type": "string", "enum": letters}, "visual_evidence": items, "audio_evidence": items}
+    props = {"answer": {"type": "string", "enum": letters}, "visual_evidence": items, "audio_evidence": items,
+             "evidence": items}
     return {"type": "object",
             "properties": {f: props[f] for f in order},
             "required": list(order),
@@ -288,7 +292,12 @@ def load_prompt_template(key: str = PROMPT_KEY) -> str:
 
 def run_prompt_template(args) -> str:
     """The template this run uses: the repository's, reordered by --field-order and
-    without the --drop-evidence field."""
+    without the --drop-evidence field; with --prompt-style punctum, PunctumOmni's EVA-Omni
+    prompt (custom/punctum_prompt.py: one "Evidence: [MM:SS - MM:SS]" line, then "Answer: X")."""
+    if getattr(args, "prompt_style", "repository") == "punctum":
+        return punctum_prompt.AV_PROMPT
+    if getattr(args, "prompt_style", "repository") == "punctum2":
+        return punctum_prompt.AV_PROMPT_TWO
     return reorder_prompt(load_prompt_template(mode_prompt_key(args.input_mode)), args.field_order,
                           args.drop_evidence)
 
@@ -374,6 +383,10 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
                    pred_bytes: bytes | None = None) -> dict:
     """Everything that defines the experiment. Must be identical to resume."""
     key = mode_prompt_key(args.input_mode)
+    if args.prompt_style == "punctum":
+        key = punctum_prompt.PROMPT_KEY
+    if args.prompt_style == "punctum2":
+        key = punctum_prompt.PROMPT_KEY_TWO
     template = run_prompt_template(args)
     settings = {
         "model": MODEL_ID,
@@ -401,7 +414,11 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
         "message_order": "video first, then question text",
         "prompt_key": key,
         "prompt_sha256": sha256_bytes(template.encode()),
-        "prompt_fill": f"PROMPTS['{key}'].format(question=rec['question'], options=rec['options'])",
+        "prompt_fill": (f"PROMPTS['{key}'].format(question=rec['question'], options=rec['options'])"
+                        if args.prompt_style == "repository" else
+                        f"punctum_prompt.{'AV_PROMPT' if args.prompt_style == 'punctum' else 'AV_PROMPT_TWO'}.format(question=rec['question'], options=rec['options'], "
+                        "last_letter=<last option letter>) (PunctumOmni's build_av_prompt; answers are "
+                        "converted to our JSON by score.py)"),
         "decoding": args.decoding,
         "sampling_params": sampling_settings(args),
         "seed": args.seed,
@@ -703,6 +720,7 @@ def _forward_args(args) -> list[str]:
            str(args.gpu_memory_utilization), "--max-num-seqs", str(args.max_num_seqs),
            "--batch-size", str(args.batch_size), "--constrained", args.constrained,
            "--field-order", args.field_order, "--drop-evidence", args.drop_evidence,
+           "--prompt-style", args.prompt_style,
            "--audio-mask", args.audio_mask, "--mask-fill", args.mask_fill, "--mask-pad", str(args.mask_pad),
            "--video-mask", args.video_mask, "--video-fill", args.video_fill,
            "--video-mask-pad", str(args.video_mask_pad)]
@@ -844,7 +862,10 @@ def worker(args) -> None:
         return audios, videos, meta, times
 
     def build_request(rec, audios, videos):
-        prompt = template.format(question=rec["question"], options=rec["options"])
+        # last_letter: used only by PunctumOmni's prompt (--prompt-style punctum), ignored by format()
+        # for the repository's prompts
+        prompt = template.format(question=rec["question"], options=rec["options"],
+                                 last_letter=(option_letters(rec["options"]) or ["H"])[-1])
         path = str(video_dir / f"{rec['video_id']}.mp4")
         content = []
         if want_video:
@@ -1069,12 +1090,17 @@ def main():
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--field-order", default=DEFAULT_FIELD_ORDER, choices=list(FIELD_ORDERS),
                     help="order of the output JSON fields (prompt and, with --constrained json, schema): "
-                         "ans = answer, v = visual_evidence, a = audio_evidence; default = the paper's order. "
+                         "ans = answer, v = visual_evidence, a = audio_evidence, e = one evidence list for both (run P2; score.py copies it to both lists); default = the paper's order. "
                          "Evidence-first orders: use --constrained json (a free run looping on the intervals "
                          "never writes the answer)")
     ap.add_argument("--drop-evidence", default="none", choices=["none", *DROP_FIELDS],
                     help="av only: remove the audio_evidence / visual_evidence field from the prompt's JSON block "
                          "(and schema), e.g. when that modality is masked whole (--audio-mask all / --video-mask all)")
+    ap.add_argument("--prompt-style", default="repository", choices=["repository", "punctum", "punctum2"],
+                    help="punctum: PunctumOmni's EVA-Omni prompt (custom/punctum_prompt.py: one interval for "
+                         "both modalities, 'Evidence: [MM:SS - MM:SS]' then 'Answer: X'); score.py converts "
+                         "its answers to our JSON. punctum2 (run P1): the same prompt with two evidence lines, "
+                         "'Audio evidence: [..]' and 'Visual evidence: [..]'. Only av, free output")
     ap.add_argument("--constrained", default="none", choices=["none", "json"],
                     help="json = vLLM structured outputs: answer JSON with '[mm:ss,mm:ss]' timestamps "
                          f"(max {MAX_EVIDENCE_ITEMS} intervals per list); prompt unchanged")
@@ -1142,6 +1168,11 @@ def main():
             ap.error(f"CUDA_VISIBLE_DEVICES={cvd} and --gpus {args.gpus} disagree: give only one of them")
         if not re.fullmatch(r"\d+(,\d+)*", args.gpus):
             ap.error(f"GPUs must be physical indices like 2 or 0,1 (got {args.gpus!r})")
+    if args.prompt_style != "repository" and (args.input_mode != "av" or args.constrained != "none"
+                                            or args.field_order != DEFAULT_FIELD_ORDER
+                                            or args.drop_evidence != "none"):
+        ap.error("--prompt-style punctum/punctum2: only with --input-mode av, free output, default field order, "
+                 "no --drop-evidence")
     if args.drop_evidence != "none" and args.input_mode != "av":
         ap.error("--drop-evidence rewrites the video+audio prompt: only with --input-mode av")
     if args.field_order != DEFAULT_FIELD_ORDER and args.input_mode in UNIMODAL:

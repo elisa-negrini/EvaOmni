@@ -10,6 +10,9 @@
 # LIMIT=8 for a quick check (first 8 questions), no LIMIT = all 1027. RESUME=1 continues a run.
 # OPTIONS=four|reversed: the option variants of custom/option_variants.py (custom/subsets/options_<v>.json)
 # instead of the original options; the run name gets _<v>.
+# FPS=1: frames sampled as in our pipeline (qwen_omni_utils fps=1, default cap; local patch of their
+# evaluation/models/qwen.py, env PUNCTUM_VIDEO_FPS) instead of <= 64 frames; the run name gets _fps1.
+# Their settings.json still says max_frames 64: the name and this log say which.
 # MASK=own|own-placebo|gt|gt-placebo: masked videos of custom/punctum_masks.py (generated beforehand in
 # /nfs/data_lambda/enegrini/tmp/punctum_masked/<set>/; own* use the set of this WHICH); the run name gets
 # _mask-<MASK>. The job stops if the set is not complete (masks.jsonl is written last).
@@ -55,8 +58,12 @@ if [ -n "${MASK:-}" ]; then
     VIDEO_DIR=$MDIR/videos
     NAME=${NAME}_mask-$MASK
 fi
+if [ -n "${FPS:-}" ]; then
+    export PUNCTUM_VIDEO_FPS=$FPS
+    NAME=${NAME}_fps${FPS}
+fi
 OUT=results/evaomni/$NAME${LIMIT:+_limit$LIMIT}
-echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-punctum3} OPTIONS=${OPTIONS:-original} MASK=${MASK:-none} LIMIT=${LIMIT:-all}, $(date)"
+echo "job $SLURM_JOB_ID on $(hostname), CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES, WHICH=${WHICH:-punctum3} OPTIONS=${OPTIONS:-original} MASK=${MASK:-none} FPS=${FPS:-max64frames} LIMIT=${LIMIT:-all}, $(date)"
 echo "model $MODEL"
 cd $DATA/PunctumOmni
 echo "PunctumOmni commit $(git rev-parse HEAD)"

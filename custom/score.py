@@ -83,6 +83,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runinfo import flatten, load_outputs, pretty_json, read_records, read_run_meta  # noqa: E402
+import punctum_prompt  # noqa: E402
 import answer_probs  # noqa: E402
 import intervals as iv  # noqa: E402
 
@@ -1217,6 +1218,23 @@ def score_run_dir(run_dir: Path, annotation: Path) -> None:
     keep = set(qa_ids)
     records = [r for r in records_all if r["qa_id"] in keep]
     results = load_outputs(run_dir)
+    if meta["settings"].get("prompt_key") == punctum_prompt.PROMPT_KEY:
+        # PunctumOmni's prompt (run_qwen_omni.py --prompt-style punctum): its two-line answer becomes our
+        # JSON with the one interval in both lists (custom/punctum_prompt.py); the original text is kept
+        for r in results.values():
+            if isinstance(r.get("raw_response"), str):
+                r["raw_response_original"] = r["raw_response"]
+                r["raw_response"] = punctum_prompt.convert(r["raw_response"])
+    conv = {punctum_prompt.PROMPT_KEY_TWO: punctum_prompt.convert_two}.get(meta["settings"].get("prompt_key"))
+    if "evidence" in ((meta["settings"].get("field_order") or {}).get("order") or []):
+        conv = punctum_prompt.convert_joint  # run P2 (--field-order e-ans): one list, copied to both
+    if conv is not None:
+        # run P1 (PunctumOmni's prompt with two evidence lines) or P2 (our JSON with one "evidence" list):
+        # rewritten as our JSON; the original text is kept
+        for r in results.values():
+            if isinstance(r.get("raw_response"), str):
+                r["raw_response_original"] = r["raw_response"]
+                r["raw_response"] = conv(r["raw_response"])
     scored = datetime.now().astimezone().isoformat(timespec="seconds")
     head = {"run": run_dir.name, "scored": scored}
     stats = input_stats_summary(results, qa_ids)

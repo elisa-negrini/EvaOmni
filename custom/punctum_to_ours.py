@@ -30,19 +30,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-INTERVAL = re.compile(r"(\d+):([0-5]\d)\s*[-–—,]\s*(\d+):([0-5]\d)")
-ANSWER = re.compile(r"^\s*Answer\s*:\s*([A-H])\b", re.M | re.I)
-
-
-def convert(raw: str) -> str:
-    times = [f"[{int(a):02d}:{b},{int(c):02d}:{d}]" for a, b, c, d in INTERVAL.findall(raw)]
-    letters = ANSWER.findall(raw)
-    obj = {}
-    if letters:
-        obj["answer"] = letters[-1].upper()
-    obj["visual_evidence"] = [{"time": t} for t in times]
-    obj["audio_evidence"] = [{"time": t} for t in times]
-    return json.dumps(obj, ensure_ascii=False)
+sys.path.insert(0, str(REPO / "custom"))
+from punctum_prompt import convert  # noqa: E402  (shared with score.py)
 
 
 def main():
