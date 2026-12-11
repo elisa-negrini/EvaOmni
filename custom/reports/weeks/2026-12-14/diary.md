@@ -282,3 +282,15 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Determinism of their code: 200/200 raw outputs identical to the first 200 of punctum3_sft (same letter and interval). The mask runs are not rerun noise.
 - Table punctum_lists in highlights 7.1; determinism bullet in 7.3. punctum3_sft_limit200 is a check run, to delete.
 - Same day: highlights 7.1 "One list or two?" now shows the two prompts side by side (assets/punctum_prompts.html, from scripts/punctum_prompts.py: exact run templates, lines that differ between the one- and two-list versions marked). Subgroup line says Qwen3-Omni (not Punctum3). Note: "wording" also includes the decoding: their prompt is free generation, ours constrained JSON.
+
+### 2026-12-11 · 🖼️ Slides — sections 6–7 trimmed after the user's review
+- Related work (6): TGR and reliance definitions removed (already known); "the two families Yan et al. had identified"; the PunctumOmni bullet now names the grounding score the paper reports (EVA-Omni "Mean" = mean audio-video IoU × correct answer, 3.5 vs 1.8 for Qwen3-Omni, the latter taken from the EVA-Omni paper); "next step" bullet removed.
+- Intro slide (7): the user removed the summary and most definitions; added specifics of Punctum3-Omni-SFT from their repository (training data, SFT 1 epoch, lr 5e-6, batch 32, frozen vision encoder, 1 FPS ≤64 frames with audio, output format, weights public since 2026-12-09).
+- "Codice, frame o prompt?": note removed; the "engine matters less" bullet and its slide removed (6 slides now); Prompt column renamed theirs (1 int) / ours (2 int), …; bullets shortened (no paper-reproduction detail, no significance wording, "ma ha accuracy più bassa").
+- Not yet on the slides: highlights 7.1 "One list or two?" (P1/P2 table) and the determinism bullet in 7.3, added to the highlights after the slides were built.
+
+### 2026-12-11 · 🖼️ Slides and highlights — second round of the user's review (sections 6–7)
+- Slides 7.2: new slide before "Perché l'accuracy…" with only the letters table and two bullets on Punctum3's A–D preference (both colours on one slide); the option slides lose the letters table and its note, bullets moved to the right, the first bullet now about the reversed order.
+- Slides 7.3: definitions cut to "Maschere" (black and silent) and "Answer changed"; placebo bullet shortened; subgroup sentence removed from the note; split slides get the determinism bullet and its own slide in the sequence (lavender).
+- New slides "Una lista o due?" after 7.1 (5, one per bullet): Qwen3-Omni, our code, 1 FPS, prompt theirs / ours × 1 int / 2 int.
+- Highlights 6–7 aligned with both rounds of slide changes: TGR / reliance definitions and "next step" removed, "Mean" score named, Punctum3-Omni-SFT specifics added, "In short" removed, prompts renamed theirs (1 int) / ours (2 int) (punctum_runs.py labels, punctum_setup.csv and punctum_lists.csv regenerated, numbers unchanged), 7.1 and one-vs-two-lists bullets shortened, 7.2 letters bullets, 7.3 definitions and placebo bullet. Subgroup lines kept in the highlights.
