@@ -1,0 +1,9 @@
+model,code,frames,prompt,Acc.,C.G.,B.G.,IoU a,IoU v,Hit a,Hit v
+Qwen3-Omni,their code,≤64,one interval,26.7,5.9,1.9,7.7,6.8,9.7,8.9
+Qwen3-Omni,their code,1 FPS,one interval,30.7,9.2,3.2,9.8,9.0,13.1,11.0
+Qwen3-Omni,our code,1 FPS,one interval,33.5,9.3,2.6,8.3,8.4,11.9,11.0
+Qwen3-Omni,our code,1 FPS,"two lists, evidence first (JSON)",31.4,11.8,3.4,11.2,10.4,15.3,14.3
+Qwen3-Omni,our code,1 FPS,two lists (JSON),29.2,8.3,1.8,9.3,6.8,12.7,7.9
+Qwen3-Omni,our code,1 FPS,two lists (free),29.6,5.4,1.2,6.6,4.8,10.2,6.2
+Punctum3,their code,≤64,one interval,22.9,9.8,3.0,11.5,12.3,15.8,17.1
+Punctum3,their code,1 FPS,one interval,21.7,10.1,3.3,11.2,13.5,14.5,19.1

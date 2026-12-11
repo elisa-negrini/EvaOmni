@@ -1,0 +1,5 @@
+wording,evidence,Acc.,C.G.,B.G.,IoU a,IoU v,same audio and video interval (%)
+theirs (plain text),one interval,33.5,9.3,2.6,8.3,8.4,99
+theirs (plain text),"two lines (audio, video)",32.8,10.3,2.9,9.9,8.4,82
+ours (JSON),one list,31.5,10.9,2.7,8.5,8.4,99
+ours (JSON),"two lists (audio, video)",31.4,11.8,3.4,11.2,10.4,78

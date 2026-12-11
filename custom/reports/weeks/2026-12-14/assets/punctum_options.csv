@@ -1,0 +1,7 @@
+model,options,Acc.,answers A–D (%),C.G.,B.G.,IoU v
+Punctum3,8 options (original),22.9,82,9.8,3.0,12.3
+Punctum3,"8 options, reversed order",20.4,76,8.8,2.5,11.8
+Punctum3,4 options (GT + 3 random),35.0,–,14.5,4.0,12.5
+Qwen3-Omni,8 options (original),26.7,48,5.9,1.9,6.8
+Qwen3-Omni,"8 options, reversed order",27.7,44,6.5,2.0,6.5
+Qwen3-Omni,4 options (GT + 3 random),42.4,–,10.1,3.2,6.8

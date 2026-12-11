@@ -234,3 +234,51 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Queue (2 chains, after phase 0): Punctum3 own 101224 → own-placebo 101225 → gt 101226 → gt-placebo 101227; base own 101228 → own-placebo 101229 → gt 101230 → gt-placebo 101231. Expected end around midnight.
 - Same day, 16:38: mask generation moved off the login node (shared, 8 cores, load ~14: 58 videos in 20 min) to a CPU-only job on todi, `custom/slurm/punctum_masks.sbatch` (48 CPUs, no GPU), slurm 101239: ~80 videos/min. ffmpeg now runs with `-nostdin` (orphaned ones ignored SIGTERM).
 - Highlights: new section 7 "PunctumOmni on EVA-Omni" (`scripts/punctum.py` → `assets/punctum_main.csv`, `assets/punctum_letters.csv`).
+- Same day, ~17:45: mask generation redone (job 101271, todi, 48 CPUs) after the first job hung. ffmpeg's AAC encoder (and `volume` with `enable`) froze at 100 % CPU on audio starting with digital silence (e.g. qa 967, mask from 0 s). Now the audio is masked in Python at the native sample rate (librosa, zeros in the masked ranges) and stored losslessly (ALAC, 16-bit storage at 16 kHz clipped resampling overshoot); frames blacked by frame number. Checked on 8 questions incl. 967: zeros inside the mask, ≤2e-5 difference outside, black frames only in the mask, same lengths. Speed ~85 videos/min, 6 sets in ~70 min.
+
+### 2026-12-10 · 🧪 Design — code or frames? (runs B, C, E)
+- With their code Qwen3-Omni has lower accuracy and better grounding than in our pipeline. Four things change at once: frames (≤64 vs all at 1 FPS), prompt (one interval vs JSON with two lists), engine (transformers vs vLLM), scoring (one interval copied to both streams).
+- **B** = base, their code, all frames at 1 FPS → A (R2) vs B isolates the frames.
+- **C** = base, our pipeline (vLLM, deterministic, 1 FPS) with their prompt → B vs C isolates the engine; C vs our JSON / free runs isolates the prompt.
+- **E** = Punctum3, their code, 1 FPS → does Punctum localise better with more frames (outside its training)?
+- Code: local patch of their `evaluation/models/qwen.py` (env PUNCTUM_VIDEO_FPS, unset = upstream); `punctum_eval.sbatch` FPS=1 (name suffix _fps1). Their prompt copied in `custom/punctum_prompt.py` (sha256-checked, identical to theirs on all 1027 questions); `run_qwen_omni.py --prompt-style punctum`; `score.py` converts its answers to our JSON (one interval in both lists), selftest passed, R1 rescoring unchanged. `custom/slurm/pprompt.sbatch` for C.
+- Queued after the mask chains: B 101272 (after 101231), E 101273 (after 101227), C 101274 (after B). Risk for B/E: memory with ~400 frames on transformers (their code retries with fewer pixels; to count).
+
+### 2026-12-11 · 📊 Results — PunctumOmni follow-up runs (all 16 jobs done overnight, 1027/1027 each)
+- All rescored with our scorer (`custom/punctum_to_ours.py`); tables by `scripts/punctum_runs.py` → `assets/punctum_setup.csv`, `punctum_options.csv`, `punctum_reliance.csv`, `punctum_reliance_split.csv`. Highlights section 7 rewritten (7.1 code/frames/prompt, 7.2 accuracy, 7.3 reliance); `punctum_main.csv` dropped (its rows are in `punctum_setup.csv`).
+- **Code, frames or prompt (Qwen3-Omni, paired, CI over videos):** ≤64 frames → 1 FPS with their code: Acc +4.0, B.G. +1.3, IoU a/v +2.1/+2.2 (all sig.). Their code → ours at 1 FPS, same prompt (run C): Acc +2.8 (sig.), IoU v −0.7 (n.s.), IoU a −1.5 (sig.). Our JSON → their one-interval prompt in our pipeline: Acc +4.3, B.G. +0.8 (sig.); our free output → one interval: Acc +3.9, B.G. +1.5 (sig.). Run C (33.5 Acc.) is our best Qwen3-Omni so far.
+- Punctum3 at 1 FPS (run E): no significant change vs ≤64 frames. Their code at 1 FPS: no OOM; inputs ≥ 65536 tokens fall back silently to 16 frames (their code, no log), likely the same few long videos that give prompt_too_long in our pipeline (4) — not counted.
+- **Option format:** reversed order swaps Punctum3's accuracy between original A–D and E–H questions (33.0/10.6 → 12.6/30.0): positional preference confirmed; Qwen3-Omni has none. With 4 options Punctum3 is still 7.4 points below Qwen3-Omni (sig.), IoU v +5.8 (sig.).
+- **Reliance (their code, ≤64 frames; subgroup = own interval and both placebos exist: Punctum3 978, Qwen3-Omni 1009):** GT masked −7.9* / −9.1*; own interval masked −3.5* (Punctum3) / −1.9 n.s. (Qwen3-Omni, shorter intervals: median mask 4 s vs 8 s); placebos ≤ −0.8. Split by whether the own interval overlaps the GT: overlap → −11.5* / −9.2*; miss → +1.3 / +0.5, answers changed only a few points more than the placebo. Conclusion: like the base model, Punctum3 relies on the evidence, not on the interval it writes. Limit: at ≤64 frames a few-second mask removes 1–2 frames, so mostly audio is tested.
+
+### 2026-12-11 · 🔎 Analysis — one interval: wording or copy? (no GPU)
+- Our existing runs rescored with one list copied to both streams (union of the two lists): JSON default 1.8 → 2.7 B.G., free 1.2 → 1.9, JSON evidence first (a-v-ans) 3.4 → 4.0; run C (their prompt) 2.6. GT audio = GT visual in 36% of questions (mean IoU between them 0.55).
+- So C's grounding gain over our default prompt is mostly the copy plus the evidence-first order; our evidence-first JSON already localises as well or better than C. C's accuracy gain (+4, not affected by interval scoring) must come from the prompt itself (wording / plain-text format).
+- Highlights 7.1: added the evidence-first JSON row, bullets corrected (the "one interval beats two lists" claim was only true against our answer-first prompts). 7.2 title, 4-option explanation, 7.3 reference-row definition and "does not lower accuracy" wording fixed after the user's questions.
+
+### 2026-12-11 · 🚀 Runs — P1, P2 (one list vs two, wording fixed) and their-code determinism
+- **P1** (101398) = Qwen3-Omni, our pipeline, PunctumOmni's prompt with the evidence line split in two ("Audio evidence: [..]", "Visual evidence: [..]", "Answer: X"; `--prompt-style punctum2`, `punctum_prompt.AV_PROMPT_TWO`, built by asserted replacements, example with two different intervals). vs C → one vs two lists, same wording.
+- **P2** (101399) = our video_audio JSON prompt with ONE `"evidence"` list before the answer (`--field-order e-ans`, `--constrained json`, max_tokens 8192 as the a-v-ans run; score.py copies the list to both streams). vs a-v-ans → one vs two lists, our wording; vs C → wording, one list.
+- First answers checked: both in the asked format. P1 often writes the same interval on both lines.
+- **Determinism of their code** (101400, after P1): Punctum3, first 200 questions, their code, to compare with the first 200 of punctum3_sft (bit-for-bit answers). Check run: delete its folder after the comparison.
+- Code: `punctum_prompt.py` (AV_PROMPT_TWO, convert_two, convert_joint), `run_qwen_omni.py` (punctum2, field order e-ans, schema field "evidence"), `score.py` (conversion for P1/P2), `pprompt.sbatch` (WHICH=c|p1|p2). Selftest passed.
+
+### 2026-12-11 · 🖼️ Slides — related work and PunctumOmni added to the 14.12 weekly
+- 23 slides after "Una lista di evidenza", in highlight sequences (one slide per bullet, its cells in the bullet's colour):
+  - Section 6, related work on audio-video TGR models: the comparison table, 6 slides (PunctumOmni, OmniVideo-R1, OmniReasoning, OmniReasoner, OmniSeek; DOI links on author and year). The Training and RL reward rows are left out for space.
+  - Section 7, PunctumOmni on EVA-Omni: an intro slide; "Codice, frame o prompt?" (7.1, 7 slides); letters and options (7.2, 2 slides); reliance (7.3, 3 slides); the overlap/miss split (4 slides).
+- Native tables, Italian text as in the highlights, Punctum3 rows in grey. Built from a script in the scratchpad that reshapes the table of slide `w14_pm2`.
+- If the highlights for sections 6–7 change, these slides must be updated too.
+
+### 2026-12-11 · 📊 Results — P1, P2 (one list vs two) and their-code determinism
+- P1 (101398, their wording, two lines) and P2 (101399, our JSON, one `evidence` field, e-ans): 1023/1027 each (4 prompt_too_long). D (101400, Punctum3, their code, first 200 questions): done.
+- 2×2 (Qwen3-Omni, our code, 1 FPS, evidence first), paired deltas with bootstrap over videos:
+  - lists, their wording (C → P1): Acc −0.7 n.s., IoU a +1.6*, B.G. +0.3 n.s.
+  - lists, our wording (P2 → a-v-ans): Acc −0.1 n.s., C.G. +1.1*, B.G. +0.7*, IoU a +2.8*, IoU v +2.0*.
+  - wording, one list (P2 → C): Acc +2.0*, grounding unchanged.
+  - wording, two lists (a-v-ans → P1): Acc +1.5 n.s., IoU a −1.3*, IoU v −2.0*.
+- Same audio and video interval even when asked for two: P1 82%, a-v-ans 78%.
+- Answer to the open question: C's higher accuracy comes from the wording, not from the single interval; two lists still localise better.
+- Determinism of their code: 200/200 raw outputs identical to the first 200 of punctum3_sft (same letter and interval). The mask runs are not rerun noise.
+- Table punctum_lists in highlights 7.1; determinism bullet in 7.3. punctum3_sft_limit200 is a check run, to delete.
+- Same day: highlights 7.1 "One list or two?" now shows the two prompts side by side (assets/punctum_prompts.html, from scripts/punctum_prompts.py: exact run templates, lines that differ between the one- and two-list versions marked). Subgroup line says Qwen3-Omni (not Punctum3). Note: "wording" also includes the decoding: their prompt is free generation, ours constrained JSON.

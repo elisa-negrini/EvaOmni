@@ -1,5 +1,4 @@
 """PunctumOmni (Punctum3-Omni-SFT) on EVA-Omni, next to Qwen3-Omni. Writes next to this folder:
-  assets/punctum_main.csv     Acc. / C.G. / B.G. / IoU / Hit per run
   assets/punctum_letters.csv  share of answers A-D and accuracy by position of the correct letter
 
 Runs (all 1027 questions, failed = 0, parser permissive, our scorer custom/score.py):
@@ -43,15 +42,6 @@ COLS = [("Acc.", "Acc."), ("C.G.", "C.G."), ("B.G.", "B.G."), ("IoU a", "IoU_a")
 
 
 def main():
-    rows = []
-    for label, setup, path in RUNS:
-        o = json.loads(path.read_text(encoding="utf-8"))["summary"]["permissive"]["Overall"]
-        rows.append([label, setup] + [f"{o[k]:.1f}" for _, k in COLS])
-    with (ASSETS / "punctum_main.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["model", "setup"] + [c for c, _ in COLS])
-        w.writerows(rows)
-
     # letters: their-code runs only (same prompt and options for both models)
     letters = []
     first = json.loads(RUNS[0][2].read_text(encoding="utf-8"))["questions"]
@@ -68,7 +58,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["", "answers A–D (%)", "Acc. when correct is A–D", "Acc. when correct is E–H"])
         w.writerows(letters)
-    for p in ("punctum_main.csv", "punctum_letters.csv"):
+    for p in ("punctum_letters.csv",):
         print((ASSETS / p).read_text(encoding="utf-8"))
 
 
