@@ -1,0 +1,74 @@
+job 101271 on todi.disi.unitn.it, 48 CPUs, gio 10 dic 2026, 17:42:06, CET
+== own-punctum3 gio 10 dic 2026, 17:42:06, CET
+own-punctum3: 100/1027
+own-punctum3: 200/1027
+own-punctum3: 300/1027
+own-punctum3: 400/1027
+own-punctum3: 500/1027
+own-punctum3: 600/1027
+own-punctum3: 700/1027
+own-punctum3: 800/1027
+own-punctum3: 900/1027
+own-punctum3: 1000/1027
+own-punctum3: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/own-punctum3, 1026 with a mask, placebo infeasible 0, mean masked frames 27.2, mean masked audio s 26.2
+== own-base gio 10 dic 2026, 17:53:37, CET
+own-base: 100/1027
+own-base: 200/1027
+own-base: 300/1027
+own-base: 400/1027
+own-base: 500/1027
+own-base: 600/1027
+own-base: 700/1027
+own-base: 800/1027
+own-base: 900/1027
+own-base: 1000/1027
+own-base: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/own-base, 1022 with a mask, placebo infeasible 0, mean masked frames 6.0, mean masked audio s 5.1
+== own-placebo-punctum3 gio 10 dic 2026, 18:04:47, CET
+own-placebo-punctum3: 100/1027
+own-placebo-punctum3: 200/1027
+own-placebo-punctum3: 300/1027
+own-placebo-punctum3: 400/1027
+own-placebo-punctum3: 500/1027
+own-placebo-punctum3: 600/1027
+own-placebo-punctum3: 700/1027
+own-placebo-punctum3: 800/1027
+own-placebo-punctum3: 900/1027
+own-placebo-punctum3: 1000/1027
+own-placebo-punctum3: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/own-placebo-punctum3, 979 with a mask, placebo infeasible 47, mean masked frames 14.7, mean masked audio s 13.7
+== own-placebo-base gio 10 dic 2026, 18:15:56, CET
+own-placebo-base: 100/1027
+own-placebo-base: 200/1027
+own-placebo-base: 300/1027
+own-placebo-base: 400/1027
+own-placebo-base: 500/1027
+own-placebo-base: 600/1027
+own-placebo-base: 700/1027
+own-placebo-base: 800/1027
+own-placebo-base: 900/1027
+own-placebo-base: 1000/1027
+own-placebo-base: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/own-placebo-base, 1018 with a mask, placebo infeasible 4, mean masked frames 5.5, mean masked audio s 4.6
+== gt gio 10 dic 2026, 18:27:50, CET
+gt: 100/1027
+gt: 200/1027
+gt: 300/1027
+gt: 400/1027
+gt: 500/1027
+gt: 600/1027
+gt: 700/1027
+gt: 800/1027
+gt: 900/1027
+gt: 1000/1027
+gt: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/gt, 1027 with a mask, placebo infeasible 0, mean masked frames 16.6, mean masked audio s 14.1
+== gt-placebo gio 10 dic 2026, 18:39:22, CET
+gt-placebo: 100/1027
+gt-placebo: 200/1027
+gt-placebo: 300/1027
+gt-placebo: 400/1027
+gt-placebo: 500/1027
+gt-placebo: 600/1027
+gt-placebo: 700/1027
+gt-placebo: 800/1027
+gt-placebo: 900/1027
+gt-placebo: 1000/1027
+gt-placebo: 1027 videos in /nfs/data_lambda/enegrini/tmp/punctum_masked/gt-placebo, 1015 with a mask, placebo infeasible 12, mean masked frames 15.4, mean masked audio s 12.8
+done gio 10 dic 2026, 18:51:13, CET

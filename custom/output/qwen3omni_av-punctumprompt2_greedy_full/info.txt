@@ -1,0 +1,60 @@
+EvaOmni run: qwen3omni_av-punctumprompt2_greedy_full
+Run P1: PunctumOmni's prompt with two evidence lines (Audio evidence, Visual evidence, then Answer), our pipeline, 1 FPS, full; vs run C = one vs two lists with the same wording
+
+[run]
+run_name                  : "qwen3omni_av-punctumprompt2_greedy_full"
+description               : "Run P1: PunctumOmni's prompt with two evidence lines (Audio evidence, Visual evidence, then Answer), our pipeline, 1 FPS, full; vs run C = one vs two lists with the same wording"
+started                   : "2026-12-11T11:55:17+01:00"
+command                   : "/nfs/data_lambda/enegrini/miniconda3/envs/av_env/bin/python custom/run_qwen_omni.py --run-name qwen3omni_av-punctumprompt2_greedy_full --input-mode av --decoding greedy --max-tokens 2048 --max-num-seqs 8 --batch-size 8 --prompt-style punctum2 --subset full --description 'Run P1: PunctumOmni'\"'\"'s prompt with two evidence lines (Audio evidence, Visual evidence, then Answer), our pipeline, 1 FPS, full; vs run C = one vs two lists with the same wording'"
+host                      : "coruscant"
+python                    : "3.12.13"
+gpus                      : ["0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB"]
+num_workers               : 1
+gpu_memory_utilization    : 0.8
+batch_size                : 8
+git_commit                : "a1f4d0eb9af0227d9b1a41b87a1853cece0f83a8"
+originals_unmodified      : true
+git_status_outside_custom : ""
+
+[settings]
+model                     : "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+model_revision            : "26291f793822fb6be9555850f06dfe95f2d7e695"
+engine                    : "vllm.LLM (offline, V1 engine, thinker only)"
+dtype                     : "bfloat16"
+library_versions          : {"vllm": "0.17.1", "torch": "2.10.0", "transformers": "4.57.6", "numpy": "2.2.6", "qwen-omni-utils": "0.0.9", "librosa": "0.11.0", "av": "17.0.0", "decord": "0.6.0"}
+annotation                : "data/test_file.json"
+annotation_sha256         : "b35ab6e7b34b59ea522278d16143ffc27674f1e8246f24673fa02a21df80144b"
+subset                    : "full"
+subset_n                  : 1027
+subset_qa_ids_sha256      : "c7027daa9dd1b806770f733c718a362ca52b5e588c98f1d939a9308bea8d4867"
+video_dir                 : "/nfs/data_lambda/enegrini/EvaOmni/data/resized_video"
+input_mode                : "av"
+use_audio_in_video        : true
+fps                       : 1.0
+video_frame_processing    : "qwen_omni_utils.process_mm_info defaults (image_patch_size=14, FPS clamp to all frames, bicubic resize to multiples of 28), then the HF Qwen3-Omni video processor inside vLLM (patch 16, merge 2)"
+time_encoding             : "vLLM 0.17.1 default second_per_grid_ts=2.0 s per temporal grid (temporal_patch_size=2 at 1 FPS) x position_id_per_seconds=13"
+system_prompt             : null
+message_order             : "video first, then question text"
+prompt_key                : "punctum_av_two"
+prompt_sha256             : "708cb836699cc2ce33627c6e5f411fc02b876fdc06c3c048037745903d1975c8"
+prompt_fill               : "punctum_prompt.AV_PROMPT_TWO.format(question=rec['question'], options=rec['options'], last_letter=<last option letter>) (PunctumOmni's build_av_prompt; answers are converted to our JSON by score.py)"
+decoding                  : "greedy"
+sampling_params           : {"temperature": 0.0, "max_tokens": 2048}
+seed                      : 1234
+seed_scheme               : "LLM(seed=seed) as in the model card, plus per-request SamplingParams(seed=sha256(f'{seed}-{qa_id}')) when sampling"
+max_model_len             : 65536
+limit_mm_per_prompt       : {"image": 0, "video": 1, "audio": 1}
+mm_processor_cache_gb     : 0
+mm_processor_cache_reason : "vLLM 0.17.1 bug: on a processor-cache hit the video item is None and Qwen3-Omni's _maybe_apply_prompt_updates then treats use_audio_in_video as False (assertion on the audio placeholder). Cache disabled; KV prefix caching stays on."
+enable_prefix_caching     : true
+max_num_seqs              : 8
+max_num_seqs_reason       : "vLLM 0.17.1 bug: merge_interleaved_embeddings (use_audio_in_video) separates video/audio embeddings by token counts only, which breaks when one engine step holds multimodal embeddings of >1 request. max_num_seqs=1 = one request per step (also makes greedy independent of batch composition)."
+long_video_policy         : "no truncation, no frame dropping: prompts longer than max_model_len are recorded as status=error (error_type=prompt_too_long) and score zero"
+stats_only                : false
+determinism               : {"batch_invariant": "VLLM_BATCH_INVARIANT=1 set in the worker before importing vLLM, attention_backend=FLASH_ATTN", "enforce_eager": "LLM(enforce_eager=True): no CUDA graphs, no torch.compile", "global_seeds": "in the worker, before importing vLLM: random/numpy/torch(.cuda) seeded with --seed, cudnn.deterministic=True, cudnn.benchmark=False, CUBLAS_WORKSPACE_CONFIG=:16:8, PYTHONHASHSEED=--seed (env vars inherited by vLLM's engine-core process)"}
+mm_merge_patch            : "custom/vllm_patch/evaomni_vllm_patch.py (vLLM general plugin, loaded via PYTHONPATH, EVAOMNI_MM_MERGE_PATCH=1): Qwen3-Omni embed_input_ids places vision embeddings at the non-audio multimodal positions and audio embeddings at the audio positions, each in list order, telling them apart by width (vision = hidden x (1 + deepstack)), instead of vLLM 0.17.1's global interleave check + count-based split, which mixes requests' video/audio when one step holds >1 request"
+
+Finished     : 2026-12-11T12:59:22+01:00  (this session 64.1 min; since first start 64.1 min)
+Questions    : 1027  succeeded 1023  failed 4 {'prompt_too_long': 4}
+
+Scored       : 2026-12-11T12:59:22+01:00  -> evaluation/

@@ -1,0 +1,85 @@
+EvaOmni evaluation: qwen3omni_av_greedy-json_full_order-e-ans
+Run P2: our video_audio prompt with ONE evidence list (copied to both streams by score.py) before the answer, --constrained json, 1 FPS, full; vs order a-v-ans = one vs two lists with our wording
+
+Model    : Qwen/Qwen3-Omni-30B-A3B-Instruct
+Subset   : full (n=1027)   decoding: greedy   input: av   seed: 1234
+Scored   : 2026-12-11T14:16:24+01:00
+Paper    : Table 2, Qwen3-Omni-Instruct-30B-A3B (all 1027 questions)
+Values in %. Failed or missing answers count 0. In brackets: ours - paper.
+
+                      Acc.          C.G.          B.G.      n
+PAPER
+  Level 1             28.6           5.1           0.6
+  Level 2             22.4           3.4           0.4
+  Level 3             22.2           2.4           0.1
+  Overall             25.2           4.0           0.4
+
+STRICT   (parsed 1020, unparsable 3, failed/missing 4)
+  Level 1      38.5 (+9.9)   13.5 (+8.4)    4.6 (+4.0)    436
+  Level 2      26.0 (+3.6)    8.4 (+5.0)    1.5 (+1.1)    438
+  Level 3      26.8 (+4.6)   10.2 (+7.8)    0.6 (+0.5)    153
+  Overall      31.5 (+6.3)   10.9 (+6.9)    2.7 (+2.3)   1027
+
+PERMISSIVE   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      38.5 (+9.9)   13.5 (+8.4)    4.6 (+4.0)    436
+  Level 2      26.0 (+3.6)    8.4 (+5.0)    1.5 (+1.1)    438
+  Level 3      26.8 (+4.6)   10.2 (+7.8)    0.6 (+0.5)    153
+  Overall      31.5 (+6.3)   10.9 (+6.9)    2.7 (+2.3)   1027
+
+PERMISSIVE, NO FREE TEXT   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      38.5 (+9.9)   13.5 (+8.4)    4.6 (+4.0)    436
+  Level 2      26.0 (+3.6)    8.4 (+5.0)    1.5 (+1.1)    438
+  Level 3      26.8 (+4.6)   10.2 (+7.8)    0.6 (+0.5)    153
+  Overall      31.5 (+6.3)   10.9 (+6.9)    2.7 (+2.3)   1027
+
+DIAGNOSTIC ONLY: permissive + timestamps without [] accepted   (parsed 1023, unparsable 0, failed/missing 4)
+  Level 1      38.5 (+9.9)   13.5 (+8.4)    4.6 (+4.0)    436
+  Level 2      26.0 (+3.6)    8.4 (+5.0)    1.5 (+1.1)    438
+  Level 3      26.8 (+4.6)   10.2 (+7.8)    0.6 (+0.5)    153
+  Overall      31.5 (+6.3)   10.9 (+6.9)    2.7 (+2.3)   1027
+
+GROUNDING DETAIL, over all questions (failed = 0): IoU_a / IoU_v = mean IoU x 100, not multiplied by correctness; R@0.3 = % with IoU >= 0.3; quadrants = % of questions, C = correct, G = both IoUs >= 0.5
+                                IoU_a    IoU_v  R@0.3_a  R@0.3_v      C,G     C,¬G     ¬C,G    ¬C,¬G
+  strict           Level 1       11.3     11.5     18.3     17.0      3.9     34.6      4.1     57.3
+  strict           Level 2        6.9      6.4      8.9      7.1      0.9     25.1      1.8     72.1
+  strict           Level 3        4.9      5.0      2.6      2.0      0.0     26.8      0.0     73.2
+  strict           Overall        8.5      8.4     12.0     10.5      2.0     29.4      2.5     66.0
+  permissive       Level 1       11.3     11.5     18.3     17.0      3.9     34.6      4.1     57.3
+  permissive       Level 2        6.9      6.4      8.9      7.1      0.9     25.1      1.8     72.1
+  permissive       Level 3        4.9      5.0      2.6      2.0      0.0     26.8      0.0     73.2
+  permissive       Overall        8.5      8.4     12.0     10.5      2.0     29.4      2.5     66.0
+  diag_no_brackets Level 1       11.3     11.5     18.3     17.0      3.9     34.6      4.1     57.3
+  diag_no_brackets Level 2        6.9      6.4      8.9      7.1      0.9     25.1      1.8     72.1
+  diag_no_brackets Level 3        4.9      5.0      2.6      2.0      0.0     26.8      0.0     73.2
+  diag_no_brackets Overall        8.5      8.4     12.0     10.5      2.0     29.4      2.5     66.0
+
+BASELINES (Acc.)
+  Level 1     always 'A'  11.7   chance  12.5
+  Level 2     always 'A'  27.4   chance  12.5
+  Level 3     always 'A'  17.0   chance  12.5
+  Overall     always 'A'  19.2   chance  12.5
+
+INTERVALS (descriptive; parser diag_no_brackets; custom/intervals.py). twins = IoU(pred audio, pred visual) >= 0.8; GT same = IoU(GT audio, GT visual) >= 0.8; GT separate = IoU <= 0.2; loop = >= 10 intervals or cut by max_tokens.
+  Shares in % of the 'evaluable' questions (output, both predicted lists non-empty, no loop); n, loops, eval, GT sep = counts; IoU p / IoU GT = mean IoU(audio, visual) of prediction / GT on the same questions.
+                   n loops  eval identical  twins GT same  excess GT sep twins|sep  IoU p IoU GT
+  Level 1        436     2   432     100.0  100.0    54.6   +45.4     48     100.0   1.00   0.72
+  Level 2        438    17   417     100.0  100.0    33.6   +66.4    145     100.0   1.00   0.50
+  Level 3        153    64    88     100.0  100.0     9.1   +90.9     54     100.0   1.00   0.23
+  Overall       1027    83   937     100.0  100.0    41.0   +59.0    247     100.0   1.00   0.57
+  Overall, loops included when their lists are readable (n 1020): twins 100.0, GT same 39.2, excess +60.8
+  Overall, evaluable questions only, diag_no_brackets parser (NOT the IoU_a / IoU_v above, which are over all questions): mean IoU x 100 pred_a-GT_a 8.6, pred_a-GT_v 8.5, pred_v-GT_v 8.5, pred_v-GT_a 8.6
+    pred: overlap 1.00, log2 len ratio a/v +0.00, video claimed a/v 0.008 / 0.008; GT: overlap 0.82, log2 len ratio a/v -0.46
+    twins with separate GT (n 247): anchoring, mean of IoU(P, GT_a) - IoU(P, GT_v) +0.003 (also depends on the GT lengths), mean of share of P inside GT_a - inside GT_v -0.038 (location only); P = union of the audio and visual prediction; P overlaps only GT_a 33, only GT_v 39, both 12, neither 163 questions
+    n intervals per question, pred a / pred v / GT a / GT v: {"1": 878, "2": 22, "3": 15, "4-9": 25, "10+": 83} / {"1": 878, "2": 22, "3": 15, "4-9": 25, "10+": 83} / {"1": 901, "2": 57, "3": 48, "4-9": 21} / {"1": 930, "2": 58, "3": 27, "4-9": 12}
+
+DIAGNOSTICS
+  answer sources (permissive): {"json_letter": {"n": 1023, "correct": 323}, "no_output": {"n": 4, "correct": 0}}
+  stop causes: {"natural_stop": 1023, "no_output": 4}
+  format, questions with: {"fully_well_formed": 980, "has_beyond_video_end": 40, "no_output_or_infer_error": 4, "has_zero_length": 3}
+  format, timestamps: {"strict_ok": 17954, "beyond_video_end": 3428, "zero_length": 6}
+  letters, overall counts:
+    gt                       {"A": 197, "B": 136, "C": 113, "D": 118, "E": 138, "F": 104, "G": 118, "H": 103}
+    strict                   {"A": 109, "B": 93, "C": 128, "D": 138, "E": 145, "F": 119, "G": 152, "H": 136, "none": 7}
+    permissive               {"A": 109, "B": 93, "C": 129, "D": 138, "E": 146, "F": 119, "G": 152, "H": 137, "none": 4}
+    permissive_no_free_text  {"A": 109, "B": 93, "C": 129, "D": 138, "E": 146, "F": 119, "G": 152, "H": 137, "none": 4}
+    diag_no_brackets         {"A": 109, "B": 93, "C": 129, "D": 138, "E": 146, "F": 119, "G": 152, "H": 137, "none": 4}

@@ -1,0 +1,3 @@
+job 101239 on todi.disi.unitn.it, 48 CPUs, gio 10 dic 2026, 16:38:53, CET
+== own-punctum3 gio 10 dic 2026, 16:38:53, CET
+slurmstepd: error: *** JOB 101239 ON todi.disi.unitn.it CANCELLED AT 2026-12-10T16:56:56 ***
