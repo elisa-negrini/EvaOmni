@@ -108,7 +108,7 @@ div.st-key-qbox {{ height: {TOP_ROW} !important; max-height: {TOP_ROW} !importan
 </style>"""
 
 
-def timeline(rows: list[dict], domain: tuple[float, float]):
+def timeline(rows: list[dict], domain: tuple[float, float], names: list[str] = ROWS, colors: list[str] = COLORS):
     """Bars at their real times; bars shorter than 0.5% of the visible span are drawn
     at that width so 1-2 s intervals stay visible (tooltip shows the real times).
     Rows with no interval say "none". The x axis is fixed to the domain (no zoom/pan:
@@ -118,14 +118,14 @@ def timeline(rows: list[dict], domain: tuple[float, float]):
     df["from"], df["to"] = df["start"].map(mmss), df["end"].map(mmss)
     df["seconds"] = (df["end"] - df["start"]).round(1)
     df["draw_end"] = df[["end"]].max(axis=1).clip(lower=df["start"] + 0.005 * (hi - lo))
-    empty = pd.DataFrame({"row": [r for r in ROWS if r not in set(df["row"])], "x": lo})
+    empty = pd.DataFrame({"row": [r for r in names if r not in set(df["row"])], "x": lo})
     x = alt.X("start:Q", scale=alt.Scale(domain=[lo, hi], nice=False, zero=False), title=None,
               axis=alt.Axis(labelExpr="timeFormat(datum.value * 1000, '%M:%S')", grid=True, tickCount=20))
-    y = alt.Y("row:N", sort=ROWS, scale=alt.Scale(domain=ROWS), title=None,
+    y = alt.Y("row:N", sort=names, scale=alt.Scale(domain=names), title=None,
               axis=alt.Axis(labelFontSize=13, labelLimit=200))
     bars = alt.Chart(df).mark_bar(height=20, cornerRadius=2, clip=True).encode(
         x=x, x2="draw_end:Q", y=y,
-        color=alt.Color("row:N", scale=alt.Scale(domain=ROWS, range=COLORS), legend=None),
+        color=alt.Color("row:N", scale=alt.Scale(domain=names, range=colors), legend=None),
         tooltip=["row", "from", "to", "seconds"])
     none = alt.Chart(empty).mark_text(align="left", dx=4, color="#9ca3af", fontStyle="italic").encode(
         x=alt.X("x:Q", scale=alt.Scale(domain=[lo, hi], nice=False, zero=False)), y=y, text=alt.value("none"))
@@ -769,8 +769,100 @@ def w_masking_effects(week, key):
     effects_section(masked_runs(), key=key)
 
 
+# ------------------------------------------------------------------ ::: punctum_grounded_wrong
+PUNCTUM_RESULTS = Path("/nfs/data_lambda/enegrini/PunctumOmni/results/evaomni")
+PG_ROWS = ["GT visual", "GT audio", "Punctum3"]
+PG_COLORS = ["#2563eb", "#ea580c", "#7c3aed"]  # GT visual blue, GT audio orange, Punctum3's one interval violet
+
+
+@st.cache_data
+def punctum_grounded_wrong(run: str) -> list[dict]:
+    """Questions of a PunctumOmni run (rescored with our scorer by custom/punctum_to_ours.py, parser
+    permissive) answered wrong, with IoU a / IoU v of its interval against the GT audio / visual evidence
+    (unions, custom/intervals.py) and their mean; sorted by the mean, best first."""
+    import intervals as iv
+    res = json.loads((PUNCTUM_RESULTS / run / "ours" / "results.json").read_text(encoding="utf-8"))
+    raw = load_outputs(PUNCTUM_RESULTS / run / "ours")
+    out = []
+    for q in res["questions"]:
+        if (q["scores"]["permissive"] or {}).get("Acc."):
+            continue
+        p = q["pred"]["permissive"] or {"answer": None, "audio": [], "visual": []}
+        a, v = (iv.iou(iv.union(p[m]), iv.union(q["gt"][m])) or 0.0 for m in ("audio", "visual"))
+        out.append({"qa": q["qa_id"], "answer": p.get("answer"), "interval": iv.union(p["visual"] or p["audio"]),
+                    "iou_a": a, "iou_v": v, "mean": (a + v) / 2,
+                    "raw": (raw.get(str(q["qa_id"])) or {}).get("raw_response_original", "")})
+    return sorted(out, key=lambda r: (-r["mean"], r["qa"]))
+
+
+def w_punctum_grounded_wrong(week, key, run="punctum3_sft", min_iou=0.3):
+    """Punctum3's wrong answers with mean IoU >= min_iou, best grounding first, one at a time: video with
+    its audio, question and options (correct / Punctum3's), GT evidence, Punctum3's interval, timeline.
+    Level filter and a slider that can only raise the IoU threshold."""
+    lo = float(min_iou)
+    allq = [r for r in punctum_grounded_wrong(run) if r["mean"] >= lo]
+    c1, c2, c3 = st.columns([1, 2, 2])
+    level = c1.selectbox("Level", ["all", 1, 2, 3], key=f"{key}_level")
+    thr = c2.slider("Mean IoU at least", lo, 1.0, lo, 0.05, key=f"{key}_thr")
+    zoom = c3.radio("Timeline", ["around the intervals", "whole video"], horizontal=True, key=f"{key}_zoom")
+    qs = [r for r in allq if r["mean"] >= thr and (level == "all" or ann[r["qa"]]["level"] == level)]
+    if not qs:
+        st.info("No question with these filters.")
+        return
+    ids = [r["qa"] for r in qs]
+    sk = f"{key}_qa"
+    if st.session_state.get(sk) not in ids:
+        st.session_state[sk] = ids[0]
+
+    def step(d: int):
+        st.session_state[sk] = ids[(ids.index(st.session_state[sk]) + d) % len(ids)]
+
+    n1, n2, n3 = st.columns([1, 4, 1])
+    n1.button("◀ prev", on_click=step, args=(-1,), width="stretch", key=f"{key}_prev")
+    n3.button("next ▶", on_click=step, args=(1,), width="stretch", key=f"{key}_next")
+    by = {r["qa"]: r for r in qs}
+    n2.selectbox("Question", ids, key=sk, label_visibility="collapsed",
+                 format_func=lambda q: f"{ids.index(q) + 1} of {len(ids)} · qa {q} · L{ann[q]['level']} · "
+                                       f"mean IoU {by[q]['mean']:.2f}")
+    r, rec = by[st.session_state[sk]], ann[st.session_state[sk]]
+
+    left, right = st.columns([1, 1])
+    with left:
+        st.video(str(REPO / "data" / "resized_video" / f"{rec['video_id']}.mp4"))
+    with right, st.container(height=430, border=True, key=f"{key}_q"):
+        st.markdown(f"**qa {r['qa']}** · L{rec['level']} · {rec['capability']} · video {rec['video_id']}")
+        st.markdown(rec["question"])
+        st.markdown(option_lines(rec["options"], rec["answer"], r["answer"])
+                    .replace("**pred ✗**", "**Punctum3 ✗**").replace("**GT**", "**correct**"))
+
+    st.markdown(f"**IoU a** {r['iou_a']:.2f} · **IoU v** {r['iou_v']:.2f} · **mean IoU** {r['mean']:.2f}")
+    lines = [f"**GT {m}** `{e['time']}` — {e['description']}" for m in ("audio", "visual") for e in rec["evidence"][m]]
+    lines.append("**Punctum3** " + (" ".join(f"`[{mmss(a)} - {mmss(b)}]`" for a, b in r["interval"]) or "no interval")
+                 + f" — raw output: `{r['raw'].strip().replace(chr(10), ' · ')}`")
+    st.markdown("  \n".join(lines))
+
+    rows = [{"row": f"GT {m}", "start": a, "end": b}
+            for m in ("visual", "audio") for a, b in (audio_mask.parse_time(e["time"]) for e in rec["evidence"][m])]
+    rows += [{"row": "Punctum3", "start": a, "end": b} for a, b in r["interval"]]
+    if zoom.startswith("around"):
+        a, b = min(x["start"] for x in rows), max(x["end"] for x in rows)
+        m = max(10.0, 0.15 * (b - a))
+        domain = (max(0.0, a - m), b + m)
+    else:
+        domain = (0.0, max(video_seconds(rec["video_id"]), max(x["end"] for x in rows)))
+    st.altair_chart(timeline(rows, domain, PG_ROWS, PG_COLORS), width="stretch")
+
+
+@st.cache_data
+def video_seconds(video_id: str) -> float:
+    import av
+    with av.open(str(REPO / "data" / "resized_video" / f"{video_id}.mp4")) as c:
+        return c.duration / 1e6
+
+
 WIDGETS = {"html": w_html, "image": w_image, "table": w_table, "runs_table": w_runs_table,
-           "effects": w_effects, "video": w_video, "run": w_run, "masking_effects": w_masking_effects}
+           "effects": w_effects, "video": w_video, "run": w_run, "masking_effects": w_masking_effects,
+           "punctum_grounded_wrong": w_punctum_grounded_wrong}
 
 
 def render_file(week: reports.Week, fname: str, empty_hint: str):
