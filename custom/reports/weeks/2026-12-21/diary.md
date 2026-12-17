@@ -43,8 +43,8 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Decision (user): only the bins; no correlation coefficients and no check for question difficulty in the highlights. So the section shows an association, not that grounding causes the right answer.
 - Code: `scripts/acc_by_iou.py` → assets/acc_by_iou_{mean,audio,video}.html, acc_by_iou.csv. Highlights section 3.
 
-### 2026-12-17 · 📊 Result — The model's clock: the written time gets imprecise after about 2 minutes
-- Goal: while summing up the core issues of Qwen3-Omni, separate two reasons for a wrong interval: looking at the wrong moment (search) or writing the wrong time (clock).
+### 2026-12-17 · 📊 Result — Timestamp imprecision: the written time gets imprecise after about 2 minutes
+- Goal: while summing up the core issues of Qwen3-Omni, separate two reasons for a wrong interval: looking at the wrong moment (search) or writing the wrong time (timestamp imprecision; "clock" in the script and asset names).
 - Runs (no new ones): `qwen3omni_av_greedy_full_lp`, `qwen3omni_av-keepev_greedy_full_lp`, `qwen3vl8b_v_greedy_full_lp`; PunctumOmni's code: `qwen3omni_base_fps1`, `punctum3_sft`.
 - Measure: distance in seconds between the predicted and the GT visual interval, by the minute where the GT starts; precise ≤ 2 s, right zone 2–60 s, far > 60 s (thresholds chosen by us). Only questions with one GT and one predicted interval (799 in both Qwen3-Omni runs), so loops and multi-interval GT (mostly level 3) are out.
 - Outcome, precise / right zone / far, GT at 0–2, 2–4, over 4 min:

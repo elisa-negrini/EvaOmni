@@ -62,18 +62,19 @@ The same, with the audio and the visual evidence taken separately:
 - **Few questions have good grounding,** above all for Qwen3-Omni: the two bottom rows are uncertain, and small differences between them should not be read.
 
 
-# 4. Can the model tell the time?
+# 4. Timestamp imprecision
 
-Does the model write the wrong interval because it looks at the wrong moment, or because it cannot tell what time it is?  
+Does the model write the wrong interval because it looks at the wrong moment, or because it writes the wrong timestamp for the right moment?  
+**Timestamp imprecision** = the model points to the right moment, but writes the wrong minutes and seconds.  
 **Distance** = seconds between the predicted and the GT visual interval (0 if they touch).  
 **GT starts at** = the minute of the video where the GT visual evidence starts.  
-**Only the GT evidence visible** = everything else is silent and black, but the video keeps its length: nothing to search, the model only has to write the time.  
+**Only the GT evidence visible** = everything else is silent and black, but the video keeps its length: nothing to search, the model only has to write the timestamp.  
 Each column sums to 100%.  
 Subgroup: Qwen3-Omni, video + audio, free output; the 799 questions with one GT and one predicted visual interval in both runs.
 
 ::: html assets/clock_omni.html height=auto
 
-- **The later the evidence, the less precise the time,** even when there is nothing else to look at: this is an error in telling the time, not in finding the evidence.
+- **The later the evidence, the less precise the timestamp,** even when there is nothing else to look at: this is timestamp imprecision, not an error in finding the evidence.
 - **With the whole video there is also a search error:** many intervals are far from the GT, and most of these disappear when only the GT is visible.
 - **Audio gives the same picture.**
 
