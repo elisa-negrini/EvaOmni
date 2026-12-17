@@ -1,0 +1,31 @@
+measure,IoU,model,questions,Acc. (%),CI low,CI high
+Mean IoU,0,Punctum3,615,19.8,16.7,23.2
+Mean IoU,0,Qwen3-Omni,766,25.1,21.9,28.1
+Mean IoU,0–0.3,Punctum3,251,22.7,17.7,27.8
+Mean IoU,0–0.3,Qwen3-Omni,170,27.1,19.9,34.3
+Mean IoU,0.3–0.5,Punctum3,75,34.7,23.4,46.4
+Mean IoU,0.3–0.5,Qwen3-Omni,28,39.3,21.1,58.6
+Mean IoU,≥ 0.5,Punctum3,86,34.9,24.2,46.1
+Mean IoU,≥ 0.5,Qwen3-Omni,63,39.7,27.7,51.7
+Mean IoU,all,Punctum3,1027,22.9,20.3,25.6
+Mean IoU,all,Qwen3-Omni,1027,26.7,23.8,29.4
+IoU a (audio),0,Punctum3,661,20.6,17.5,23.8
+IoU a (audio),0,Qwen3-Omni,818,25.7,22.6,28.6
+IoU a (audio),0–0.3,Punctum3,204,23.0,17.3,29.0
+IoU a (audio),0–0.3,Qwen3-Omni,109,22.9,15.1,31.5
+IoU a (audio),0.3–0.5,Punctum3,75,29.3,19.3,39.3
+IoU a (audio),0.3–0.5,Qwen3-Omni,28,35.7,17.4,54.5
+IoU a (audio),≥ 0.5,Punctum3,87,34.5,24.4,45.3
+IoU a (audio),≥ 0.5,Qwen3-Omni,72,40.3,29.0,52.2
+IoU a (audio),all,Punctum3,1027,22.9,20.3,25.6
+IoU a (audio),all,Qwen3-Omni,1027,26.7,23.8,29.4
+IoU v (video),0,Punctum3,661,19.4,16.4,22.6
+IoU v (video),0,Qwen3-Omni,815,25.2,22.0,28.1
+IoU v (video),0–0.3,Punctum3,190,22.6,16.3,28.9
+IoU v (video),0–0.3,Qwen3-Omni,121,28.9,20.7,37.4
+IoU v (video),0.3–0.5,Punctum3,78,34.6,24.3,45.2
+IoU v (video),0.3–0.5,Qwen3-Omni,32,43.8,25.9,60.6
+IoU v (video),≥ 0.5,Punctum3,98,37.8,27.9,48.2
+IoU v (video),≥ 0.5,Qwen3-Omni,59,33.9,23.2,45.1
+IoU v (video),all,Punctum3,1027,22.9,20.3,25.6
+IoU v (video),all,Qwen3-Omni,1027,26.7,23.8,29.4

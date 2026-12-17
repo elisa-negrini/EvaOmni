@@ -1,0 +1,7 @@
+input,GT starts at,questions,Precise (≤ 2 s),"Right zone, wrong time (2–60 s)",Far (> 60 s)
+Whole video,0–2 min,348,58.6,35.3,6.0
+Whole video,2–4 min,204,21.1,62.7,16.2
+Whole video,over 4 min,247,4.9,51.4,43.7
+Only the GT evidence visible,0–2 min,348,88.8,11.2,0.0
+Only the GT evidence visible,2–4 min,204,42.6,56.9,0.5
+Only the GT evidence visible,over 4 min,247,15.4,74.5,10.1

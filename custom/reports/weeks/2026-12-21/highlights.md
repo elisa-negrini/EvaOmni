@@ -11,33 +11,14 @@ Highlights of this week, written by hand. Markdown, plus one widget per line:
 Paths are relative to this folder. Full syntax: custom/reports/README.md
 -->
 
-# 1. Punctum3: right interval, wrong answer
+# 1. Punctum3: good grounding, wrong answer
 
 **Punctum3** = Punctum3-Omni-SFT, their code, ≤64 frames (run `punctum3_sft` of the 2026-12-14 week).  
-**Hit** = IoU ≥ 0.3 between Punctum3's interval and the GT audio or visual evidence.  
-**Subgroup** = questions with Hit and Acc. = 0: 141 of the 211 questions with Hit.  
-**Error type** = assigned by hand from the question, the options and the GT evidence descriptions; frames checked for the examples. One type per question.
+**IoU a / IoU v** = IoU of Punctum3's interval with the GT audio / visual evidence.  
+**Mean IoU** = (IoU a + IoU v) / 2.  
+Subgroup: questions answered wrong with mean IoU ≥ 0.3, 105 of 1027 (level 1: 55, level 2: 42, level 3: 8), best mean IoU first.
 
-::: table assets/punctum_hit_wrong_types.csv
-
-- **No single cause:** the errors spread over all types. The largest share is in the right scene, with an option that differs in one detail.
-- **Hard distractors:** Punctum3 picks the distractor closest in wording to the correct option much more often than chance. Qwen3-Omni gets few of these questions right, and often gives the same wrong letter.
-- **The 4-option format does not help here:** with 4 options Punctum3 is close to chance on these questions.
-- **Some items are flawed:** two options describe the same correct answer, or the GT evidence contradicts the GT answer. These are errors of the benchmark, not of the model.
-
-## Examples
-
-**Wrong speaker** (qa 789). "I don't own a private jet…": GT = the bearded man in the grey suit, who speaks at the start and end of the strip. Punctum3 = the curly-haired man with the red scarf, on screen for a moment.
-::: image assets/punctum_hw_qa789.png
-
-**Wrong detail** (qa 62). After "He's also at work": GT = boy in red t-shirt and blue shorts, another boy's back on the left. Punctum3 = the same scene with "black shorts". The shorts are dark navy.
-::: image assets/punctum_hw_qa62.png
-
-**Different event** (qa 395). When someone says "No" several times: GT = a hockey player smashes his phone screen. Punctum3 points to this clip, then answers "a cow attacks the campsite of two people".
-::: image assets/punctum_hw_qa395.png
-
-**Flawed item** (qa 254). "Yes, Australia…": GT = "bearded man wearing a black suit". Punctum3 = "man with messy curly hair and stubble, dark suit, red scarf, glass of wine". Both describe the man speaking here. The same happens in two other questions on this video (qa 205, 466).
-::: image assets/punctum_hw_qa254.png
+::: punctum_grounded_wrong run=punctum3_sft min_iou=0.3
 
 # 2. How much do the GT audio and visual evidence overlap?
 
@@ -57,3 +38,65 @@ Subgroup: all 1027 questions (every question has both an audio and a visual GT).
 - **The level decides:** in level 1 the two almost always share the same moment, in level 3 almost never.
 - **Separate GT are rare overall,** but common in levels 2 and 3.
 - **So one interval for both modalities** (Punctum3, or our model's identical audio and video intervals) fits most level-1 questions, but must miss one of the two GT where they are separate.
+
+
+# 3. Is the answer right more often when the grounding is good?
+
+**Punctum3** = Punctum3-Omni-SFT; **Qwen3-Omni** = the model it was fine-tuned from. Both with PunctumOmni's code and prompt, ≤64 frames, one interval written before the answer.  
+**IoU a / IoU v** = IoU of the predicted interval with the GT audio / visual evidence.  
+**Mean IoU** = (IoU a + IoU v) / 2.  
+**Acc.** = accuracy on the questions of that row only.  
+Subgroup: all 1027 questions, parser permissive. Hover a bar for the 95% CI.
+
+::: html assets/acc_by_iou_mean.html height=auto
+
+The same, with the audio and the visual evidence taken separately:
+
+::: html assets/acc_by_iou_audio.html height=auto
+
+::: html assets/acc_by_iou_video.html height=auto
+
+- **Accuracy is higher when the grounding is good, for both models:** it changes little below IoU 0.3 and is higher above it.
+- **Good grounding is not enough:** even with IoU ≥ 0.5 both models are wrong on most questions.
+- **Audio and video give the same picture.**
+- **Few questions have good grounding,** above all for Qwen3-Omni: the two bottom rows are uncertain, and small differences between them should not be read.
+
+
+# 4. Can the model tell the time?
+
+Does the model write the wrong interval because it looks at the wrong moment, or because it cannot tell what time it is?  
+**Distance** = seconds between the predicted and the GT visual interval (0 if they touch).  
+**GT starts at** = the minute of the video where the GT visual evidence starts.  
+**Only the GT evidence visible** = everything else is silent and black, but the video keeps its length: nothing to search, the model only has to write the time.  
+Each column sums to 100%.  
+Subgroup: Qwen3-Omni, video + audio, free output; the 799 questions with one GT and one predicted visual interval in both runs.
+
+::: html assets/clock_omni.html height=auto
+
+- **The later the evidence, the less precise the time,** even when there is nothing else to look at: this is an error in telling the time, not in finding the evidence.
+- **With the whole video there is also a search error:** many intervals are far from the GT, and most of these disappear when only the GT is visible.
+- **Audio gives the same picture.**
+
+The same for other models, whole video, precise intervals only:
+
+::: html assets/clock_models.html height=auto
+
+Subgroup: for each model, its questions with one GT and one predicted visual interval (counts per column on the right).
+
+- **It is not our pipeline:** PunctumOmni's code gives the same drop, and Punctum3 has it too.
+- **Qwen3-VL-8B hardly has it:** it is less precise at the start, but stays almost as precise later in the video.
+- **Possible reason, to be tested:** Qwen3-VL gets the seconds written as text between the frames, Qwen3-Omni only through the position encoding. The two models also differ in other ways.
+
+
+# 5. Does the model find the evidence in a long video?
+
+**Whole video** = the normal input.  
+**Only the GT evidence visible** = everything else silent and black, as in section 4.  
+**Video** rows = the questions sorted by the length of their video and split into four groups of about the same size.  
+Subgroup: Qwen3-Omni, free output, the 1023 questions answered in both runs, parser permissive.
+
+::: html assets/search_acc.html height=auto
+
+- **Showing only the evidence helps mostly in level 1,** less in level 2; in level 3 the difference is not significant.
+- **With the whole video, accuracy drops as the video gets longer; with only the evidence visible it does not:** this suggests that in long videos the model loses the evidence, not just that the questions are harder.
+- **Finding the evidence is not enough:** even with nothing else to look at, the model is wrong on more than half of the questions.
