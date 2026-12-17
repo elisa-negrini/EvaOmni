@@ -4,8 +4,8 @@ Writes next to this folder:
   assets/punctum_setup.csv     code / frames / prompt: which one changes Qwen3-Omni's numbers (1027 q.)
   assets/punctum_options.csv   option format: 8 options, 8 reversed, 4 options (GT + 3 random distractors)
   assets/punctum_reliance.csv  masking the model's own interval vs a placebo, and the GT evidence vs a placebo
-  assets/punctum_reliance_split.csv  the own-interval rows split by whether that interval overlaps the GT
-                                     (audio or visual evidence, before padding)
+  assets/punctum_reliance_split.csv  own interval, its placebo and GT evidence masked, split by whether the own
+                                     interval overlaps the GT (audio or visual evidence, before padding)
 Their code: PunctumOmni evaluation (transformers, greedy), results in ~/data/PunctumOmni/results/evaomni.
 Reliance questions (per model, the same for its 5 rows): own interval non-empty and both placebos feasible.
 Placebo = same masked lengths shifted by one random common shift (custom/pred_mask.py rules, pad 1 s).
@@ -63,14 +63,14 @@ STD = [("Acc.", "acc", 100, ".1f"), ("C.G.", "cg", 100, ".1f"), ("B.G.", "bg", 1
        ("IoU a", "ioua", 100, ".1f"), ("IoU v", "iouv", 100, ".1f"), ("Hit a", "hita", 100, ".1f"), ("Hit v", "hitv", 100, ".1f")]
 
 # 1. code / frames / prompt (Qwen3-Omni base, plus Punctum3 at 64 frames and 1 FPS)
-SETUP = [("Qwen3-Omni", "their code", "≤64", "one interval", "qwen3omni_base"),
-         ("Qwen3-Omni", "their code", "1 FPS", "one interval", "qwen3omni_base_fps1"),
-         ("Qwen3-Omni", "our code", "1 FPS", "one interval", "qwen3omni_av-punctumprompt_greedy_full"),
-         ("Qwen3-Omni", "our code", "1 FPS", "two lists, evidence first (JSON)", "qwen3omni_av_greedy-json_full_order-a-v-ans_lp"),
-         ("Qwen3-Omni", "our code", "1 FPS", "two lists (JSON)", "qwen3omni_av_greedy-json_full_lp"),
-         ("Qwen3-Omni", "our code", "1 FPS", "two lists (free)", "qwen3omni_av_greedy_full_lp"),
-         ("Punctum3", "their code", "≤64", "one interval", "punctum3_sft"),
-         ("Punctum3", "their code", "1 FPS", "one interval", "punctum3_sft_fps1")]
+SETUP = [("Qwen3-Omni", "theirs", "≤64", "theirs (1 int)", "qwen3omni_base"),
+         ("Qwen3-Omni", "theirs", "1 FPS", "theirs (1 int)", "qwen3omni_base_fps1"),
+         ("Qwen3-Omni", "ours", "1 FPS", "theirs (1 int)", "qwen3omni_av-punctumprompt_greedy_full"),
+         ("Qwen3-Omni", "ours", "1 FPS", "ours (2 int), JSON, evidence first", "qwen3omni_av_greedy-json_full_order-a-v-ans_lp"),
+         ("Qwen3-Omni", "ours", "1 FPS", "ours (2 int), JSON", "qwen3omni_av_greedy-json_full_lp"),
+         ("Qwen3-Omni", "ours", "1 FPS", "ours (2 int), free", "qwen3omni_av_greedy_full_lp"),
+         ("Punctum3", "theirs", "≤64", "theirs (1 int)", "punctum3_sft"),
+         ("Punctum3", "theirs", "1 FPS", "theirs (1 int)", "punctum3_sft_fps1")]
 rows = []
 for m, code, fr, prompt, run in SETUP:
     v = per_q(load(run), ALLQ)
@@ -146,21 +146,23 @@ for m, key, base in (("Punctum3", "punctum3", "punctum3_sft"), ("Qwen3-Omni", "b
         boot = [np.concatenate([gl[j] for j in rng.choice(len(gl), len(gl))]) for _ in range(2000)]
         ref = per_q(refall, S)
         cells = []
-        for suf in ("_mask-own", "_mask-own-placebo"):
+        for suf in ("_mask-own", "_mask-own-placebo", "_mask-gt", "_mask-gt-placebo"):
             v = per_q(load(base + suf), S)
             d = v["acc"] - ref["acc"]
             lo, hi = np.percentile([d[b].mean() for b in boot], [2.5, 97.5])
             chg = np.mean([a != b for a, b in zip(v["ans"], ref["ans"])]) * 100
             cells += [f"{d.mean() * 100:+.1f}{'*' if lo > 0 or hi < 0 else ''}", f"{chg:.1f}"]
-        rows.append([m, label, f"{len(S)}", f"{ref['acc'].mean() * 100:.1f}"] + cells)
+        print(f"{m}, own interval {label}: placebo of the GT mask, Δ Acc. {cells[6]}, answer changed {cells[7]}%")
+        rows.append([m, label, f"{len(S)}", f"{ref['acc'].mean() * 100:.1f}"] + cells[:6])
 write("punctum_reliance_split", ["model", "own interval", "questions", "Acc. whole video", "Δ Acc. own masked",
-                                 "answer changed (%) own masked", "Δ Acc. placebo", "answer changed (%) placebo"], rows)
+                                 "answer changed (%) own masked", "Δ Acc. placebo", "answer changed (%) placebo",
+                                 "Δ Acc. GT masked", "answer changed (%) GT masked"], rows)
 
 # 5. one list vs two lists, at fixed wording (Qwen3-Omni, our code, 1 FPS, evidence before the answer)
-LISTS = [("theirs (plain text)", "one interval", "qwen3omni_av-punctumprompt_greedy_full"),
-         ("theirs (plain text)", "two lines (audio, video)", "qwen3omni_av-punctumprompt2_greedy_full"),
-         ("ours (JSON)", "one list", "qwen3omni_av_greedy-json_full_order-e-ans"),
-         ("ours (JSON)", "two lists (audio, video)", "qwen3omni_av_greedy-json_full_order-a-v-ans_lp")]
+LISTS = [("theirs", "1 int", "qwen3omni_av-punctumprompt_greedy_full"),
+         ("theirs", "2 int", "qwen3omni_av-punctumprompt2_greedy_full"),
+         ("ours", "1 int", "qwen3omni_av_greedy-json_full_order-e-ans"),
+         ("ours", "2 int", "qwen3omni_av_greedy-json_full_order-a-v-ans_lp")]
 rows = []
 for wording, ev, run in LISTS:
     r = load(run)
@@ -168,4 +170,4 @@ for wording, ev, run in LISTS:
     same = np.mean([bool(p["audio"]) and iv.union(p["audio"]) == iv.union(p["visual"])
                     for p in ((r[q]["pred"][MODE] or {"audio": [], "visual": []}) for q in ALLQ)]) * 100
     rows.append([wording, ev] + [f"{v[k].mean() * s:{f}}" for _, k, s, f in STD[:5]] + [f"{same:.0f}"])
-write("punctum_lists", ["wording", "evidence", "Acc.", "C.G.", "B.G.", "IoU a", "IoU v", "same audio and video interval (%)"], rows)
+write("punctum_lists", ["prompt", "intervals", "Acc.", "C.G.", "B.G.", "IoU a", "IoU v", "same audio and video interval (%)"], rows)

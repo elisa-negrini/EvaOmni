@@ -77,7 +77,7 @@ In "Own predicted intervals masked" the mask is built on the reference's own int
 - **The model does not avoid the mask:** wherever the mask covers the evidence, a good part of the prediction still falls inside it, far above chance.
 - **Masking its own intervals does not move it away:** in about a third of the questions the new prediction lies almost entirely inside the zone just silenced and blacked out.
 - **Masking the evidence of one modality only changes little** compared with the intact input. The other modality is still intact there, so part of this can be justified.
-- **When only a small part is kept, the predictions do not move towards it:** with only the GT kept, the share in the masked part is about the same as without masking. With random segments kept, only the visual list moves somewhat towards the frames that are left.
+- **When only a small part is kept, few predictions fall exactly on it.** With only the GT kept they do move close to it, but here an interval a few seconds away counts as inside the mask. With random segments kept, only the visual list moves somewhat towards the frames that are left. *(Corrected 2026-12-17: it said that they do not move towards the part kept. Distances in seconds: 2026-12-21, section 4.)*
 - **The placebo is almost never hit**, so the effect does not come from the measure itself.
 
 
@@ -205,10 +205,8 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 
 # 6. Related work: TGR models that also use audio
 
-**TGR** = a model that points to the evidence in time and then answers, as in Yan et al.  
 **Single-turn** = it writes the interval(s) in its output, then the answer.  
-**Multi-turn** = it cuts a segment, watches and listens to it again, then answers.  
-**Reliance** = whether the answer really depends on the interval the model points to (Yan et al. measure it; none of the works below does).
+**Multi-turn** = it cuts a segment, watches and listens to it again, then answers.
 
 | | PunctumOmni | OmniVideo-R1 | OmniReasoning | OmniReasoner | OmniSeek (withdrawn) |
 |---|---|---|---|---|---|
@@ -222,30 +220,28 @@ Subgroup: the questions answered by both models, video-only prompt, parser permi
 | Paper | [Radman 2026](https://doi.org/10.48550/arXiv.2612.05855) | [Chen 2026](https://doi.org/10.48550/arXiv.2602.05847) | [Lin 2026](https://doi.org/10.48550/arXiv.2609.39490) | [Chen 2026](https://doi.org/10.48550/arXiv.2607.19339) | [Wang 2026](https://doi.org/10.48550/arXiv.2610.02181) (not read in full) |
 
 - **Audio-video TGRs exist, but they are few and all from 2026.** None of the TGRs analysed by Yan et al. takes the audio: they all work on video only.
-- **They fall into Yan's same two families:** single-turn and multi-turn.
+- **They fall into the two families Yan et al. had identified:** single-turn and multi-turn.
 - **Three of them start from Qwen3-Omni,** the model we test.
 - **None gives separate audio and video intervals in its output,** which is what our benchmark asks.
 - **None measures reliance as Yan et al. do:** whether audio-video models really use the interval they point to is still an open question.
-- **PunctumOmni already evaluates on EVA-Omni,** with our metrics: its one interval is copied to both the audio and the video list. The paper reports a higher EVA-Omni score for its Qwen3-Omni model than for Qwen3-Omni itself.
-- **Next step: test Punctum3-Omni-SFT on our setup,** first with its own code (to reproduce the paper), then in our pipeline with the E3 masking runs, to measure its reliance.
+- **PunctumOmni already evaluates on EVA-Omni,** with our metrics: its one interval is copied to both the audio and the video list. The paper reports higher grounding for its Qwen3-Omni model than for Qwen3-Omni itself: EVA-Omni "Mean" (mean audio-video IoU × correct answer) 3.5 vs 1.8.
 
 # 7. PunctumOmni on EVA-Omni
 
 **Punctum3-Omni-SFT** = Qwen3-Omni-30B-A3B-Instruct fine-tuned by PunctumOmni to write one evidence interval, then the answer (trained on 4-option questions).  
-**Their code** = PunctumOmni's own evaluation code (transformers, greedy), with their prompt.  
-**Our code** = our pipeline (vLLM, deterministic).  
-**One interval** = their prompt: "Evidence: [MM:SS - MM:SS]", then "Answer: X"; the interval is used as both the audio and the video list.  
-**Two lists** = our prompt, with separate audio and video interval lists (JSON or free output); by default the answer comes first, "evidence first" = audio list, video list, then the answer.  
+**Training data** = PunctumOmni's training set: audio-video questions with the answer and the evidence interval, generated with open-weight models from time-aligned audio and visual captions.  
+**Training** = full SFT for 1 epoch (learning rate 5e-6, batch 32), vision encoder frozen; video at 1 FPS with at most 64 frames, audio included.  
+**Output** = "Evidence: [MM:SS - MM:SS]", then "Answer: X": one interval, for audio and video together.  
+**Weights** = public on Hugging Face since 2026-12-09; their evaluation code already supports EVA-Omni.  
+**Code: theirs** = PunctumOmni's own evaluation code (transformers, greedy), with their prompt.  
+**Code: ours** = our pipeline (vLLM, deterministic).  
+**Prompt: theirs (1 int)** = their prompt: "Evidence: [MM:SS - MM:SS]", then "Answer: X"; the interval is used as both the audio and the video list.  
+**Prompt: ours (2 int)** = our prompt, with separate audio and video interval lists (JSON or free output); by default the answer comes first, "evidence first" = audio list, video list, then the answer.  
 **≤64 frames** = their default: at most 64 frames per video, about one every 6 s on our videos.  
 **1 FPS** = all frames at 1 FPS, as in our runs.  
 **IoU a / IoU v** = mean IoU of the predicted audio / video intervals with the GT, not multiplied by correctness.  
 **Hit a / Hit v** = % of questions with that IoU ≥ 0.3.  
 All runs scored with our scorer, parser permissive.
-
-**In short:**
-- Punctum3 localises better than Qwen3-Omni, but answers fewer questions right, partly because it prefers the first four letters.
-- Masking the interval Punctum3 points to changes its answer only when that interval covers the GT evidence: like plain Qwen3-Omni, it relies on the evidence, not on the interval it writes.
-- The best Qwen3-Omni accuracy so far is our code with their plain-text prompt, and it comes from the wording, not from asking for one interval; the best grounding is still our JSON prompt with two lists and the evidence first.
 
 ## 7.1 Code, frames or prompt?
 
@@ -253,17 +249,16 @@ Subgroup: all 1027 questions, failed answers count 0.
 
 ::: table assets/punctum_setup.csv highlight=Punctum3
 
-- **We reproduce the paper:** with their own scorer Punctum3's EVA-Omni "Mean" comes out close to the value in their paper.
-- **Frames explain most of the gap between their code and ours:** going from ≤64 frames to 1 FPS, with their code, raises Qwen3-Omni's accuracy and its grounding, both significantly.
-- **The engine matters less:** with the same frames and prompt, our code gives significantly higher accuracy, the same video grounding and slightly lower audio grounding.
-- **Their one-interval prompt gives the highest accuracy in our own pipeline,** significantly above our JSON and free-output runs.
-- **Its grounding is not better than our evidence-first JSON prompt:** it beats our default prompts (answer first), but our two lists with the evidence first localise as well or better.
-- **Punctum3 localises better than Qwen3-Omni in every setup,** on video most of all, but answers fewer questions right.
+- **We reproduce the paper.**
+- **Frames explain most of the gap between their code and ours:** going from ≤64 frames to 1 FPS raises accuracy and grounding.
+- **Their prompt gives the highest accuracy in our own pipeline.**
+- **The grounding with their prompt is not better than our JSON prompt with the evidence first.**
+- **Punctum3 localises better than Qwen3-Omni in every setup,** but its accuracy is lower.
 - **More frames do not help Punctum3:** at 1 FPS its accuracy and grounding do not change significantly; it was trained with ≤64 frames.
 
-**One list or two?** Only the wording and the number of interval lists change.  
-**Their wording** = their plain-text prompt, asking for one "Evidence:" line, or for an "Audio evidence:" and a "Visual evidence:" line.  
-**Our wording** = our JSON prompt, with one "evidence" field, or separate audio and video fields.  
+**One list or two?** Only the prompt and the number of intervals change.  
+**theirs** = their plain-text prompt, asking for one "Evidence:" line (1 int), or for an "Audio evidence:" and a "Visual evidence:" line (2 int).  
+**ours** = our JSON prompt, with one "evidence" field (1 int), or separate audio and video fields (2 int).  
 **Same audio and video interval** = % of questions where the audio and video predictions are identical and not empty.  
 The two prompts, each in its one-list version, with the lines that change for two lists:
 
@@ -273,11 +268,11 @@ Subgroup: Qwen3-Omni (not Punctum3), our code, 1 FPS, evidence always written be
 
 ::: table assets/punctum_lists.csv
 
-- **The number of lists does not change accuracy,** with either wording.
-- **The wording does:** with one list, their plain-text prompt is significantly more accurate than our JSON; with two lists the gap is smaller and not significant.
-- **Two lists localise better, mostly with our JSON wording:** there both IoUs and B.G. rise significantly; with their wording only the audio IoU does.
-- **Even when asked for two lists, the model mostly writes the same interval for audio and video.**
-- **So their prompt's higher accuracy comes from how it is written, not from the single interval; for grounding, two lists with the evidence first remain the best choice.**
+- **The number of intervals does not change accuracy,** with either prompt.
+- **The prompt does:** with 1 int, their prompt is more accurate than ours; with 2 int the gap is smaller and not significant.
+- **2 int localise better, mostly with our prompt:** there both IoUs and B.G. rise; with their prompt only the audio IoU does.
+- **Even when asked for 2 int, the model mostly writes the same interval for audio and video.**
+- **So their prompt's higher accuracy comes from how it is written, not from the single interval; for grounding, our prompt with 2 int and the evidence first remains the best choice.**
 
 ## 7.2 Why is Punctum3's accuracy low compared to its grounding?
 
@@ -285,21 +280,21 @@ Subgroup: their code, ≤64 frames, all 1027 questions.
 
 ::: table assets/punctum_letters.csv
 
+- **Punctum3 answers A–D far more often than the correct letters would justify;** plain Qwen3-Omni does not.
+- **Punctum3 gets right mostly the questions whose correct letter is A–D,** while Qwen3-Omni is equally accurate on both halves.
+
 **Reversed order** = the same 8 options listed from H to A (the correct letter changes accordingly).  
 **4 options** = the correct option plus 3 random distractors, the correct letter drawn uniformly from A–D (Punctum3's training format). Chance is 25%, not 12.5%, so accuracy rises for both models: compare the two models within the same format, not the 4-option rows with the 8-option rows.
 
 ::: table assets/punctum_options.csv highlight=Punctum3
 
-- **Punctum3 prefers the first four positions:** it answers A–D far more often than the correct letters would justify, and when the options are reversed the questions it gets right swap sides with them. Plain Qwen3-Omni has no such preference.
+- **With the options reversed the preference stays:** Punctum3 still answers A–D far more often than Qwen3-Omni, and the questions it gets right swap sides with the options.
 - **The letter preference is not the whole story:** if the format mismatch alone explained the gap, Punctum3 would catch up with Qwen3-Omni in its own training format. With 4 options it is still significantly less accurate, while its video intervals stay clearly better.
 
 ## 7.3 Does Punctum3 use the interval it points to?
 
-**Own interval masked** = the interval the model wrote on the whole video (pad 1 s) made silent and black, then the question asked again.  
-**GT evidence masked** = the same for the GT audio and video evidence.  
-**Placebo** = the same masked lengths moved elsewhere in the video by one random shift.  
+**Masks** = the masked part is made black and silent.  
 **Answer changed** = % of questions whose answer letter differs from the whole-video answer.  
-**Whole video (reference)** = the same runs as in 7.1 and 7.2, on this subgroup only.  
 Audio and frames are masked together, since Punctum gives one interval for both.  
 Subgroup: their code, ≤64 frames; per model, the questions where its own interval and both placebos exist. In brackets the difference from the whole video; * = 95% CI (bootstrap over videos) excludes 0.
 
@@ -307,7 +302,7 @@ Subgroup: their code, ≤64 frames; per model, the questions where its own inter
 
 - **Masking the GT evidence hurts both models much more than its placebo:** both really use the evidence.
 - **Masking their own interval hurts less than masking the GT,** and for plain Qwen3-Omni the accuracy drop is not significant. Its intervals are shorter, so it loses less video.
-- **The placebos change few answers and barely move accuracy,** so the effect comes from where the mask is, not from masking as such.
+- **The placebos change few answers and barely move accuracy.**
 
 Split by whether the own interval overlaps the GT evidence (same questions and runs as above):
 
@@ -315,6 +310,7 @@ Split by whether the own interval overlaps the GT evidence (same questions and r
 
 - **When the own interval covers the GT, masking it costs a lot, for both models.**
 - **When it misses the GT, masking it does not lower accuracy,** and changes only a few more answers than the placebo.
-- **So Punctum3 relies on the evidence, not on the interval it writes:** the fine-tuning made its intervals land on the GT more often, but when they are wrong the answer comes from somewhere else, as for plain Qwen3-Omni.
+- **Masking the GT costs accuracy even when the own interval misses it,** for both models: they use the evidence also when they point elsewhere.
+- **So Punctum3 relies on the evidence, not on the interval it writes,** as plain Qwen3-Omni: the fine-tuning only made its intervals land on the GT more often. A wrong interval does not mean that the model looked at the wrong moment: it may have written the wrong time (2026-12-21, section 4). *(Corrected 2026-12-17: it said that with a wrong interval the answer comes from somewhere else; the two "GT masked" columns are new.)*
 - **Their code repeats itself:** rerunning Punctum3 on the first 200 questions gave identical outputs, so these differences are not rerun noise.
 - **Limit:** with ≤64 frames a mask of a few seconds removes only one or two frames, so these runs measure mostly the audio.

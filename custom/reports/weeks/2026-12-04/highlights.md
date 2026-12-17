@@ -99,4 +99,4 @@ Replacement: silence for audio, black frames for video, ± 1 s.
 
 - **The evidence alone is enough, and better than the whole video:** the rest of the video seems to distract the model.
 - **The two modalities complement each other, as EvaOmni intends:** the video evidence alone is as good as the whole video, the audio evidence alone is barely above the floor, together they are clearly better.
-- **Even when the evidence is all that is left, the model barely points at it:** its video intervals move a little towards the evidence, its audio intervals do not, and both stay far from the GT.
+- **When the evidence is all that is left, the model points near it, but rarely on it:** the intervals move close to the evidence, and IoU and Hit hardly show it because a near miss counts as zero. *(Corrected 2026-12-17: it said that the model barely points at it. Distances in seconds: 2026-12-21, section 4.)*
