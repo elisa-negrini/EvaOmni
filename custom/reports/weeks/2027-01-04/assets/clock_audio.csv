@@ -1,0 +1,10 @@
+model,GT starts at,questions,Precise (≤ 2 s),"Right zone, wrong time (2–60 s)",Far (> 60 s)
+"Qwen3-Omni, our code",0–2 min,363,66.1,27.8,6.1
+"Qwen3-Omni, our code",2–4 min,211,21.3,67.3,11.4
+"Qwen3-Omni, our code",over 4 min,251,2.8,55.4,41.8
+"Qwen3-Omni, PunctumOmni's code, 1 FPS",0–2 min,389,62.7,30.8,6.4
+"Qwen3-Omni, PunctumOmni's code, 1 FPS",2–4 min,236,24.6,63.1,12.3
+"Qwen3-Omni, PunctumOmni's code, 1 FPS",over 4 min,276,6.2,54.0,39.9
+"Punctum3, PunctumOmni's code, ≤64 frames",0–2 min,389,67.6,24.7,7.7
+"Punctum3, PunctumOmni's code, ≤64 frames",2–4 min,237,29.1,56.5,14.3
+"Punctum3, PunctumOmni's code, ≤64 frames",over 4 min,276,10.1,43.8,46.0
