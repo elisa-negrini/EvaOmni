@@ -58,3 +58,33 @@ Each column sums to 100%.
 Subgroup: the 799 questions with one GT and one predicted interval in both modalities.
 
 - **The two intervals are mostly right or wrong together:** cases where only one is precise are few.
+
+
+# 3. Does it matter where the evidence is, in short and long videos alike?
+
+**GT starts at** = the minute of the video where the GT visual evidence starts.  
+**Colour** = length of the whole video.  
+**n** = number of questions in each bar.  
+**Black lines** = 95% confidence interval.  
+Qwen3-Omni, our code, video + audio, free output.
+
+**Accuracy**
+
+Subgroup: the 927 answered questions with one GT visual interval (few are level 3).
+
+::: html assets/position_acc.html height=auto
+
+- **We see no effect of the position on the accuracy:** no clear trend, for any video length.
+- **Longer videos are a bit harder,** wherever the evidence is. The single bars are uncertain: this shows only with all the questions together.
+
+**Grounding**
+
+**Precise** = the predicted visual interval is at most 2 seconds from the GT.  
+Subgroup: the 827 of those questions that also have one predicted visual interval.
+
+::: html assets/position_grounding.html height=auto
+
+- **The later the evidence, the worse the grounding, for every video length.**
+- **It is mostly the position that counts, not the length:** when the evidence is in the first 2 minutes, short and long videos do equally well.
+
+Not drawn: evidence at 4–6 min in videos under 5 min (7 questions).

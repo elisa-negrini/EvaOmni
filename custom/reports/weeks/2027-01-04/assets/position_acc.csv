@@ -1,0 +1,13 @@
+GT starts at,video length,questions,%,95% CI low,95% CI high
+0–2 min,under 5 min,150,36.0,28.8,43.9
+0–2 min,5–8.5 min,150,32.7,25.7,40.5
+0–2 min,over 8.5 min,99,27.3,19.5,36.8
+2–4 min,under 5 min,70,34.3,24.2,46.0
+2–4 min,5–8.5 min,105,26.7,19.1,35.8
+2–4 min,over 8.5 min,63,23.8,15.0,35.6
+4–6 min,under 5 min,7,57.1,25.0,84.2
+4–6 min,5–8.5 min,82,32.9,23.7,43.7
+4–6 min,over 8.5 min,61,26.2,16.8,38.4
+6–8 min,5–8.5 min,43,30.2,18.6,45.1
+6–8 min,over 8.5 min,54,29.6,19.1,42.8
+over 8 min,over 8.5 min,43,18.6,9.7,32.6

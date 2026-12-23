@@ -35,3 +35,15 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - Limit: only for runs that predict both. PunctumOmni's code gives one interval for both modalities, so there it is one prediction against two GTs.
 - Decision (user): both tables in the highlights, section 1; the joint one only for Qwen3-Omni, our code. Not merged into one interval or one average distance, which would hide which of the two is wrong.
 - Code: same script → assets/clock_audio.{html,csv}, clock_joint.{html,csv}.
+
+### 2026-12-23 · 📊 Result — Accuracy and grounding by position of the evidence and video length
+- Goal (supervisor's request): one bin per position of the evidence, one colour per video length, to see whether the accuracy varies consistently.
+- Runs (no new ones): `qwen3omni_av_greedy_full_lp`.
+- Measure: position = minute where the GT visual evidence starts (user's choice: minutes, not % of the video); length in 3 groups (under 5, 5–8.5, over 8.5 min; bounds chosen by us). Only one GT visual interval, which leaves out 97 questions, 95 of them level 3. Accuracy on the 927 answered; grounding (precise ≤ 2 s) on the 827 that also have one predicted visual interval.
+- Outcome, linear fit on position and length together, points per minute, 95% CI by bootstrap over videos:
+  - accuracy: later evidence -0.1 [-1.3, +1.1], longer video -1.7 [-2.9, -0.5];
+  - grounding: later evidence -9.3 [-10.6, -8.0], longer video +1.4 [+0.1, +2.7].
+- Reading: grounding drops with the position in all the length groups, and at 0–2 min it is the same for short and long videos. Accuracy shows no trend with the position; it is somewhat lower in longer videos.
+- Limits: the fit is linear, while the grounding drop is not (it is near 0 from 4 min on). The CIs of the single accuracy bars overlap. Under 5 min there are only two bins: the 4–6 min group has 7 questions (4 for grounding) and is only in the csv.
+- Whiskers in the charts: 95% Wilson interval, which ignores that some questions share a video.
+- Code: `scripts/position_by_length.py` → assets/position_{acc,grounding}.{html,csv}. Highlights section 3.
