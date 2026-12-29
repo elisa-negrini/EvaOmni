@@ -1,0 +1,6 @@
+video,what,n,p5,q1,median,q3,p95
+Original and A,GT,831,13,62,139,268,463
+Original and A,"Model, original",831,6,60,134,235,425
+Original and A,"Model, A",831,1,53,125,208,420
+"B, everything shuffled",GT,831,17,89,178,294,519
+"B, everything shuffled","Model, B",831,0,72,145,235,414

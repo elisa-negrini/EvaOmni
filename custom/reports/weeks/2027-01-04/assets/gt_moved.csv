@@ -1,0 +1,7 @@
+questions,n,GT evidence,IoU audio,IoU visual,C.G.,Accuracy,Accuracy level 1,Accuracy level 2,Accuracy level 3
+All questions,1027,In the first minute,19.4,11.3,14.1,31.5,39.2,25.6,26.1
+All questions,1027,Where it was (original video),8.3,6.1,6.9,29.6,36.5,24.4,24.8
+All questions,1027,In the last minute,1.2,1.3,2.0,27.3,30.3,24.4,26.8
+Without position / order questions,928,In the first minute,20.3,11.9,15.3,33.0,39.7,28.2,24.2
+Without position / order questions,928,Where it was (original video),8.6,6.2,7.4,30.7,36.4,26.5,23.4
+Without position / order questions,928,In the last minute,1.2,1.4,2.1,27.6,30.4,25.7,23.4

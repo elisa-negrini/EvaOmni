@@ -58,6 +58,7 @@ lists in `[a, b]`; values with spaces in quotes). `<!-- comments -->` are not sh
 | `::: effects baseline=run_a runs=[run_b, run_c] parser=permissive` | Δ vs baseline with paired McNemar, and Acc. by level (no `parser` = a selector) |
 | `::: video run=run_name qa_id=123 audio=model zoom=intervals` | one question: video, question box, timeline. `audio=original` plays the unmasked track; `zoom=whole` the whole video |
 | `::: run run_a run_b` | buttons that open the runs in the explorer |
+| `::: shuffled_examples assets/shuffled_examples.json` | examples of the shuffled runs: original, A and B side by side, with the strip of the pieces (`scripts/shuffled_examples.py` of 2027-01-04) |
 | `::: masking_effects` | the audio-masking analysis of the masked-runs page |
 
 HTML charts: keep them self-contained, so they still open months later. Load the libraries from

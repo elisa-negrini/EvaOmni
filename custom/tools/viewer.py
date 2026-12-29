@@ -860,9 +860,81 @@ def video_seconds(video_id: str) -> float:
         return c.duration / 1e6
 
 
+# ------------------------------------------------------------------ ::: shuffled_examples
+SHUFFLED = [("original", "Original video"), ("gtfixed", "A · GT in place, rest shuffled"), ("all", "B · everything shuffled")]
+_RAMP = ((214, 239, 233), (8, 72, 62))  # start -> end of the original video, one hue
+
+
+def _ramp(x: float) -> str:
+    return "rgb(" + ",".join(str(round(a + (b - a) * x)) for a, b in zip(*_RAMP)) + ")"
+
+
+def shuffled_strip(v: dict, seconds: float) -> str:
+    """The video as pieces of 10 s coloured by their place in the original video; under it GT and predicted intervals."""
+    pc = lambda t: 100 * min(t, seconds) / seconds  # noqa: E731
+    row = lambda name, inner, cls="": f"<div class='r {cls}'><span>{name}</span><div class='t'>{inner}</div></div>"  # noqa: E731
+    pieces = "".join(
+        f"<i title='now {mmss(a)[:5]}–{mmss(b)[:5]}, in the original from {mmss(o)[:5]}' "
+        f"style='left:{pc(a):.2f}%;width:{pc(b) - pc(a):.2f}%;background:{_ramp(o / seconds)}'></i>" for a, b, o in v["pieces"])
+    html = [row("Video", pieces, "p")]
+    for who, name, colour in (("gt", "GT", "#257de0"), ("pred", "Model", "#f47230")):
+        for m in ("visual", "audio"):
+            bars = "".join(f"<i title='{name} {m} {mmss(a)[:5]}–{mmss(b)[:5]}' style='left:min({pc(a):.2f}%,calc(100% - 4px));"
+                           f"width:max(4px,{pc(b) - pc(a):.2f}%);background:{colour}'></i>" for a, b in v[who][m])
+            html.append(row(f"{name} {m}", bars or "<em>none</em>"))
+    ends = f"<div class='r'><span></span><div class='x'><b>00:00</b><b>{mmss(seconds / 2)[:5]}</b><b>{mmss(seconds)[:5]}</b></div></div>"
+    return ("""<html><head><style>:root{--fg:#191919;--muted:#666;--bg:#fff;--track:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--fg:#efefef;--muted:#9c9c9c;--bg:#0e1117;--track:#1c222b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:12px system-ui,sans-serif}
+.r{display:flex;align-items:center;margin-bottom:3px}.r>span{width:78px;flex:none}
+.t{position:relative;flex:1;height:12px;background:var(--track);overflow:hidden}.p .t{height:22px}
+.t i{position:absolute;top:0;bottom:0;box-sizing:border-box}.p i{border-right:1px solid var(--bg)}
+em{position:absolute;left:4px;font-size:11px;line-height:12px;color:var(--muted)}
+.x{flex:1;display:flex;justify-content:space-between;color:var(--muted)}.x b{font-weight:400}</style></head><body>"""
+            + "".join(html) + ends + "</body></html>")
+
+
+def w_shuffled_examples(week, path, key):
+    """Example questions with the original and the shuffled videos side by side, a strip with the pieces under each.
+    Data and videos: scripts/shuffled_examples.py of the week."""
+    ex = json.loads(_asset(week, path).read_text(encoding="utf-8"))
+    sk = f"{key}_i"
+
+    def step(d: int):
+        st.session_state[sk] = (st.session_state.get(sk, 0) + d) % len(ex)
+
+    n1, n2, n3 = st.columns([1, 4, 1])
+    n1.button("◀ prev", on_click=step, args=(-1,), width="stretch", key=f"{key}_prev")
+    n3.button("next ▶", on_click=step, args=(1,), width="stretch", key=f"{key}_next")
+    i = n2.selectbox("Example", range(len(ex)), key=sk, label_visibility="collapsed", format_func=lambda i: (
+        f"{i + 1} of {len(ex)} · {ex[i]['group']} · qa {ex[i]['qa_id']} · L{ex[i]['level']} · video {ex[i]['video_id']}"))
+    e, rec = ex[i], ann[ex[i]["qa_id"]]
+    st.markdown(f"**QUESTION:** **{rec['question']}**")
+    options = {line[:1]: line for line in rec["options"].splitlines()}
+    st.markdown(f"Correct answer: **{options.get(rec['answer'], rec['answer'])}**")
+    for col, (mode, name) in zip(st.columns(3), SHUFFLED):
+        v = e["versions"][mode]
+        with col:
+            st.markdown(f"**{name}**")
+            video = (REPO / "data/resized_video" / f"{e['video_id']}.mp4" if mode == "original"
+                     else CUSTOM / "media/shuffle_examples" / f"qa{e['qa_id']}_{mode}.mp4")
+            if video.exists():
+                st.video(str(video))
+            else:
+                st.info(f"Video not on this machine: run {week.name}/scripts/shuffled_examples.py")
+            components.html(shuffled_strip(v, e["seconds"]), height=108)
+            st.markdown(f"Model: {'✅' if v['right'] else '❌'} {options.get(v['answer'], v['answer'] or 'no answer')}")
+    with st.expander("All the options and the GT evidence"):
+        st.markdown(option_lines(rec["options"], rec["answer"], None))
+        for m in ("visual", "audio"):
+            for x in rec["evidence"][m]:
+                st.markdown(f"**{m}** `{x['time']}` (original video) — {x['description']}")
+
+
 WIDGETS = {"html": w_html, "image": w_image, "table": w_table, "runs_table": w_runs_table,
            "effects": w_effects, "video": w_video, "run": w_run, "masking_effects": w_masking_effects,
-           "punctum_grounded_wrong": w_punctum_grounded_wrong}
+           "punctum_grounded_wrong": w_punctum_grounded_wrong,
+           "shuffled_examples": w_shuffled_examples}
 
 
 def render_file(week: reports.Week, fname: str, empty_hint: str):
