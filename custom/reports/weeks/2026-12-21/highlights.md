@@ -62,20 +62,17 @@ The same, with the audio and the visual evidence taken separately:
 - **Few questions have good grounding,** above all for Qwen3-Omni: the two bottom rows are uncertain, and small differences between them should not be read.
 
 
-# 4. Timestamp imprecision
+# 4. Grounding and where the evidence starts in the video
 
-Does the model write the wrong interval because it looks at the wrong moment, or because it writes the wrong timestamp for the right moment?  
-**Timestamp imprecision** = the model points to the right moment, but writes the wrong minutes and seconds.  
 **Distance** = seconds between the predicted and the GT visual interval (0 if they touch).  
 **GT starts at** = the minute of the video where the GT visual evidence starts.  
-**Only the GT evidence visible** = everything else is silent and black, but the video keeps its length: nothing to search, the model only has to write the timestamp.  
+**Only the GT evidence visible** = everything else is silent and black, but the video keeps its length.  
 Each column sums to 100%.  
 Subgroup: Qwen3-Omni, video + audio, free output; the 799 questions with one GT and one predicted visual interval in both runs.
 
 ::: html assets/clock_omni.html height=auto
 
-- **The later the evidence, the less precise the timestamp,** even when there is nothing else to look at: this is timestamp imprecision, not an error in finding the evidence.
-- **With the whole video there is also a search error:** many intervals are far from the GT, and most of these disappear when only the GT is visible.
+- **The earlier the GT evidence starts, the better the grounding,** with the whole video and with only the GT visible.
 - **Audio gives the same picture.**
 
 The same for other models, whole video, precise intervals only:
@@ -84,9 +81,8 @@ The same for other models, whole video, precise intervals only:
 
 Subgroup: for each model, its questions with one GT and one predicted visual interval (counts per column on the right).
 
-- **It is not our pipeline:** PunctumOmni's code gives the same drop, and Punctum3 has it too.
-- **Qwen3-VL-8B hardly has it:** it is less precise at the start, but stays almost as precise later in the video.
-- **Possible reason, to be tested:** Qwen3-VL gets the seconds written as text between the frames, Qwen3-Omni only through the position encoding. The two models also differ in other ways.
+- **The same with PunctumOmni's code and for Punctum3.**
+- **Qwen3-VL-8B hardly has it:** less precise at the start, almost as precise later in the video.
 
 
 # 5. Does the model find the evidence in a long video?

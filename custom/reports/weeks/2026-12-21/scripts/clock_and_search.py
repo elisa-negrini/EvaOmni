@@ -189,6 +189,14 @@ h += [f"<td{gap(i, j)}>{len(v[n][j])}</td>" for i, n in enumerate(v) for j in ra
 write("clock_omni", h, [["input", "GT starts at", "questions", *OUTCOMES]]
       + [[n, lab, len(v[n][j]), *(f"{p:.1f}" for p in res[n][j])] for n in v for j, (lab, *_) in enumerate(BINS)])
 
+p = models["Punctum3, PunctumOmni's code, ≤64 frames"]  # same chart as clock_omni, whole video only
+h = ["<tr><th></th><th colspan=3>Whole video</th></tr><tr><th>GT starts at</th>"] + [f"<th>{lab}</th>" for lab, *_ in BINS] + ["</tr>"]
+for o, lab in enumerate(OUTCOMES):
+    h += [f"<tr><td class='l'>{lab}</td>"] + [cell(outcome(b)[o], COL[0], .8, 125) for b in p] + ["</tr>"]
+h += ["<tr class='foot'><td class='l'>questions</td>"] + [f"<td>{len(b)}</td>" for b in p] + ["</tr>"]
+write("clock_punctum", h, [["GT starts at", "questions", *OUTCOMES]]
+      + [[lab, len(b), *(f"{x:.1f}" for x in outcome(b))] for (lab, *_), b in zip(BINS, p)])
+
 h = ["<tr><th>Precise (≤ 2 s), GT starts at</th>"] + [f"<th>{lab}</th>" for lab, *_ in BINS] + ["<th class='n'>questions</th></tr>"]
 for n, bins in models.items():
     h += [f"<tr><td class='l'>{n}</td>"] + [cell(outcome(b)[0], COL[0], 1.2, 140) for b in bins]

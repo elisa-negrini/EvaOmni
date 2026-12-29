@@ -1,0 +1,4 @@
+GT starts at,questions,Precise (≤ 2 s),"Right zone, wrong time (2–60 s)",Far (> 60 s)
+0–2 min,399,66.9,26.3,6.8
+2–4 min,240,32.9,52.5,14.6
+over 4 min,292,11.3,43.2,45.5

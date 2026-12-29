@@ -69,3 +69,12 @@ types: 🚀 Runs · 📊 Result · 🐛 Fix · 💡 Decision · ❓ To discuss
 - 2026-12-14, section 3: "the predictions do not move towards it" → with only the GT kept they do move close to it; the measure counts a near miss as inside the mask. The other rows of that table were not checked again.
 - 2026-12-14, 7.3: "when they are wrong the answer comes from somewhere else" → when the own interval misses the GT, masking the GT still costs Punctum3 −6.8* and Qwen3-Omni −9.0* (answers changed 25.4% and 32.5%; placebo of the GT mask 8.0% and 12.4%). Two "GT masked" columns added to `punctum_reliance_split.csv` (`2026-12-14/scripts/punctum_runs.py`); the other numbers are unchanged.
 - The Google Slides of those weeks were not changed.
+
+### 2026-12-18 · 💡 Decision — Highlights section 4 simplified; slides of the week
+- Section 4 now only says that grounding is better when the GT evidence starts early in the video; the timestamp-imprecision reading (right moment, wrong time written) and the possible cause (time encoding) are dropped from the highlights. Title: "Grounding and where the evidence starts in the video". The 2026-12-17 entry above keeps the full result.
+- Google Slides, weekly 21.12.2026, in this order: GT audio-video overlap (one slide, all highlight colours together), grounding by where the evidence starts (2 slides), search in long videos, accuracy by IoU (mean IoU only), Punctum3 grounded wrong answers (title and viewer link only). Charts: PNG screenshots of the HTML assets (assets/*.png, headless Firefox at 2x), dragged in by hand.
+
+### 2026-12-21 · 📊 Result — Grounding by where the evidence starts, Punctum3 (whole video only)
+- Same chart as slide 75 (clock_omni), for `punctum3_sft` (PunctumOmni's code, ≤64 frames), whole video only: there is no Punctum3 run with only the GT evidence visible. Its own 931 questions with one GT and one predicted visual interval; the numbers are the Punctum3 row of clock_models.csv.
+- Precise / right zone / far, GT at 0–2, 2–4, over 4 min: 66.9 / 26.3 / 6.8, 32.9 / 52.5 / 14.6, 11.3 / 43.2 / 45.5. Same trend as Qwen3-Omni.
+- Code: same script → assets/clock_punctum.{html,csv,png}. Not in highlights.md; added to the slides by hand.
