@@ -1218,6 +1218,18 @@ def score_run_dir(run_dir: Path, annotation: Path) -> None:
     keep = set(qa_ids)
     records = [r for r in records_all if r["qa_id"] in keep]
     results = load_outputs(run_dir)
+    for key in ("gt_shift",):
+        # --gt-position: a piece of the video was moved, so the GT times are those of the new video.
+        # Questions with no output keep the original GT (they score zero anyway).
+        if not meta["settings"].get(key):
+            continue
+        import gt_shift  # only here: it needs torch
+        shifts = {q: r[key] for q, r in results.items() if r.get(key)}
+        lost = [q for q, r in results.items() if r.get("status") == "ok" and q not in shifts]
+        if lost:
+            sys.exit(f"{run_dir}: {key} run, but no new GT times recorded for {lost[:10]}")
+        records = [gt_shift.shifted_record(r, shifts[str(r["qa_id"])]) if str(r["qa_id"]) in shifts else r
+                   for r in records]
     if meta["settings"].get("prompt_key") == punctum_prompt.PROMPT_KEY:
         # PunctumOmni's prompt (run_qwen_omni.py --prompt-style punctum): its two-line answer becomes our
         # JSON with the one interval in both lists (custom/punctum_prompt.py); the original text is kept

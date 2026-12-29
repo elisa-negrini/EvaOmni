@@ -100,6 +100,7 @@ from pathlib import Path
 
 import answer_probs
 import audio_mask
+import gt_shift
 import pred_mask
 import punctum_prompt
 import video_mask
@@ -470,6 +471,8 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
     if args.pred_mask != "none":
         settings["pred_mask"] = pred_mask.settings_entry(args.pred_mask, args.pred_mask_fill, args.pred_mask_pad,
                                                          args.pred_mask_seed, args.pred_mask_from, pred_bytes)
+    if args.gt_position != "none":
+        settings["gt_shift"] = gt_shift.settings_entry(args.gt_position)
     # Always on since 2026-12-01 (custom/NOTE.md, "Deterministic runs"): identical settings
     # give bit-identical answers across processes and GPUs. As in Cut-To-The-Chase.
     settings["determinism"] = {
@@ -728,6 +731,8 @@ def _forward_args(args) -> list[str]:
         out += ["--pred-mask", args.pred_mask, "--pred-mask-from", args.pred_mask_from,
                 "--pred-mask-fill", args.pred_mask_fill, "--pred-mask-pad", str(args.pred_mask_pad),
                 "--pred-mask-seed", str(args.pred_mask_seed)]
+    if args.gt_position != "none":
+        out += ["--gt-position", args.gt_position]
     if args.stats_only:
         out.append("--stats-only")
     if args.answer_logprobs:
@@ -855,8 +860,8 @@ def worker(args) -> None:
             meta.update({"audio_seconds": round(len(audios[0]) / 16000, 2) if audios else 0.0,
                          "audio_peak": float(abs(audios[0]).max()) if audios and len(audios[0]) else 0.0})
         times = None
-        if args.video_mask != "none" or args.pred_mask != "none":
-            # real timestamp of each frame, for video_mask / pred_mask (not stored: one per frame)
+        if args.video_mask != "none" or args.pred_mask != "none" or args.gt_position != "none":
+            # real timestamp of each frame, for video_mask / pred_mask / gt_shift (not stored: one per frame)
             times = video_mask.frame_times(path, FPS)
         meta["preprocess_s"] = round(time.time() - t, 2)
         return audios, videos, meta, times
@@ -1065,6 +1070,11 @@ def worker(args) -> None:
                     rec, pred_ref.get(str(rec["qa_id"])), audios[0], videos[0], times, args.pred_mask,
                     args.pred_mask_fill, args.pred_mask_pad, args.pred_mask_seed)
                 q_audios, q_videos, q_meta = [m_wav], [m_frames], {**meta, "pred_mask": info}
+            if args.gt_position != "none":
+                # per-question copies; `audios` / `videos` are shared by all questions of this video
+                m_wav, m_frames, info = gt_shift.shift_for_question(rec, audios[0], videos[0], times,
+                                                                    args.gt_position)
+                q_audios, q_videos, q_meta = [m_wav], [m_frames], {**meta, "gt_shift": info}
             inputs, sparams, _ = build_request(rec, q_audios, q_videos)
             forced = build_forced(rec, inputs) if args.forced_answer_from else None
             batch.append((rec, inputs, sparams, q_meta, forced))
@@ -1127,6 +1137,9 @@ def main():
                     help="seconds added on each side of the predicted intervals")
     ap.add_argument("--pred-mask-seed", type=int, default=1,
                     help="placebo draw k (random only): positions seeded by (qa_id, k)")
+    ap.add_argument("--gt-position", default="none", choices=["none", *gt_shift.POSITIONS],
+                    help="cut the video once and paste the piece at the other end, so that the GT falls in the "
+                         "first / last minute (custom/gt_shift.py); av only, no masks")
     ap.add_argument("--answer-logprobs", action="store_true",
                     help="store the log-probabilities of the option letters where the model writes its "
                          "answer letter (top-20 logprobs; does not change what is generated); "
@@ -1192,6 +1205,9 @@ def main():
         if args._worker is None and not (args.resume and (OUTPUT_ROOT / args.resume / pred_mask.REF_COPY).is_file()) \
                 and not (OUTPUT_ROOT / args.pred_mask_from / "evaluation" / "results.json").is_file():
             ap.error(f"--pred-mask-from: no evaluation/results.json in {OUTPUT_ROOT / args.pred_mask_from}")
+    if args.gt_position != "none" and (args.input_mode != "av" or args.audio_mask != "none"
+                                       or args.video_mask != "none" or args.pred_mask != "none"):
+        ap.error("--gt-position: only with --input-mode av and without masks")
     if args.forced_answer_from:
         args.answer_logprobs = True
         ref = OUTPUT_ROOT / args.forced_answer_from
