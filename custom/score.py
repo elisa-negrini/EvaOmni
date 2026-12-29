@@ -1218,8 +1218,8 @@ def score_run_dir(run_dir: Path, annotation: Path) -> None:
     keep = set(qa_ids)
     records = [r for r in records_all if r["qa_id"] in keep]
     results = load_outputs(run_dir)
-    for key in ("gt_shift",):
-        # --gt-position: a piece of the video was moved, so the GT times are those of the new video.
+    for key in ("gt_shift", "video_shuffle"):
+        # --gt-position / --shuffle: pieces of the video were moved, so the GT times are those of the new video.
         # Questions with no output keep the original GT (they score zero anyway).
         if not meta["settings"].get(key):
             continue

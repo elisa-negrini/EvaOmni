@@ -104,6 +104,7 @@ import gt_shift
 import pred_mask
 import punctum_prompt
 import video_mask
+import video_shuffle
 from runinfo import (OUTPUT_FILE, append_record, format_section, latest_by_qa, load_outputs, parse_records,
                      read_run_meta)
 
@@ -473,6 +474,8 @@ def build_settings(args, records, qa_ids, ref_bytes: bytes | None = None,
                                                          args.pred_mask_seed, args.pred_mask_from, pred_bytes)
     if args.gt_position != "none":
         settings["gt_shift"] = gt_shift.settings_entry(args.gt_position)
+    if args.shuffle != "none":
+        settings["video_shuffle"] = video_shuffle.settings_entry(args.shuffle, args.shuffle_piece)
     # Always on since 2026-12-01 (custom/NOTE.md, "Deterministic runs"): identical settings
     # give bit-identical answers across processes and GPUs. As in Cut-To-The-Chase.
     settings["determinism"] = {
@@ -733,6 +736,8 @@ def _forward_args(args) -> list[str]:
                 "--pred-mask-seed", str(args.pred_mask_seed)]
     if args.gt_position != "none":
         out += ["--gt-position", args.gt_position]
+    if args.shuffle != "none":
+        out += ["--shuffle", args.shuffle, "--shuffle-piece", str(args.shuffle_piece)]
     if args.stats_only:
         out.append("--stats-only")
     if args.answer_logprobs:
@@ -860,8 +865,8 @@ def worker(args) -> None:
             meta.update({"audio_seconds": round(len(audios[0]) / 16000, 2) if audios else 0.0,
                          "audio_peak": float(abs(audios[0]).max()) if audios and len(audios[0]) else 0.0})
         times = None
-        if args.video_mask != "none" or args.pred_mask != "none" or args.gt_position != "none":
-            # real timestamp of each frame, for video_mask / pred_mask / gt_shift (not stored: one per frame)
+        if args.video_mask != "none" or args.pred_mask != "none" or args.gt_position != "none" or args.shuffle != "none":
+            # real timestamp of each frame, for video_mask / pred_mask / gt_shift / video_shuffle (not stored)
             times = video_mask.frame_times(path, FPS)
         meta["preprocess_s"] = round(time.time() - t, 2)
         return audios, videos, meta, times
@@ -1075,6 +1080,11 @@ def worker(args) -> None:
                 m_wav, m_frames, info = gt_shift.shift_for_question(rec, audios[0], videos[0], times,
                                                                     args.gt_position)
                 q_audios, q_videos, q_meta = [m_wav], [m_frames], {**meta, "gt_shift": info}
+            if args.shuffle != "none":
+                # per-question copies, as above
+                m_wav, m_frames, info = video_shuffle.shuffle_for_question(rec, audios[0], videos[0], times,
+                                                                           args.shuffle, args.shuffle_piece)
+                q_audios, q_videos, q_meta = [m_wav], [m_frames], {**meta, "video_shuffle": info}
             inputs, sparams, _ = build_request(rec, q_audios, q_videos)
             forced = build_forced(rec, inputs) if args.forced_answer_from else None
             batch.append((rec, inputs, sparams, q_meta, forced))
@@ -1140,6 +1150,11 @@ def main():
     ap.add_argument("--gt-position", default="none", choices=["none", *gt_shift.POSITIONS],
                     help="cut the video once and paste the piece at the other end, so that the GT falls in the "
                          "first / last minute (custom/gt_shift.py); av only, no masks")
+    ap.add_argument("--shuffle", default="none", choices=["none", *video_shuffle.MODES],
+                    help="put pieces of the video (frames + audio) in random order: gtfixed = the pieces with the GT "
+                         "stay in place, all = everything moves (custom/video_shuffle.py); av only, no masks")
+    ap.add_argument("--shuffle-piece", type=int, default=video_shuffle.PIECE,
+                    help="length of the pieces in frames (= seconds), even")
     ap.add_argument("--answer-logprobs", action="store_true",
                     help="store the log-probabilities of the option letters where the model writes its "
                          "answer letter (top-20 logprobs; does not change what is generated); "
@@ -1208,6 +1223,11 @@ def main():
     if args.gt_position != "none" and (args.input_mode != "av" or args.audio_mask != "none"
                                        or args.video_mask != "none" or args.pred_mask != "none"):
         ap.error("--gt-position: only with --input-mode av and without masks")
+    if args.shuffle != "none" and (args.input_mode != "av" or args.audio_mask != "none" or args.video_mask != "none"
+                                   or args.pred_mask != "none" or args.gt_position != "none"):
+        ap.error("--shuffle: only with --input-mode av, without masks and without --gt-position")
+    if args.shuffle_piece < 2 or args.shuffle_piece % 2:
+        ap.error("--shuffle-piece must be even and at least 2")
     if args.forced_answer_from:
         args.answer_logprobs = True
         ref = OUTPUT_ROOT / args.forced_answer_from
